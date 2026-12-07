@@ -1,0 +1,54 @@
+# Pull Request checks for design.
+#
+# Lint, format, typecheck, tests, build and dependency audit run in the shared
+# ci-js reusable. There is no coverage: the tests check the Tailwind build
+# output, not JavaScript code. CodeQL and the AI review run as jobs here
+# (public-repo convention). No merge.yml: nothing deploys, consumers pin tags.
+name: Pull Request
+run-name: |
+  Pull Request by @${{ github.actor }}
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Quality
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: sbaerlocher/.github/.github/workflows/ci-js.yml@2026-11-29
+    with:
+      package-manager: npm
+      enable-coverage: false
+    secrets: inherit
+
+  code-analysis:
+    name: SAST (CodeQL)
+    uses: sbaerlocher/.github/.github/workflows/security-code.yml@2026-11-29
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    with:
+      languages: '["javascript-typescript"]'
+      node-version-file: .nvmrc
+      package-manager: npm
+      concurrency-suffix: code
+
+  claude-review:
+    name: Claude Code Review
+    uses: sbaerlocher/.github/.github/workflows/ai-claude-review.yml@2026-11-29
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

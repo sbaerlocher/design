@@ -1,0 +1,41 @@
+# Scheduled security scan for design.
+#
+# Public repo: runs nightly (GitHub Actions minutes are free for public repos).
+name: Nightly Security Scan
+run-name: |
+  Security Scan by @${{ github.actor }}
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Daily 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  code-analysis:
+    name: SAST (CodeQL)
+    uses: sbaerlocher/.github/.github/workflows/security-code.yml@2026-11-29
+    with:
+      languages: '["javascript-typescript"]'
+      node-version-file: .nvmrc
+      package-manager: npm
+      concurrency-suffix: code
+
+  dependency-scan:
+    name: Dependencies & Licenses
+    uses: sbaerlocher/.github/.github/workflows/security-deps.yml@2026-11-29
+    with:
+      language: 'javascript'
+      enable-license-check: true
+      concurrency-suffix: deps
+
+  secret-detection:
+    name: Secret Detection
+    uses: sbaerlocher/.github/.github/workflows/security-secrets.yml@2026-11-29
+    with:
+      concurrency-suffix: secrets
