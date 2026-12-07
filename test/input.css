@@ -1,0 +1,3 @@
+@import 'tailwindcss' source(none);
+@import '../theme.css';
+@source inline("bg-ground bg-accent text-text text-danger-800 rounded-2xl p-tile text-stat font-mono");

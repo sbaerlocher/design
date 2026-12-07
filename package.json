@@ -1,0 +1,20 @@
+{
+	"name": "@sbaerlocher/design",
+	"version": "0.1.0",
+	"description": "Shared Tailwind v4 theme for savvy and sift",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": { "style": "./theme.css", "default": "./theme.css" },
+		"./theme.css": "./theme.css"
+	},
+	"files": ["theme.css"],
+	"scripts": {
+		"test": "node test/build.test.mjs"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "4.3.5",
+		"tailwindcss": "4.3.5"
+	}
+}
