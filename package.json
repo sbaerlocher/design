@@ -6,15 +6,36 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": { "style": "./theme.css", "default": "./theme.css" },
+		".": {
+			"style": "./theme.css",
+			"default": "./theme.css"
+		},
 		"./theme.css": "./theme.css"
 	},
-	"files": ["theme.css"],
+	"files": [
+		"theme.css"
+	],
 	"scripts": {
-		"test": "node test/build.test.mjs"
+		"dev": "tailwindcss -i test/input.css -o dist/theme.css --watch",
+		"build": "tailwindcss -i test/input.css -o /dev/null",
+		"test": "vitest run",
+		"typecheck": "tsc",
+		"lint": "eslint .",
+		"format": "prettier --write .",
+		"prepare": "test ! -e .git || node scripts/install-hooks.mjs",
+		"format:check": "prettier --check ."
 	},
 	"devDependencies": {
+		"@eslint/js": "10.0.1",
 		"@tailwindcss/cli": "4.3.5",
-		"tailwindcss": "4.3.5"
+		"@types/node": "26.6.11",
+		"eslint": "10.16.0",
+		"globals": "17.15.0",
+		"lefthook": "2.3.2",
+		"prettier": "3.10.2",
+		"tailwindcss": "4.3.5",
+		"typescript": "6.0.3",
+		"typescript-eslint": "8.75.0",
+		"vitest": "5.1.2"
 	}
 }

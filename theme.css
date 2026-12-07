@@ -14,7 +14,8 @@
 
 @theme {
 	/* TYPOGRAPHY — families */
-	--font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+	--font-sans:
+		'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
 	/* TYPOGRAPHY — steps */
