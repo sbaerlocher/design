@@ -67,6 +67,18 @@ describe('components.css', () => {
 		expect(rule('card-flat')).not.toMatch(/\s(box-shadow|border):/);
 	});
 
+	it('keeps card modifiers from leaking into nested cards', () => {
+		for (const prop of [
+			'--card-border',
+			'--card-border-width',
+			'--card-shadow'
+		]) {
+			expect(css).toMatch(
+				new RegExp(`@property ${prop} \\{[^}]*inherits: false`)
+			);
+		}
+	});
+
 	it('drops the card shadow in dark mode', () => {
 		expect(css).toMatch(/prefers-color-scheme: dark[\s\S]*--shadow-card: none/);
 	});

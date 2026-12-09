@@ -128,6 +128,23 @@
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
 
+/* The card modifiers' custom properties do not inherit, so a plain card
+   nested in a card-flat or card-danger keeps its own raised look. */
+@property --card-border {
+	syntax: '*';
+	inherits: false;
+}
+
+@property --card-border-width {
+	syntax: '*';
+	inherits: false;
+}
+
+@property --card-shadow {
+	syntax: '*';
+	inherits: false;
+}
+
 /* Content card: the raised tile of savvy's dashboard and merchant list.
    Modifiers only set custom properties, so `card card-flat` or
    `card card-danger` never competes with `card` for a property. */
