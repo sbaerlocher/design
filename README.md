@@ -20,20 +20,20 @@ Die Schriften lädt jede App selbst, das Theme nennt nur die Familien. App-eigen
 
 `components.css` bringt das Desktop-Layout von savvy als Tailwind-Utilities, in der Form der an die Mockups angeglichenen Seiten.
 
-| Bereich            | Utilities                                                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Seitenrahmen       | `page`, `page-container`, `page-header`, `page-title`, `page-subtitle`, `page-actions`, `layout-aside`, `layout-main`, `layout-side` |
-| Navigation         | `topnav`, `topnav-row`, `topnav-brand`, `nav-link`, `icon-btn`, `icon-btn-sm`, `tabs`, `tab`                                         |
-| Footer             | `footer`, `footer-grid`, `footer-heading`, `footer-bottom`                                                                           |
-| Flächen            | `card`, `card-danger`, `panel`, `panel-head`, `panel-count`, `panel-empty`, `inset-box`, `dropdown`, `modal`                         |
-| Text               | `eyebrow`, `section-label`, `card-title`, `card-lede`, `field-caption`                                                               |
-| Kennzahlen, Listen | `stat-tile`, `stat-value`, `stat-label`, `tile-grid`, `icon-tile`, `avatar`, `list-row`                                              |
-| Buttons            | `btn` mit `btn-sm`, `btn-xs`, `btn-primary`, `btn-ghost`, `btn-danger`; `title-action`                                               |
-| Formulare          | `input`, `label`, `control`, `search-field`, `search-input`, `toolbar`, `chip`                                                       |
-| Meldungen          | `badge` mit `-neutral`, `-accent`, `-success`, `-warning`, `-danger`; `alert` mit `-info`, `-success`, `-warning`, `-danger`         |
-| Zustände           | `empty-state`, `empty-card`, `skeleton`, `progress`                                                                                  |
-| Links              | `link`, `link-muted`, `link-strong`                                                                                                  |
-| Tabellen           | `.data-table` auf dem `<table>`, `.dl-list` auf dem `<dl>` (Layer `components`, gestalten ihre Kinder)                               |
+| Bereich            | Utilities                                                                                                                                                                                                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Seitenrahmen       | `page`, `page-container`, `page-header`, `page-title`, `page-subtitle`, `page-actions`, `layout-grid` (1 → 3 Spalten), `layout-2-1` (Hauptbereich über 2 Spalten), `layout-aside`, `layout-main`, `layout-side` |
+| Navigation         | `topnav`, `topnav-row`, `topnav-brand`, `nav-link`, `icon-btn`, `icon-btn-sm`, `tabs`, `tab`                                                                                                                    |
+| Footer             | `footer`, `footer-grid`, `footer-heading`, `footer-bottom`                                                                                                                                                      |
+| Flächen            | `card`, `card-danger`, `panel`, `panel-head`, `panel-count`, `panel-empty`, `inset-box`, `dropdown`, `modal`                                                                                                    |
+| Text               | `eyebrow`, `section-label`, `card-title`, `card-lede`, `field-caption`                                                                                                                                          |
+| Kennzahlen, Listen | `stat-tile`, `stat-value`, `stat-label`, `tile-grid`, `icon-tile`, `avatar`, `list-row`                                                                                                                         |
+| Buttons            | `btn` mit `btn-sm`, `btn-xs`, `btn-primary`, `btn-ghost`, `btn-danger`; `title-action`                                                                                                                          |
+| Formulare          | `input`, `label`, `control`, `search-field`, `search-input`, `toolbar`, `chip`                                                                                                                                  |
+| Meldungen          | `badge` mit `-neutral`, `-accent`, `-success`, `-warning`, `-danger`; `alert` mit `-info`, `-success`, `-warning`, `-danger`                                                                                    |
+| Zustände           | `empty-state`, `empty-card`, `skeleton`, `progress`                                                                                                                                                             |
+| Links              | `link`, `link-muted`, `link-strong`                                                                                                                                                                             |
+| Tabellen           | `.data-table` auf dem `<table>`, `.dl-list` auf dem `<dl>` (Layer `components`, gestalten ihre Kinder)                                                                                                          |
 
 Zustände hängen an Attributen statt an Klassen: `aria-current="page"` für den aktiven Nav-Link und Reiter, `aria-pressed` oder eine angehakte Checkbox im Chip, `data-active` für die hervorgehobene Listenzeile. Alle Bausteine nutzen nur Theme-Tokens und folgen damit dem dunklen Modus. Varianten wie `lg:card` funktionieren, und eine einzelne Utility daneben überschreibt den Baustein.
 

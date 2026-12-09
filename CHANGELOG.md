@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **components.css**: savvy's desktop layout as Tailwind utilities: page frame, navigation, tabs, footer, cards and panels, tables, stat tiles, lists, buttons, form fields, chips, badges, alerts, empty states and links. State is marked with `aria-current`, `aria-pressed`, a checked input or `data-active`.
+- **components.css**: savvy's desktop layout as Tailwind utilities: page frame and three-column grid, navigation, tabs, filter side panel, footer, cards and panels, tables, stat tiles, lists, buttons, form fields, chips, badges, alerts, empty states and links. State is marked with `aria-current`, `aria-pressed`, a checked input or `data-active`.
 - **theme.css**: dark values for accent 200 and 800, status steps 50 and 200 and `tile-tint`.
 
 ## [0.1.0] - 2026-12-07

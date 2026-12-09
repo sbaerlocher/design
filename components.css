@@ -41,6 +41,21 @@
 	@apply flex shrink-0 items-center gap-2.5;
 }
 
+/* savvy's page grid: one column, three from lg up. Cards flow three per row;
+   a list or form spans two with lg:col-span-2 next to a one-column side. */
+@utility layout-grid {
+	@apply grid grid-cols-1 gap-6 lg:grid-cols-3;
+}
+
+/* layout-grid whose first child spans two columns (main + side). */
+@utility layout-2-1 {
+	@apply grid grid-cols-1 gap-6 lg:grid-cols-3;
+
+	& > :first-child {
+		@apply min-w-0 lg:col-span-2;
+	}
+}
+
 /* Main column with a fixed side column from lg up. */
 @utility layout-aside {
 	@apply flex flex-col items-start gap-6 lg:flex-row;
@@ -152,6 +167,38 @@
 	@apply w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-panel;
 }
 
+/* Filter side panel: sticky card with a tinted head, groups of chips. */
+@utility filter-panel {
+	@apply sticky top-4 overflow-hidden rounded-xl bg-surface shadow-card;
+}
+
+@utility filter-panel-head {
+	@apply flex items-center justify-between gap-2.5 border-b border-border-soft bg-surface-1 px-5 py-4;
+}
+
+@utility filter-panel-title {
+	@apply flex items-center gap-2 text-sm font-semibold text-text;
+}
+
+@utility filter-panel-body {
+	@apply px-5 pb-1;
+}
+
+/* One labelled group of chips; groups after the first get a hairline. */
+@utility filter-group {
+	@apply py-4 not-first:border-t not-first:border-border-soft;
+}
+
+/* Result count in the filter panel head. */
+@utility count-pill {
+	@apply rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-text-subtle tabular-nums;
+}
+
+/* Dot on a title-action when filters are active. */
+@utility dot-badge {
+	@apply absolute -top-1 -right-1 size-3 rounded-full border-2 border-surface bg-accent;
+}
+
 /* ── Headings and text ──────────────────────────────────────────────────── */
 
 /* Uppercase kicker above a page title. */
@@ -249,7 +296,7 @@
 
 /* Action on the right of a page title: 42px, field border on surface. */
 @utility title-action {
-	@apply flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label transition-colors hover:bg-surface-1;
+	@apply relative flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label transition-colors hover:bg-surface-1 aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
 	height: 42px;
 }
 
@@ -287,7 +334,7 @@
 
 /* Filter chip; selected via aria-pressed or a checked input inside. */
 @utility chip {
-	@apply inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface-1 has-checked:border-transparent has-checked:bg-accent-100 has-checked:text-accent-900 aria-pressed:border-transparent aria-pressed:bg-accent-100 aria-pressed:text-accent-900;
+	@apply inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface-1 has-checked:border-transparent has-checked:bg-accent-100 has-checked:text-accent-900 aria-pressed:border-transparent aria-pressed:bg-accent-100 aria-pressed:text-accent-900 has-focus-visible:ring-2 has-focus-visible:ring-accent/35 [&>input]:sr-only;
 }
 
 /* ── Badges and alerts ──────────────────────────────────────────────────── */
