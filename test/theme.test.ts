@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // Builds test/input.css with the Tailwind CLI, the same way an app would.
@@ -26,5 +27,45 @@ describe('theme.css', () => {
 		expect(css).toMatch(
 			/prefers-color-scheme: dark[\s\S]*--color-ground: #141210/
 		);
+	});
+});
+
+const blocks = [
+	...readFileSync('components.css', 'utf8').matchAll(/@utility ([a-z0-9-]+)/g)
+].map((m) => m[1]);
+
+describe('components.css', () => {
+	it('defines the catalogue', () => {
+		expect(blocks.length).toBeGreaterThan(60);
+	});
+
+	it.each(blocks)('emits building block .%s', (name) => {
+		expect(css).toContain(`.${name} {`);
+	});
+
+	it.each(['.data-table', '.dl-list'])(
+		'emits descendant block %s',
+		(selector) => {
+			expect(css).toContain(`${selector} {`);
+		}
+	);
+
+	it('emits variant copies', () => {
+		expect(css).toContain('.lg\\:card');
+	});
+
+	it('sizes buttons through custom properties, not competing utilities', () => {
+		const xs = css.slice(
+			css.indexOf('.btn-xs {'),
+			css.indexOf('}', css.indexOf('.btn-xs {'))
+		);
+		expect(xs).toContain('--btn-px');
+		expect(xs).not.toMatch(/\bpadding|font-size/);
+	});
+
+	it('marks state with attributes', () => {
+		expect(css).toContain('[aria-current="page"]');
+		expect(css).toMatch(/aria-pressed="true"/);
+		expect(css).toContain(':has(*:checked)');
 	});
 });

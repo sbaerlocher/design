@@ -1,0 +1,464 @@
+/* Shared building blocks for savvy and sift, in the form of savvy's
+   mockup-aligned desktop screens.
+
+   Rules for every block:
+   - Colours come from theme.css tokens only, so blocks follow dark mode.
+   - State is an attribute, not a class: `aria-current="page"` (nav link,
+     tab), `aria-pressed` or a checked input (chip), `data-active` (row).
+   - A block is an @utility, so it gets variant copies (`lg:card`). Tailwind
+     orders utilities by property, not by name, so a modifier never sets a
+     property its base block sets: buttons and badges take size and border
+     colour through custom properties instead.
+   - Blocks that style descendants (`data-table`, `dl-list`) live in
+     @layer components, so a single utility on a cell still wins. */
+
+/* ── Page frame ─────────────────────────────────────────────────────────── */
+
+/* Content width shared by nav, main and footer. */
+@utility page-container {
+	@apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* <main>: page-container plus the vertical page padding. */
+@utility page {
+	@apply mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 lg:px-8;
+}
+
+/* Title row: eyebrow + title on the left, actions on the right. */
+@utility page-header {
+	@apply mb-8 flex items-start justify-between gap-4 sm:flex-wrap;
+}
+
+@utility page-title {
+	@apply mt-0.5 truncate text-title text-text;
+}
+
+@utility page-subtitle {
+	@apply -mt-4 mb-8 text-text-subtle;
+}
+
+@utility page-actions {
+	@apply flex shrink-0 items-center gap-2.5;
+}
+
+/* savvy's page grid: one column, three from lg up. Cards flow three per row;
+   a list or form spans two with lg:col-span-2 next to a one-column side. */
+@utility layout-grid {
+	@apply grid grid-cols-1 gap-6 lg:grid-cols-3;
+}
+
+/* layout-grid whose first child spans two columns (main + side). */
+@utility layout-2-1 {
+	@apply grid grid-cols-1 gap-6 lg:grid-cols-3;
+
+	& > :first-child {
+		@apply min-w-0 lg:col-span-2;
+	}
+}
+
+/* Main column with a fixed side column from lg up. */
+@utility layout-aside {
+	@apply flex flex-col items-start gap-6 lg:flex-row;
+}
+
+@utility layout-main {
+	@apply w-full min-w-0 flex-1;
+}
+
+@utility layout-side {
+	@apply flex w-full flex-col gap-5 lg:w-90 lg:flex-none;
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+
+@utility topnav {
+	@apply border-b border-border-soft bg-surface;
+}
+
+@utility topnav-row {
+	@apply flex h-16 justify-between;
+}
+
+@utility topnav-brand {
+	@apply flex items-center gap-2.5 text-heading font-bold tracking-tight text-text;
+}
+
+/* Top-level link; the current page gets an accent underline. */
+@utility nav-link {
+	@apply relative inline-flex items-center px-3.5 text-sm font-medium text-text-subtle transition-colors after:absolute after:inset-x-3.5 after:-bottom-px after:h-0.5 after:rounded-full hover:text-text-ink2 aria-[current=page]:font-semibold aria-[current=page]:text-text aria-[current=page]:after:bg-accent;
+}
+
+/* Square icon button in the nav (notifications, settings). */
+@utility icon-btn {
+	@apply relative inline-flex size-10 items-center justify-center rounded-lg border border-border bg-surface-2 text-text-muted transition-colors hover:text-text-strong;
+}
+
+/* Small outlined icon button in a row. */
+@utility icon-btn-sm {
+	@apply flex size-8.5 items-center justify-center rounded-md border border-border bg-surface text-text-muted transition-colors hover:bg-surface-1;
+}
+
+/* Row of title-row tabs; each tab is a title-action. */
+@utility tabs {
+	@apply flex flex-wrap items-center gap-2.5;
+}
+
+@utility tab {
+	@apply flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label whitespace-nowrap text-text-muted transition-colors hover:bg-surface-1 aria-[current=page]:border-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent-hover aria-[current=page]:ring-2 aria-[current=page]:ring-accent;
+	height: 42px;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+@utility footer {
+	@apply mt-12 border-t border-border bg-linear-to-b from-surface-1 to-border-soft;
+}
+
+@utility footer-grid {
+	@apply grid grid-cols-1 gap-8 pt-12 md:grid-cols-4;
+}
+
+@utility footer-heading {
+	@apply text-sm font-semibold tracking-wider text-text uppercase;
+}
+
+@utility footer-bottom {
+	@apply mt-8 border-t border-border-field pt-8 pb-12 text-sm text-text-subtle;
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────────── */
+
+/* Content card: the bordered panel for a section. */
+@utility card {
+	@apply rounded-xl border border-border bg-surface p-6;
+}
+
+@utility card-danger {
+	@apply rounded-xl border-2 border-danger-200 bg-surface p-6;
+}
+
+/* Elevated list panel (admin lists): head, toolbar, table. */
+@utility panel {
+	@apply overflow-hidden rounded-4xl border border-border bg-surface shadow-panel;
+}
+
+@utility panel-head {
+	@apply px-7.5 pt-6 pb-4.5;
+}
+
+@utility panel-count {
+	@apply mt-0.5 text-label font-normal text-text-subtle;
+}
+
+@utility panel-empty {
+	@apply border-t border-border-soft py-12 text-center text-text-subtle;
+}
+
+/* Recessed box inside a card (barcode, code sample). */
+@utility inset-box {
+	@apply rounded-lg border border-border-soft bg-surface-1 p-3;
+}
+
+@utility dropdown {
+	@apply overflow-hidden rounded-2xl border border-border bg-surface shadow-panel;
+}
+
+@utility modal {
+	@apply w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-panel;
+}
+
+/* Filter side panel: sticky card with a tinted head, groups of chips. */
+@utility filter-panel {
+	@apply sticky top-4 overflow-hidden rounded-xl bg-surface shadow-card;
+}
+
+@utility filter-panel-head {
+	@apply flex items-center justify-between gap-2.5 border-b border-border-soft bg-surface-1 px-5 py-4;
+}
+
+@utility filter-panel-title {
+	@apply flex items-center gap-2 text-sm font-semibold text-text;
+}
+
+@utility filter-panel-body {
+	@apply px-5 pb-1;
+}
+
+/* One labelled group of chips; groups after the first get a hairline. */
+@utility filter-group {
+	@apply py-4 not-first:border-t not-first:border-border-soft;
+}
+
+/* Result count in the filter panel head. */
+@utility count-pill {
+	@apply rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-text-subtle tabular-nums;
+}
+
+/* Dot on a title-action when filters are active. */
+@utility dot-badge {
+	@apply absolute -top-1 -right-1 size-3 rounded-full border-2 border-surface bg-accent;
+}
+
+/* ── Headings and text ──────────────────────────────────────────────────── */
+
+/* Uppercase kicker above a page title. */
+@utility eyebrow {
+	@apply text-eyebrow text-text-subtle uppercase;
+}
+
+/* Small uppercase label above a group of cards or fields. */
+@utility section-label {
+	@apply mb-2.5 text-section-eyebrow text-text-subtle uppercase;
+}
+
+@utility card-title {
+	@apply text-subheading font-semibold text-text;
+}
+
+@utility card-lede {
+	@apply text-body-sm text-text-muted;
+}
+
+/* Kicker above a value in a detail view. */
+@utility field-caption {
+	@apply mb-0.75 text-section-eyebrow text-text-faint uppercase;
+}
+
+/* ── Stats and tiles ────────────────────────────────────────────────────── */
+
+/* Number with a label, 42px high to sit in the title row. */
+@utility stat-tile {
+	@apply flex items-center gap-2.5 rounded-lg border border-border-field bg-surface px-4;
+	height: 42px;
+}
+
+@utility stat-value {
+	@apply font-mono text-lg font-semibold text-text-strong tabular-nums;
+}
+
+@utility stat-label {
+	@apply text-label font-normal text-text-subtle;
+}
+
+@utility tile-grid {
+	@apply grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4.5 xl:grid-cols-3;
+}
+
+@utility icon-tile {
+	@apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-tile-tint text-text-subtle;
+}
+
+@utility avatar {
+	@apply flex size-8 flex-none items-center justify-center rounded-full bg-accent-50 text-body-sm font-semibold text-accent-800;
+}
+
+/* Row in a stacked list; `data-active` marks the highlighted one. */
+@utility list-row {
+	@apply flex items-center gap-3.75 rounded-xl border border-border bg-surface px-4.5 py-3.75 transition-colors hover:border-border-field data-active:border-accent-100 data-active:bg-accent-50 data-active:hover:border-accent-200;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+/* Shape and type; a tone modifier sets the colours, a size modifier the
+   padding. Every tone keeps a 1px border so all buttons are the same height. */
+@utility btn {
+	@apply inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+	padding: var(--btn-py, 0.5rem) var(--btn-px, 1rem);
+	font-size: var(--btn-text, var(--text-sm));
+	line-height: var(--btn-leading, var(--text-sm--line-height));
+	border: 1px solid var(--btn-border, transparent);
+}
+
+@utility btn-sm {
+	--btn-py: 0.375rem;
+	--btn-px: 0.75rem;
+}
+
+@utility btn-xs {
+	--btn-py: 0.25rem;
+	--btn-px: 0.75rem;
+	--btn-text: var(--text-xs);
+	--btn-leading: var(--text-xs--line-height);
+}
+
+@utility btn-primary {
+	@apply bg-accent text-on-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface enabled:hover:bg-accent-hover;
+}
+
+@utility btn-ghost {
+	--btn-border: var(--color-border-field);
+	@apply bg-surface text-text-ink2 focus-visible:ring-2 focus-visible:ring-text-faint focus-visible:ring-offset-2 focus-visible:ring-offset-surface enabled:hover:bg-surface-1;
+}
+
+@utility btn-danger {
+	@apply bg-danger-600 text-on-accent focus-visible:ring-2 focus-visible:ring-danger-600 focus-visible:ring-offset-2 focus-visible:ring-offset-surface enabled:hover:bg-danger-800;
+}
+
+/* Action on the right of a page title: 42px, field border on surface. */
+@utility title-action {
+	@apply relative flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label transition-colors hover:bg-surface-1 aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
+	height: 42px;
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────────── */
+
+/* 16px keeps iOS Safari from zooming on focus; with the 24px line height
+   the field is 42px, the same as control, tab and title-action. */
+@utility input {
+	@apply w-full rounded-md border border-border-field bg-surface px-3 py-2 text-text placeholder:text-text-faint focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none;
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+@utility label {
+	@apply mb-1 block text-sm font-medium text-text-ink2;
+}
+
+/* 42px: a platform control size, not a token. */
+@utility control {
+	height: 42px;
+}
+
+/* Search box with a leading icon; put search-input inside. */
+@utility search-field {
+	@apply flex h-10 flex-1 items-center gap-2.25 rounded-lg border border-border-field bg-surface-1 px-3.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20;
+}
+
+@utility search-input {
+	@apply min-w-0 flex-1 bg-transparent text-body text-text placeholder:text-text-placeholder focus:outline-none;
+}
+
+@utility toolbar {
+	@apply flex gap-2.5;
+}
+
+/* Filter chip; selected via aria-pressed or a checked input inside. */
+@utility chip {
+	@apply inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface-1 has-checked:border-transparent has-checked:bg-accent-100 has-checked:text-accent-900 aria-pressed:border-transparent aria-pressed:bg-accent-100 aria-pressed:text-accent-900 has-focus-visible:ring-2 has-focus-visible:ring-accent/35 [&>input]:sr-only;
+}
+
+/* ── Badges and alerts ──────────────────────────────────────────────────── */
+
+@utility badge {
+	@apply inline-flex flex-none items-center rounded-full px-2.5 py-0.5 text-eyebrow whitespace-nowrap;
+	border: 1px solid var(--badge-border, transparent);
+}
+
+@utility badge-neutral {
+	@apply bg-border-soft text-text-strong;
+}
+
+@utility badge-accent {
+	@apply bg-accent-100 text-accent-900;
+}
+
+@utility badge-success {
+	@apply bg-success-100 text-success-800;
+}
+
+@utility badge-warning {
+	@apply bg-warning-100 text-warning-800;
+}
+
+@utility badge-danger {
+	@apply bg-danger-100 text-danger-800;
+}
+
+/* Message box; a tone modifier sets fill, border colour and text. */
+@utility alert {
+	@apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm font-medium;
+}
+
+@utility alert-info {
+	@apply border-accent-200 bg-accent-50 text-accent-800;
+}
+
+@utility alert-success {
+	@apply border-success-200 bg-success-50 text-success-800;
+}
+
+@utility alert-warning {
+	@apply border-warning-200 bg-warning-50 text-warning-800;
+}
+
+@utility alert-danger {
+	@apply border-danger-200 bg-danger-50 text-danger-800;
+}
+
+/* ── Empty and loading states ───────────────────────────────────────────── */
+
+@utility empty-state {
+	@apply flex flex-col items-center py-12 text-center text-text-subtle;
+}
+
+/* Empty state as its own card (no list around it). */
+@utility empty-card {
+	@apply rounded-2xl border border-border bg-surface px-6 py-11 text-center;
+}
+
+@utility skeleton {
+	@apply animate-pulse rounded bg-border-soft;
+}
+
+/* Track; the fill is a child with bg-accent and an inline width. */
+@utility progress {
+	@apply h-2.5 overflow-hidden rounded-full bg-border;
+}
+
+/* ── Links ──────────────────────────────────────────────────────────────── */
+
+@utility link {
+	@apply text-accent transition-colors hover:text-accent-hover;
+}
+
+@utility link-muted {
+	@apply text-sm text-text-muted transition-colors hover:text-accent;
+}
+
+@utility link-strong {
+	@apply text-label font-semibold text-accent transition-colors hover:text-accent-hover;
+}
+
+/* ── Descendant blocks ──────────────────────────────────────────────────── */
+
+@layer components {
+	/* Table inside a panel or card: eyebrow head, hairline rows, hover.
+	   In a panel, wrap it in `overflow-x-auto border-t border-border-soft`
+	   below the panel-head, as savvy does. */
+	.data-table {
+		@apply min-w-full border-collapse;
+
+		& thead tr {
+			@apply border-b border-border-soft bg-surface-1;
+		}
+
+		& th {
+			@apply px-7.5 py-3 text-left text-section-eyebrow text-text-subtle uppercase;
+		}
+
+		& tbody tr {
+			@apply border-b border-border-soft transition-colors last:border-b-0 hover:bg-surface-1;
+		}
+
+		& td {
+			@apply px-7.5 py-3.5 text-body whitespace-nowrap text-text-ink2;
+		}
+	}
+
+	/* Label/value pairs: <dl class="dl-list"><div><dt/><dd/></div>…</dl>. */
+	.dl-list {
+		@apply flex flex-col gap-3;
+
+		& > div {
+			@apply flex justify-between gap-3;
+		}
+
+		& dt {
+			@apply text-label font-normal text-text-subtle;
+		}
+
+		& dd {
+			@apply m-0 text-label font-normal text-text;
+		}
+	}
+}

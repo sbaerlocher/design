@@ -224,19 +224,28 @@
 		--color-border-soft: #2a2622;
 		--color-border-field: #3d3832;
 		--color-line: #322e29; /* sift has no separate hairline in dark */
+		--color-tile-tint: #2a2622;
 
 		--color-accent-50: #1d2f31;
 		--color-accent-100: #1f4045;
 		--color-accent-600: #5fa9b0;
 		--color-accent-700: #7fc0c6;
+		--color-accent-200: #2a5459;
+		--color-accent-800: #a8d3d7;
 		--color-accent-900: #cfe4e6;
 		--color-on-accent: #0d0c0b;
 
+		--color-success-50: #1c2a21;
 		--color-success-100: #22352a;
+		--color-success-200: #2f4a39;
 		--color-success-800: #b6d8bf;
+		--color-warning-50: #2c2412;
 		--color-warning-100: #3a2f16;
+		--color-warning-200: #4d3f1d;
 		--color-warning-800: #e7cf95;
+		--color-danger-50: #2e1a16;
 		--color-danger-100: #3e211c;
+		--color-danger-200: #563028;
 		--color-danger-600: #cf6d5d;
 		--color-danger-800: #eec3bb;
 		--color-purple-50: #2a2235;
