@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
+### Added
+
+- **components.css**: `heatmap` and `heatmap-cell` for weekday x hour charts; the cell colour comes from an inline `--heat` percentage.
+- **components.css**: `thumb` with `thumb-lg` for product pictures in rows.
+- **components.css**: `card-grid` dashboard grid with equal-height rows, `card-wide` (all columns but one), `card-tall` (two rows) and `card-grid-narrow` (two columns instead of three), `card-grid-single` (one column).
+- **components.css**: `card-heading`, `session-row`, `readonly-field` and `tag` from savvy's settings screens.
+- **base.css**: savvy's element base on top of Tailwind's Preflight: ground, font and text colour on `body`, antialiasing, a stable scrollbar gutter, the pointer on buttons and one chevron for every `<select>`. Exported as `@sbaerlocher/design/base.css`.
+- **components.css**: `switch` (savvy's toggle on a checkbox), `bar-row` and `bar-row-wide` (chart row of label, `progress` track and value), `num` (right-aligned mono figures), `swatch` (legend colour key) and `scrollbar-none` from savvy.
+- **components.css**: `disclosure` (collapsible `<details>` group with a turning marker) and `steps` (numbered `<ol>`), both in `@layer components`.
+- **components.css**: `data-table-flush` drops the outer cell padding for a table inside a card, `data-table-wrap` lets cells wrap.
+
+### Changed
+
+- **components.css**: `data-table` cells take their side padding and wrapping from `--data-table-px` and `--data-table-wrap`; the default look is unchanged.
+- **components.css**: `bar-row` labels end in an ellipsis instead of wrapping the row.
+
 ## [0.3.0] - 2026-12-09
 
 ### Changed

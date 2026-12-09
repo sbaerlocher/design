@@ -9,8 +9,9 @@
      orders utilities by property, not by name, so a modifier never sets a
      property its base block sets: buttons and badges take size and border
      colour through custom properties instead.
-   - Blocks that style descendants (`data-table`, `dl-list`) live in
-     @layer components, so a single utility on a cell still wins. */
+   - Blocks that style descendants (`data-table`, `dl-list`, `disclosure`,
+     `steps`) live in @layer components, so a single utility on a child
+     still wins. */
 
 /* ── Page frame ─────────────────────────────────────────────────────────── */
 
@@ -54,6 +55,51 @@
 	& > :first-child {
 		@apply min-w-0 lg:col-span-2;
 	}
+}
+
+/* Dashboard grid of cards: one column, three from lg up, cards in a row share
+   its height. `card-wide` spans two columns; `card-grid-narrow` drops to two
+   columns (e.g. while a filter panel takes the third). Column count and wide
+   span are custom properties, so the modifier never competes with card-grid. */
+@property --card-grid-cols {
+	syntax: '*';
+	inherits: false;
+}
+
+@utility card-grid {
+	@apply grid grid-cols-1 gap-6;
+
+	@variant lg {
+		grid-template-columns: repeat(var(--card-grid-cols, 3), minmax(0, 1fr));
+	}
+
+	& > * {
+		@apply min-w-0;
+	}
+}
+
+@utility card-grid-narrow {
+	--card-grid-cols: 2;
+	--card-wide-span: 1;
+}
+
+/* One column: a side panel took the rest, the wide card fills the row. */
+@utility card-grid-single {
+	--card-grid-cols: 1;
+	--card-wide-span: 1;
+}
+
+/* Spans all columns but one: two of three, one of two in card-grid-narrow,
+   so a wide card always sits beside a one-column card. */
+@utility card-wide {
+	@variant lg {
+		grid-column: span var(--card-wide-span, 2) / span var(--card-wide-span, 2);
+	}
+}
+
+/* Spans two rows: a long list beside stacked wide cards. */
+@utility card-tall {
+	@apply lg:row-span-2;
 }
 
 /* Main column with a fixed side column from lg up. */
@@ -106,6 +152,15 @@
 @utility tab {
 	@apply flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label whitespace-nowrap text-text-muted transition-colors hover:bg-surface-1 aria-[current=page]:border-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent-hover aria-[current=page]:ring-2 aria-[current=page]:ring-accent;
 	height: 42px;
+}
+
+/* Horizontal scroller without a visible bar (nav and chip rows). */
+@utility scrollbar-none {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
 }
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
@@ -246,6 +301,12 @@
 	@apply text-subheading font-semibold text-text;
 }
 
+/* Title of a main settings or form card (savvy's profile and security forms);
+   side cards keep card-title. */
+@utility card-heading {
+	@apply mb-4 text-heading font-semibold text-text;
+}
+
 @utility card-lede {
 	@apply text-body-sm text-text-muted;
 }
@@ -279,6 +340,17 @@
 	@apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-tile-tint text-text-subtle;
 }
 
+/* Product picture at the start of a row; `thumb-lg` for detail lists. */
+@utility thumb {
+	@apply shrink-0 rounded-md border border-border-soft bg-white object-contain;
+	width: var(--thumb-size, 2.25rem);
+	height: var(--thumb-size, 2.25rem);
+}
+
+@utility thumb-lg {
+	--thumb-size: 3.25rem;
+}
+
 @utility avatar {
 	@apply flex size-8 flex-none items-center justify-center rounded-full bg-accent-50 text-body-sm font-semibold text-accent-800;
 }
@@ -286,6 +358,11 @@
 /* Row in a stacked list; `data-active` marks the highlighted one. */
 @utility list-row {
 	@apply flex items-center gap-3.75 rounded-xl border border-border bg-surface px-4.5 py-3.75 transition-colors hover:border-border-field data-active:border-accent-100 data-active:bg-accent-50 data-active:hover:border-accent-200;
+}
+
+/* Session or device row; `data-current` marks this device. */
+@utility session-row {
+	@apply flex items-start gap-3 rounded-xl bg-surface-1 p-3 data-current:border data-current:border-accent-200 data-current:bg-accent-50;
 }
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
@@ -341,6 +418,11 @@
 	line-height: 1.5rem;
 }
 
+/* Read-only value shown in a field frame (e-mail from the identity provider). */
+@utility readonly-field {
+	@apply flex h-11 w-full items-center gap-3 rounded-md border border-border-field bg-surface-1 px-3 text-text-muted;
+}
+
 @utility label {
 	@apply mb-1 block text-sm font-medium text-text-ink2;
 }
@@ -373,6 +455,11 @@
 @utility badge {
 	@apply inline-flex flex-none items-center rounded-full px-2.5 py-0.5 text-eyebrow whitespace-nowrap;
 	border: 1px solid var(--badge-border, transparent);
+}
+
+/* Small accent tag inside a row ("Aktuelle Sitzung"). */
+@utility tag {
+	@apply inline-flex items-center rounded-full bg-accent-100 px-2 py-px text-tag font-semibold text-accent-900;
 }
 
 @utility badge-neutral {
@@ -436,6 +523,61 @@
 	@apply h-2.5 overflow-hidden rounded-full bg-border;
 }
 
+/* Chart row: label, a `progress` track, value. Columns stay the same width
+   from row to row so the bars line up; `bar-row-wide` gives the label room
+   for names and sizes the value to its content. */
+@utility bar-row {
+	@apply grid items-center gap-3 py-0.75;
+	grid-template-columns:
+		var(--bar-row-label, 5rem) minmax(0, 1fr)
+		var(--bar-row-value, 6rem);
+
+	/* long labels end in an ellipsis instead of wrapping the row */
+	& > :first-child {
+		@apply min-w-0 truncate;
+	}
+}
+
+@utility bar-row-wide {
+	--bar-row-label: minmax(7rem, 10rem);
+	--bar-row-value: auto;
+}
+
+/* Heatmap: a label column and --heatmap-cols cells per row (weekday x hour).
+   A cell mixes border-soft into the accent by --heat, a percentage set
+   inline from the data (style="--heat:42%"). */
+@utility heatmap {
+	@apply grid items-center gap-1;
+	grid-template-columns:
+		var(--heatmap-label, 2.5rem)
+		repeat(var(--heatmap-cols, 12), minmax(0, 1fr));
+}
+
+@utility heatmap-cell {
+	@apply h-7 rounded-sm;
+	background-color: color-mix(
+		in srgb,
+		var(--color-accent) var(--heat, 0%),
+		var(--color-border-soft)
+	);
+}
+
+/* Colour key in a chart legend; the colour is a bg utility next to it. */
+@utility swatch {
+	@apply inline-block size-3 shrink-0 rounded-xs align-middle;
+}
+
+/* Amount or count in a table cell or chart row. */
+@utility num {
+	@apply text-right font-mono text-body-sm whitespace-nowrap tabular-nums;
+}
+
+/* On/off switch on a checkbox, in the form of savvy's ToggleSwitch:
+   <input type="checkbox" class="switch">. */
+@utility switch {
+	@apply relative inline-block h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-transparent bg-border transition-colors duration-200 ease-in-out checked:bg-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:top-0 after:left-0 after:size-5 after:rounded-full after:bg-white after:shadow-xs after:transition-transform after:duration-200 after:ease-in-out checked:after:translate-x-5;
+}
+
 /* ── Links ──────────────────────────────────────────────────────────────── */
 
 @utility link {
@@ -464,7 +606,8 @@
 		}
 
 		& th {
-			@apply px-7.5 py-3 text-left text-section-eyebrow text-text-subtle uppercase;
+			@apply py-3 text-left text-section-eyebrow text-text-subtle uppercase;
+			padding-inline: var(--data-table-px, --spacing(7.5));
 		}
 
 		& tbody tr {
@@ -472,8 +615,28 @@
 		}
 
 		& td {
-			@apply px-7.5 py-3.5 text-body whitespace-nowrap text-text-ink2;
+			@apply py-3.5 text-body text-text-ink2;
+			padding-inline: var(--data-table-px, --spacing(7.5));
+			white-space: var(--data-table-wrap, nowrap);
 		}
+	}
+
+	/* Table inside a card: no outer cell padding, the card pads it. */
+	.data-table-flush {
+		--data-table-px: --spacing(3);
+
+		& :is(th, td):first-child {
+			padding-left: 0;
+		}
+
+		& :is(th, td):last-child {
+			padding-right: 0;
+		}
+	}
+
+	/* Cells wrap their text instead of widening the table. */
+	.data-table-wrap {
+		--data-table-wrap: normal;
 	}
 
 	/* Label/value pairs: <dl class="dl-list"><div><dt/><dd/></div>…</dl>. */
@@ -490,6 +653,54 @@
 
 		& dd {
 			@apply m-0 text-label font-normal text-text;
+		}
+	}
+
+	/* Collapsible group: <details class="disclosure"><summary>…</summary>…</details>.
+	   The summary may be a grid row such as bar-row, so the turning marker
+	   sits before its first child. Consecutive groups get a hairline. */
+	.disclosure {
+		& + .disclosure {
+			@apply border-t border-border-soft;
+		}
+
+		& > summary {
+			@apply cursor-pointer list-none;
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			& > :first-child::before {
+				content: '▸';
+				@apply inline-block w-4 text-text-faint transition-transform duration-150;
+			}
+		}
+
+		&[open] > summary > :first-child::before {
+			@apply rotate-90;
+		}
+	}
+
+	/* Numbered steps: <ol class="steps"><li><span>…</span></li></ol>, an
+	   accent circle per step. */
+	.steps {
+		@apply grid gap-4;
+		counter-reset: step;
+
+		& > li {
+			@apply grid items-start gap-3;
+			grid-template-columns: --spacing(7) minmax(0, 1fr);
+			counter-increment: step;
+		}
+
+		& > li::before {
+			content: counter(step);
+			@apply grid size-7 place-items-center rounded-full bg-accent-50 text-label font-bold text-accent;
+		}
+
+		& > li > * {
+			@apply pt-1;
 		}
 	}
 }

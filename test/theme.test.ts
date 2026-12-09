@@ -43,12 +43,16 @@ describe('components.css', () => {
 		expect(css).toContain(`.${name} {`);
 	});
 
-	it.each(['.data-table', '.dl-list'])(
-		'emits descendant block %s',
-		(selector) => {
-			expect(css).toContain(`${selector} {`);
-		}
-	);
+	it.each([
+		'.data-table',
+		'.data-table-flush',
+		'.data-table-wrap',
+		'.dl-list',
+		'.disclosure',
+		'.steps'
+	])('emits descendant block %s', (selector) => {
+		expect(css).toContain(`${selector} {`);
+	});
 
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
@@ -79,6 +83,20 @@ describe('components.css', () => {
 		}
 	});
 
+	it('sets the card-grid column count through a custom property', () => {
+		const narrow = css.slice(
+			css.indexOf('.card-grid-narrow {'),
+			css.indexOf('}', css.indexOf('.card-grid-narrow {'))
+		);
+		expect(narrow).toContain('--card-grid-cols: 2');
+		expect(narrow).not.toMatch(/\sgrid-template-columns:/);
+		expect(css).toContain('repeat(var(--card-grid-cols, 3), minmax(0, 1fr))');
+		expect(narrow).toContain('--card-wide-span: 1');
+		expect(css).toContain(
+			'span var(--card-wide-span, 2) / span var(--card-wide-span, 2)'
+		);
+	});
+
 	it('drops the card shadow in dark mode', () => {
 		expect(css).toMatch(/prefers-color-scheme: dark[\s\S]*--shadow-card: none/);
 	});
@@ -96,5 +114,51 @@ describe('components.css', () => {
 		expect(css).toContain('[aria-current="page"]');
 		expect(css).toMatch(/aria-pressed="true"/);
 		expect(css).toContain(':has(*:checked)');
+	});
+});
+
+describe('components.css, blocks for sift', () => {
+	const rule = (selector: string) =>
+		css.slice(
+			css.indexOf(`${selector} {`),
+			css.indexOf('}', css.indexOf(`${selector} {`))
+		);
+
+	it('sizes bar-row columns through custom properties', () => {
+		expect(rule('.bar-row')).toContain('var(--bar-row-label, 5rem)');
+		expect(rule('.bar-row-wide')).toContain('--bar-row-value: auto');
+		expect(rule('.bar-row-wide')).not.toMatch(/\sgrid-template-columns:/);
+	});
+
+	it('pads and wraps data-table cells through custom properties', () => {
+		expect(css).toContain('var(--data-table-px,');
+		expect(css).toContain('white-space: var(--data-table-wrap, nowrap)');
+		expect(rule('.data-table-wrap')).toContain('--data-table-wrap: normal');
+	});
+
+	it('turns the switch knob when the checkbox is checked', () => {
+		expect(css).toMatch(/\.switch[\s\S]*?:checked[\s\S]*?::after/);
+		expect(rule('.switch')).toContain('appearance: none');
+	});
+
+	it('marks the open disclosure and numbers the steps', () => {
+		expect(css).toMatch(/\[open\] > summary > :first-child::before/);
+		expect(css).toContain('counter-increment: step');
+	});
+});
+
+describe('base.css', () => {
+	it('sets the ground and text on body', () => {
+		const body = css.match(/\n\s*body \{([^}]*)\}/)?.[1] ?? '';
+		expect(body).toContain('var(--color-ground)');
+		expect(body).toContain('var(--color-text)');
+	});
+
+	it('keeps the scrollbar gutter stable', () => {
+		expect(css).toContain('scrollbar-gutter: stable');
+	});
+
+	it('gives every select the chevron', () => {
+		expect(css).toMatch(/select \{[^}]*appearance: none/);
 	});
 });
