@@ -5,7 +5,7 @@ Gemeinsames Tailwind-v4-Theme für [savvy](https://github.com/sbaerlocher/savvy)
 ## Einbinden
 
 ```sh
-npm install --save-dev github:sbaerlocher/design#v0.2.0
+npm install --save-dev github:sbaerlocher/design#v0.3.0
 ```
 
 ```css
@@ -25,7 +25,7 @@ Die Schriften lädt jede App selbst, das Theme nennt nur die Familien. App-eigen
 | Seitenrahmen       | `page`, `page-container`, `page-header`, `page-title`, `page-subtitle`, `page-actions`, `layout-grid` (1 → 3 Spalten), `layout-2-1` (Hauptbereich über 2 Spalten), `layout-aside`, `layout-main`, `layout-side` |
 | Navigation         | `topnav`, `topnav-row`, `topnav-brand`, `nav-link`, `icon-btn`, `icon-btn-sm`, `tabs`, `tab`                                                                                                                    |
 | Footer             | `footer`, `footer-grid`, `footer-heading`, `footer-bottom`                                                                                                                                                      |
-| Flächen            | `card`, `card-danger`, `panel`, `panel-head`, `panel-count`, `panel-empty`, `inset-box`, `dropdown`, `modal`                                                                                                    |
+| Flächen            | `card` (erhöht), `card-flat` (Formulare), `card-danger`, `panel`, `panel-head`, `panel-count`, `panel-empty`, `inset-box`, `dropdown`, `modal`                                                                  |
 | Text               | `eyebrow`, `section-label`, `card-title`, `card-lede`, `field-caption`                                                                                                                                          |
 | Kennzahlen, Listen | `stat-tile`, `stat-value`, `stat-label`, `tile-grid`, `icon-tile`, `avatar`, `list-row`                                                                                                                         |
 | Buttons            | `btn` mit `btn-sm`, `btn-xs`, `btn-primary`, `btn-ghost`, `btn-danger`; `title-action`                                                                                                                          |

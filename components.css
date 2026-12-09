@@ -128,8 +128,13 @@
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
 
-/* Content card: the bordered panel for a section. */
+/* Content card: the raised tile of savvy's dashboard and merchant list. */
 @utility card {
+	@apply rounded-xl border border-border/80 bg-surface p-6 shadow-card;
+}
+
+/* Flat card with a full border, for forms and settings sections. */
+@utility card-flat {
 	@apply rounded-xl border border-border bg-surface p-6;
 }
 
