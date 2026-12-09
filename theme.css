@@ -106,6 +106,11 @@
 	--color-border-soft: #ece7de;
 	--color-border-strong: #e0dace;
 	--color-border-field: #d8d2c8;
+	--color-card-edge: color-mix(
+		in srgb,
+		var(--color-border) 80%,
+		transparent
+	); /* raised card edge */
 	--color-border-chip: #d3ccbe;
 	--color-line: #ddd7cc;
 
@@ -223,6 +228,7 @@
 		--color-border: #322e29;
 		--color-border-soft: #2a2622;
 		--color-border-field: #3d3832;
+		--color-card-edge: #3d3832; /* no shadow in dark, the edge carries the card */
 		--color-line: #322e29; /* sift has no separate hairline in dark */
 		--color-tile-tint: #2a2622;
 
@@ -254,5 +260,6 @@
 
 		--shadow-sm: none;
 		--shadow-accent: none;
+		--shadow-card: none;
 	}
 }
