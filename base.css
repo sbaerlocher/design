@@ -1,0 +1,43 @@
+/* Element base for savvy and sift, from savvy's app.css. Import it after
+   Tailwind's Preflight, which it builds on:
+
+       @import 'tailwindcss';
+       @import '@sbaerlocher/design/theme.css';
+       @import '@sbaerlocher/design/base.css';
+
+   Only rules every app wants on bare elements live here; anything with a
+   look of its own is a block in components.css. */
+
+@layer base {
+	/* Reserve the scrollbar gutter, so pages do not shift sideways when their
+	   height crosses the viewport. */
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	body {
+		@apply bg-ground font-sans text-text antialiased;
+	}
+
+	/* Preflight drops the pointer from buttons; links and buttons both look
+	   clickable in the apps. */
+	button:not(:disabled),
+	[role='button']:not([aria-disabled='true']) {
+		cursor: pointer;
+	}
+
+	/* One chevron for every drop-down <select>, the same in every browser and
+	   in the theme's text colour; listboxes (multiple, size > 1) keep none. */
+	select:not([multiple], [size]:not([size='1'])) {
+		appearance: none;
+		background-image:
+			linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+			linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+		background-repeat: no-repeat;
+		background-position:
+			right 1.0625rem center,
+			right 0.75rem center;
+		background-size: 0.3125rem 0.3125rem;
+		padding-right: 2.25rem;
+	}
+}

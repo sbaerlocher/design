@@ -2,12 +2,13 @@
 
 # design
 
-Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Two files, `theme.css` (tokens) and `components.css` (building blocks as `@utility`), consumed as a git dependency (`github:sbaerlocher/design#vX.Y.Z`) and imported after `tailwindcss`.
+Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Three files, `theme.css` (tokens), `base.css` (element base on top of Tailwind's Preflight) and `components.css` (building blocks as `@utility`), consumed as a git dependency (`github:sbaerlocher/design#vX.Y.Z`) and imported after `tailwindcss`.
 
 ## What belongs here
 
 - Tokens both apps use: fonts, type steps, neutrals, text, borders, accent and status scales, radius, shadows, spacing.
 - The dark-mode override (`prefers-color-scheme`), unlayered so it wins over the theme layer.
+- Element base both apps share (`base.css`, in `@layer base`): only rules for bare elements, never a look of its own.
 
 - Building blocks savvy already uses (`card`, `btn*`, `input`, `label`, `badge*` …), written only with theme tokens. savvy is the reference: a block enters the package in savvy's form, and sift adapts to it, never the other way round.
 
