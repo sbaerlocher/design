@@ -1,3 +1,5 @@
 @import 'tailwindcss' source(none);
 @import '../theme.css';
+@import '../components.css';
 @source inline("bg-ground bg-accent text-text text-danger-800 rounded-2xl p-tile text-stat font-mono");
+@source inline("card btn btn-sm btn-xs btn-primary btn-ghost btn-danger btn-text input label control title-action eyebrow badge badge-neutral badge-success badge-warning badge-danger sm:card");

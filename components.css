@@ -1,0 +1,91 @@
+/* Shared building blocks for savvy and sift, taken from savvy.
+
+   These are @utility, not @layer components: a utility gets variant copies
+   (`sm:card`, `hover:btn-primary`) and is only emitted where a template uses
+   it. Tailwind sorts utilities with fewer declarations after those with
+   more, so a size or colour modifier (`btn-sm`, `btn-primary`) overrides the
+   matching part of `btn`.
+
+   Colours come from theme.css tokens only, so the blocks follow dark mode. */
+
+/* Content card: the bordered white panel savvy uses for every section. */
+@utility card {
+	@apply rounded-xl border border-border bg-surface p-6;
+}
+
+/* Buttons: `btn` sets shape and type, a colour modifier sets the fill. */
+@utility btn {
+	@apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-sm {
+	@apply px-3 py-1.5 text-sm;
+}
+
+@utility btn-xs {
+	@apply px-3 py-1 text-xs;
+}
+
+@utility btn-primary {
+	@apply bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+}
+
+@utility btn-ghost {
+	@apply border border-border-field bg-surface text-text-ink2 hover:bg-surface-1 focus-visible:ring-2 focus-visible:ring-text-faint focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+}
+
+@utility btn-danger {
+	@apply bg-danger-600 text-on-accent hover:bg-danger-800 focus-visible:ring-2 focus-visible:ring-danger-600 focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+}
+
+@utility btn-text {
+	@apply bg-transparent px-0 text-accent hover:text-accent-800;
+}
+
+/* Form field. 16px keeps iOS Safari from zooming on focus; it is a platform
+   constraint, not a type step, so it stays a literal 1rem. */
+@utility input {
+	@apply w-full rounded-md border border-border-field bg-surface px-3 py-2 text-text placeholder:text-text-faint focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none;
+	font-size: 1rem;
+}
+
+@utility label {
+	@apply mb-1 block text-sm font-medium text-text-ink2;
+}
+
+/* 42px matches the height of `input`; a platform control size, not a token. */
+@utility control {
+	height: 42px;
+}
+
+/* Action on the right of a page title: 42px, field border on surface. */
+@utility title-action {
+	@apply flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label transition-colors hover:bg-surface-1;
+	height: 42px;
+}
+
+/* Uppercase kicker above a section. */
+@utility eyebrow {
+	@apply text-eyebrow text-text-subtle uppercase;
+}
+
+/* Status badge: `badge` sets the shape, a tone modifier the colours. */
+@utility badge {
+	@apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+@utility badge-neutral {
+	@apply border border-border bg-surface-1 text-text-subtle;
+}
+
+@utility badge-success {
+	@apply bg-success-100 text-success-800;
+}
+
+@utility badge-warning {
+	@apply bg-warning-100 text-warning-800;
+}
+
+@utility badge-danger {
+	@apply bg-danger-100 text-danger-800;
+}

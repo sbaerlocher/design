@@ -28,3 +28,30 @@ describe('theme.css', () => {
 		);
 	});
 });
+
+describe('components.css', () => {
+	it.each([
+		'.card',
+		'.btn',
+		'.btn-primary',
+		'.input',
+		'.eyebrow',
+		'.badge-success'
+	])('emits building block %s', (selector) => {
+		expect(css).toContain(`${selector} {`);
+	});
+
+	it('emits variant copies', () => {
+		expect(css).toContain('.sm\\:card');
+	});
+
+	it('orders modifiers after the base block', () => {
+		expect(css.indexOf('.btn-sm {')).toBeGreaterThan(css.indexOf('.btn {'));
+		expect(css.indexOf('.btn-primary {')).toBeGreaterThan(
+			css.indexOf('.btn {')
+		);
+		expect(css.indexOf('.badge-success {')).toBeGreaterThan(
+			css.indexOf('.badge {')
+		);
+	});
+});

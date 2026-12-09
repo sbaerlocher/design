@@ -1,7 +1,7 @@
 {
 	"name": "@sbaerlocher/design",
-	"version": "0.1.0",
-	"description": "Shared Tailwind v4 theme for savvy and sift",
+	"version": "0.2.0",
+	"description": "Shared Tailwind v4 theme and building blocks for savvy and sift",
 	"license": "MIT",
 	"private": true,
 	"type": "module",
@@ -10,10 +10,12 @@
 			"style": "./theme.css",
 			"default": "./theme.css"
 		},
-		"./theme.css": "./theme.css"
+		"./theme.css": "./theme.css",
+		"./components.css": "./components.css"
 	},
 	"files": [
-		"theme.css"
+		"theme.css",
+		"components.css"
 	],
 	"scripts": {
 		"dev": "tailwindcss -i test/input.css -o dist/theme.css --watch",
