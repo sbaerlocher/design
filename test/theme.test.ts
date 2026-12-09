@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // Builds test/input.css with the Tailwind CLI, the same way an app would.
@@ -29,29 +30,42 @@ describe('theme.css', () => {
 	});
 });
 
+const blocks = [
+	...readFileSync('components.css', 'utf8').matchAll(/@utility ([a-z0-9-]+)/g)
+].map((m) => m[1]);
+
 describe('components.css', () => {
-	it.each([
-		'.card',
-		'.btn',
-		'.btn-primary',
-		'.input',
-		'.eyebrow',
-		'.badge-success'
-	])('emits building block %s', (selector) => {
-		expect(css).toContain(`${selector} {`);
+	it('defines the catalogue', () => {
+		expect(blocks.length).toBeGreaterThan(60);
 	});
+
+	it.each(blocks)('emits building block .%s', (name) => {
+		expect(css).toContain(`.${name} {`);
+	});
+
+	it.each(['.data-table', '.dl-list'])(
+		'emits descendant block %s',
+		(selector) => {
+			expect(css).toContain(`${selector} {`);
+		}
+	);
 
 	it('emits variant copies', () => {
-		expect(css).toContain('.sm\\:card');
+		expect(css).toContain('.lg\\:card');
 	});
 
-	it('orders modifiers after the base block', () => {
-		expect(css.indexOf('.btn-sm {')).toBeGreaterThan(css.indexOf('.btn {'));
-		expect(css.indexOf('.btn-primary {')).toBeGreaterThan(
-			css.indexOf('.btn {')
+	it('sizes buttons through custom properties, not competing utilities', () => {
+		const xs = css.slice(
+			css.indexOf('.btn-xs {'),
+			css.indexOf('}', css.indexOf('.btn-xs {'))
 		);
-		expect(css.indexOf('.badge-success {')).toBeGreaterThan(
-			css.indexOf('.badge {')
-		);
+		expect(xs).toContain('--btn-px');
+		expect(xs).not.toMatch(/\bpadding|font-size/);
+	});
+
+	it('marks state with attributes', () => {
+		expect(css).toContain('[aria-current="page"]');
+		expect(css).toMatch(/aria-pressed="true"/);
+		expect(css).toContain(':has(*:checked)');
 	});
 });
