@@ -54,6 +54,23 @@ describe('components.css', () => {
 		expect(css).toContain('.lg\\:card');
 	});
 
+	it('raises card and lets card-flat drop the shadow', () => {
+		const rule = (name: string) =>
+			css.slice(
+				css.indexOf(`.${name} {`),
+				css.indexOf('}', css.indexOf(`.${name} {`))
+			);
+		expect(rule('card')).toContain(
+			'box-shadow: var(--card-shadow, var(--shadow-card))'
+		);
+		expect(rule('card-flat')).toContain('--card-shadow: none');
+		expect(rule('card-flat')).not.toMatch(/\s(box-shadow|border):/);
+	});
+
+	it('drops the card shadow in dark mode', () => {
+		expect(css).toMatch(/prefers-color-scheme: dark[\s\S]*--shadow-card: none/);
+	});
+
 	it('sizes buttons through custom properties, not competing utilities', () => {
 		const xs = css.slice(
 			css.indexOf('.btn-xs {'),

@@ -128,18 +128,27 @@
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
 
-/* Content card: the raised tile of savvy's dashboard and merchant list. */
+/* Content card: the raised tile of savvy's dashboard and merchant list.
+   Modifiers only set custom properties, so `card card-flat` or
+   `card card-danger` never competes with `card` for a property. */
 @utility card {
-	@apply rounded-xl border border-border/80 bg-surface p-6 shadow-card;
+	@apply rounded-xl bg-surface p-6;
+	border: var(--card-border-width, 1px) solid
+		var(--card-border, var(--color-card-edge));
+	box-shadow: var(--card-shadow, var(--shadow-card));
 }
 
-/* Flat card with a full border, for forms and settings sections. */
+/* Flat card with a full border, for forms and settings: `card card-flat`. */
 @utility card-flat {
-	@apply rounded-xl border border-border bg-surface p-6;
+	--card-border: var(--color-border);
+	--card-shadow: none;
 }
 
+/* Destructive section (delete account): `card card-danger`. */
 @utility card-danger {
-	@apply rounded-xl border-2 border-danger-200 bg-surface p-6;
+	--card-border: var(--color-danger-200);
+	--card-border-width: 2px;
+	--card-shadow: none;
 }
 
 /* Elevated list panel (admin lists): head, toolbar, table. */

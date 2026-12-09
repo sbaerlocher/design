@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **components.css**: `card` is now the raised card of savvy's dashboard and merchant list (soft border, `shadow-card`). The bordered flat card moves to `card-flat`.
+- **components.css**: `card` is now the raised card of savvy's dashboard and merchant list (soft edge, `shadow-card`). The bordered flat card is `card card-flat`, the danger card `card card-danger`; both modifiers only set custom properties.
+- **theme.css**: new `card-edge` colour; dark mode drops `shadow-card` and gives the card edge a visible value.
 
 ## [0.2.0] - 2026-12-09
 
