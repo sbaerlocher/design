@@ -158,7 +158,10 @@ describe('base.css', () => {
 		expect(css).toContain('scrollbar-gutter: stable');
 	});
 
-	it('gives every select the chevron', () => {
-		expect(css).toMatch(/select \{[^}]*appearance: none/);
+	it('gives drop-down selects a themed chevron, listboxes none', () => {
+		expect(css).toMatch(
+			/select:not\(\[multiple\], \[size\]:not\(\[size='1'\]\)\) \{[^}]*appearance: none/
+		);
+		expect(css).toMatch(/var\(--color-text-muted\) 50%/);
 	});
 });

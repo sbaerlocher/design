@@ -66,27 +66,36 @@
 	inherits: false;
 }
 
+@property --card-wide-span {
+	syntax: '*';
+	inherits: false;
+}
+
 @utility card-grid {
 	@apply grid grid-cols-1 gap-6;
 
 	@variant lg {
 		grid-template-columns: repeat(var(--card-grid-cols, 3), minmax(0, 1fr));
 	}
-
-	& > * {
-		@apply min-w-0;
-	}
 }
 
 @utility card-grid-narrow {
 	--card-grid-cols: 2;
-	--card-wide-span: 1;
+
+	/* set on the cards themselves: --card-wide-span does not inherit, so a
+	   grid nested in a card keeps its own default */
+	& > * {
+		--card-wide-span: 1;
+	}
 }
 
 /* One column: a side panel took the rest, the wide card fills the row. */
 @utility card-grid-single {
 	--card-grid-cols: 1;
-	--card-wide-span: 1;
+
+	& > * {
+		--card-wide-span: 1;
+	}
 }
 
 /* Spans all columns but one: two of three, one of two in card-grid-narrow,
@@ -342,7 +351,7 @@
 
 /* Product picture at the start of a row; `thumb-lg` for detail lists. */
 @utility thumb {
-	@apply shrink-0 rounded-md border border-border-soft bg-white object-contain;
+	@apply shrink-0 rounded-md border border-border-soft bg-surface object-contain;
 	width: var(--thumb-size, 2.25rem);
 	height: var(--thumb-size, 2.25rem);
 }
@@ -362,7 +371,7 @@
 
 /* Session or device row; `data-current` marks this device. */
 @utility session-row {
-	@apply flex items-start gap-3 rounded-xl bg-surface-1 p-3 data-current:border data-current:border-accent-200 data-current:bg-accent-50;
+	@apply flex items-start gap-3 rounded-xl border border-transparent bg-surface-1 p-3 data-current:border-accent-200 data-current:bg-accent-50;
 }
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
@@ -416,6 +425,11 @@
 	@apply w-full rounded-md border border-border-field bg-surface px-3 py-2 text-text placeholder:text-text-faint focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none;
 	font-size: 1rem;
 	line-height: 1.5rem;
+
+	/* the drop-down chevron from base.css sits in this padding */
+	&:is(select:not([multiple], [size]:not([size='1']))) {
+		padding-right: 2.25rem;
+	}
 }
 
 /* Read-only value shown in a field frame (e-mail from the identity provider). */
@@ -531,11 +545,6 @@
 	grid-template-columns:
 		var(--bar-row-label, 5rem) minmax(0, 1fr)
 		var(--bar-row-value, 6rem);
-
-	/* long labels end in an ellipsis instead of wrapping the row */
-	& > :first-child {
-		@apply min-w-0 truncate;
-	}
 }
 
 @utility bar-row-wide {
@@ -575,7 +584,20 @@
 /* On/off switch on a checkbox, in the form of savvy's ToggleSwitch:
    <input type="checkbox" class="switch">. */
 @utility switch {
-	@apply relative inline-block h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-transparent bg-border transition-colors duration-200 ease-in-out checked:bg-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:top-0 after:left-0 after:size-5 after:rounded-full after:bg-white after:shadow-xs after:transition-transform after:duration-200 after:ease-in-out checked:after:translate-x-5;
+	@apply inline-block h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-transparent bg-border transition-[background-color,background-position] duration-200 ease-in-out checked:bg-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+	/* the knob is a background circle, so no pseudo element on <input> */
+	background-image: radial-gradient(
+		circle closest-side,
+		var(--color-surface) calc(100% - 1px),
+		transparent
+	);
+	background-size: 1.25rem 1.25rem;
+	background-repeat: no-repeat;
+	background-position: left center;
+
+	&:checked {
+		background-position: right center;
+	}
 }
 
 /* ── Links ──────────────────────────────────────────────────────────────── */
@@ -671,13 +693,17 @@
 				display: none;
 			}
 
-			& > :first-child::before {
+			/* the marker goes before the first element child, or before the
+			   text when the summary has none */
+			& > :first-child::before,
+			&:not(:has(> *))::before {
 				content: '▸';
 				@apply inline-block w-4 text-text-faint transition-transform duration-150;
 			}
 		}
 
-		&[open] > summary > :first-child::before {
+		&[open] > summary > :first-child::before,
+		&[open] > summary:not(:has(> *))::before {
 			@apply rotate-90;
 		}
 	}
@@ -701,6 +727,17 @@
 
 		& > li > * {
 			@apply pt-1;
+			grid-column: 2;
 		}
+	}
+
+	/* Children of grid blocks: here, so a single utility on a child wins. */
+	.card-grid > * {
+		@apply min-w-0;
+	}
+
+	/* long bar-row labels end in an ellipsis instead of wrapping the row */
+	.bar-row > :first-child {
+		@apply min-w-0 truncate;
 	}
 }
