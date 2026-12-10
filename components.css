@@ -351,7 +351,7 @@
 
 /* Product picture at the start of a row; `thumb-lg` for detail lists. */
 @utility thumb {
-	@apply shrink-0 rounded-md border border-border-soft bg-surface object-contain;
+	@apply max-w-none shrink-0 rounded-md border border-border-soft bg-surface object-contain;
 	width: var(--thumb-size, 2.25rem);
 	height: var(--thumb-size, 2.25rem);
 }

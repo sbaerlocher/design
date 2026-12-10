@@ -145,6 +145,10 @@ describe('components.css, blocks for sift', () => {
 		expect(css).toMatch(/\[open\] > summary > :first-child::before/);
 		expect(css).toContain('counter-increment: step');
 	});
+
+	it('lifts the max-width of img from Preflight on thumb', () => {
+		expect(rule('.thumb')).toContain('max-width: none');
+	});
 });
 
 describe('base.css', () => {

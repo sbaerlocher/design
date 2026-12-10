@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-10
+
+### Fixed
+
+- **components.css**: `thumb` lifts Preflight's `max-width: 100%` on `img`, so a thumbnail in an auto-width table cell keeps its width.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added
