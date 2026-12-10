@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
 ### Added
 
 - **theme.css**: `data-theme="light"` on `<html>` opts out of dark mode; without the attribute the theme follows the system as before. The dark override keeps the specificity of `:root`.
@@ -60,3 +62,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **theme.css**: shared Tailwind v4 theme for savvy and sift with light tokens from savvy and a system-driven dark mode from sift.
+
+[Unreleased]: https://github.com/sbaerlocher/design/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/sbaerlocher/design/compare/v0.4.1...v0.5.0
+[0.4.1]: https://github.com/sbaerlocher/design/compare/v0.4.0...v0.4.1
+[0.4.0]: https://github.com/sbaerlocher/design/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/sbaerlocher/design/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/sbaerlocher/design/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/sbaerlocher/design/releases/tag/v0.1.0
