@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **theme.css**: `data-theme="light"` on `<html>` opts out of dark mode; without the attribute the theme follows the system as before. The dark override keeps the specificity of `:root`.
+- **base.css**: savvy's `-webkit-tap-highlight-color: transparent` and `overflow-y: scroll` on `html`, and Edge's password reveal and clear controls hidden. A scroll lock now belongs on `html`, not `body`.
+
+### Changed
+
+- **components.css**: `btn` has no border by default, as in savvy; `btn-ghost` sets `--btn-border-width: 1px` and stays 2px larger than the filled tones.
+- **base.css**: drop-down `<select>` uses savvy's SVG chevron instead of the two gradients, in savvy's grey and in dark mode in the dark `text-muted`.
+
 ## [0.4.1] - 2026-12-10
 
 ### Fixed

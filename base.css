@@ -9,9 +9,13 @@
    look of its own is a block in components.css. */
 
 @layer base {
-	/* Reserve the scrollbar gutter, so pages do not shift sideways when their
-	   height crosses the viewport. */
+	/* Always show the vertical scrollbar, as savvy does, so pages do not shift
+	   sideways when their height crosses the viewport; the gutter covers
+	   browsers with overlay scrollbars. Lock scrolling on html, not body:
+	   body { overflow: hidden } no longer reaches the viewport. */
 	html {
+		-webkit-tap-highlight-color: transparent;
+		overflow-y: scroll;
 		scrollbar-gutter: stable;
 	}
 
@@ -26,18 +30,33 @@
 		cursor: pointer;
 	}
 
-	/* One chevron for every drop-down <select>, the same in every browser and
-	   in the theme's text colour; listboxes (multiple, size > 1) keep none. */
+	/* One chevron for every drop-down <select>, savvy's, the same in every
+	   browser; listboxes (multiple, size > 1) keep none. A data URI cannot read
+	   tokens: light is savvy's grey, dark the dark text-muted. */
 	select:not([multiple], [size]:not([size='1'])) {
 		appearance: none;
-		background-image:
-			linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
-			linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E");
 		background-repeat: no-repeat;
-		background-position:
-			right 1.0625rem center,
-			right 0.75rem center;
-		background-size: 0.3125rem 0.3125rem;
+		background-position: right 0.5rem center;
+		background-size: 1.25rem;
 		padding-right: 2.25rem;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:where(:not([data-theme='light']))
+			select:not([multiple], [size]:not([size='1'])) {
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23a39c90'%3E%3Cpath fill-rule='evenodd' d='M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+		}
+	}
+
+	/* Edge's own reveal and clear controls stack on top of an app's
+	   visibility toggle and swallow its clicks. Two rules, because a browser
+	   that does not know one pseudo-element drops a shared selector list. */
+	input[type='password']::-ms-reveal {
+		display: none;
+	}
+
+	input[type='password']::-ms-clear {
+		display: none;
 	}
 }
