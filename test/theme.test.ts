@@ -110,6 +110,17 @@ describe('components.css', () => {
 		expect(xs).not.toMatch(/\bpadding|font-size/);
 	});
 
+	it('lifts the max-width of img from Preflight on thumb, not on thumb-lg', () => {
+		const rule = (selector: string) =>
+			css.slice(
+				css.indexOf(`${selector} {`),
+				css.indexOf('}', css.indexOf(`${selector} {`))
+			);
+		expect(rule('.thumb')).toContain('max-width: none');
+		expect(rule('.thumb-lg')).toContain('--thumb-size');
+		expect(rule('.thumb-lg')).not.toMatch(/\smax-width:/);
+	});
+
 	it('marks state with attributes', () => {
 		expect(css).toContain('[aria-current="page"]');
 		expect(css).toMatch(/aria-pressed="true"/);
@@ -144,10 +155,6 @@ describe('components.css, blocks for sift', () => {
 	it('marks the open disclosure and numbers the steps', () => {
 		expect(css).toMatch(/\[open\] > summary > :first-child::before/);
 		expect(css).toContain('counter-increment: step');
-	});
-
-	it('lifts the max-width of img from Preflight on thumb', () => {
-		expect(rule('.thumb')).toContain('max-width: none');
 	});
 });
 
