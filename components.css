@@ -377,13 +377,14 @@
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 
 /* Shape and type; a tone modifier sets the colours, a size modifier the
-   padding. Every tone keeps a 1px border so all buttons are the same height. */
+   padding. Only btn-ghost draws a border, as in savvy, so it is 2px larger
+   than the filled tones. */
 @utility btn {
 	@apply inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
 	padding: var(--btn-py, 0.5rem) var(--btn-px, 1rem);
 	font-size: var(--btn-text, var(--text-sm));
 	line-height: var(--btn-leading, var(--text-sm--line-height));
-	border: 1px solid var(--btn-border, transparent);
+	border: var(--btn-border-width, 0) solid var(--btn-border, transparent);
 }
 
 @utility btn-sm {
@@ -403,6 +404,7 @@
 }
 
 @utility btn-ghost {
+	--btn-border-width: 1px;
 	--btn-border: var(--color-border-field);
 	@apply bg-surface text-text-ink2 focus-visible:ring-2 focus-visible:ring-text-faint focus-visible:ring-offset-2 focus-visible:ring-offset-surface enabled:hover:bg-surface-1;
 }

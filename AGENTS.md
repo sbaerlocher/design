@@ -23,7 +23,7 @@ App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftca
 ## Changing a building block
 
 1. Change it in savvy's form first; a block that changes look changes both apps.
-2. A modifier never sets a property its base block sets: Tailwind orders utilities by property, not by name. Pass size or border colour through a custom property (`--btn-px`, `--badge-border`) instead.
+2. A modifier never sets a property its base block sets: Tailwind orders utilities by property, not by name. Pass size or border colour through a custom property (`--btn-px`, `--btn-border`, `--badge-border`) instead.
 3. State is an attribute (`aria-current`, `aria-pressed`, `data-active`), not a modifier class.
 4. A block that styles its children goes into `@layer components`, so a single utility on a child still wins.
 

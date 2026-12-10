@@ -202,17 +202,23 @@
 }
 
 :root {
-	color-scheme: light dark;
 	accent-color: var(--color-accent);
 }
 
-/* Dark mode: follows the system. Values from sift layout.html. Only the steps
+/* Dark mode: follows the system unless <html data-theme="light"> opts out
+   (savvy is light only). The opt-out sits in :where(), so the selector stays
+   as specific as :root and an app's own later override still wins. Values
+   from sift layout.html. Only the steps
    sift uses are inverted; other scale steps keep their light value, so check
    contrast before using them on a dark surface.
    ponytail: unlayered on purpose, so it beats the theme layer regardless of
    where Tailwind emits it. */
+:root:where(:not([data-theme='light'])) {
+	color-scheme: light dark;
+}
+
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:where(:not([data-theme='light'])) {
 		--color-ground: #141210;
 		--color-surface: #1d1a17;
 		--color-surface-1: #24211d;

@@ -15,7 +15,7 @@ npm install --save-dev github:sbaerlocher/design#v0.4.1
 @import '@sbaerlocher/design/components.css';
 ```
 
-`base.css` setzt auf Tailwinds Preflight auf und bringt die Grundstile von savvy: Grund und Schrift auf `body`, stabile Scrollbar-Rinne, Zeiger auf Buttons und den Pfeil für jedes `<select>`.
+`base.css` setzt auf Tailwinds Preflight auf und bringt die Grundstile von savvy: Grund und Schrift auf `body`, stabile Scrollbar-Rinne und immer sichtbare Scrollbar, kein Tipp-Highlight, Zeiger auf Buttons, den Pfeil für jedes `<select>` und keinen eigenen Passwort-Knopf von Edge.
 
 Die Schriften lädt jede App selbst, das Theme nennt nur die Familien. App-eigene Tokens (bei savvy z. B. Glass, Material 3, Giftcard) bleiben in der App und ergänzen das Theme mit einem eigenen `@theme`-Block.
 
@@ -46,7 +46,7 @@ Massstab ist savvy: Ein Baustein kommt in der Form ins Paket, die savvy nutzt, u
 
 ## Dunkler Modus
 
-Folgt `prefers-color-scheme`. Umgestellt sind die Flächen-, Text-, Rand- und Akzent-Tokens sowie die Status-Stufen 50, 100, 200, 600 und 800. Die übrigen Stufen behalten den hellen Wert.
+Folgt `prefers-color-scheme`. Eine App, die nur hell sein soll, setzt `data-theme="light"` auf `<html>`; ohne das Attribut gilt der Systemmodus. Umgestellt sind die Flächen-, Text-, Rand- und Akzent-Tokens sowie die Status-Stufen 50, 100, 200, 600 und 800. Die übrigen Stufen behalten den hellen Wert.
 
 ## Prüfen
 

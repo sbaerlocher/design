@@ -28,6 +28,15 @@ describe('theme.css', () => {
 			/prefers-color-scheme: dark[\s\S]*--color-ground: #141210/
 		);
 	});
+
+	it('lets <html data-theme="light"> opt out of dark mode', () => {
+		expect(css).toMatch(
+			/:root:where\(:not\(\[data-theme='light'\]\)\) \{\s*color-scheme: light dark/
+		);
+		expect(css).toMatch(
+			/prefers-color-scheme: dark\) \{\s*:root:where\(:not\(\[data-theme='light'\]\)\) \{\s*--color-ground/
+		);
+	});
 });
 
 const blocks = [
@@ -110,6 +119,22 @@ describe('components.css', () => {
 		expect(xs).not.toMatch(/\bpadding|font-size/);
 	});
 
+	it('draws a border only on btn-ghost', () => {
+		const rule = (selector: string) =>
+			css.slice(
+				css.indexOf(`${selector} {`),
+				css.indexOf('}', css.indexOf(`${selector} {`))
+			);
+		expect(css).toMatch(
+			/\.btn \{[^]*?border: var\(--btn-border-width, 0\) solid var\(--btn-border, transparent\);\n\s*\}/
+		);
+		expect(rule('.btn-ghost')).toContain('--btn-border-width: 1px');
+		expect(rule('.btn-ghost')).toContain(
+			'--btn-border: var(--color-border-field)'
+		);
+		expect(rule('.btn-ghost')).not.toMatch(/\sborder:/);
+	});
+
 	it('lifts the max-width of img from Preflight on thumb, not on thumb-lg', () => {
 		const rule = (selector: string) =>
 			css.slice(
@@ -166,13 +191,25 @@ describe('base.css', () => {
 	});
 
 	it('keeps the scrollbar gutter stable', () => {
-		expect(css).toContain('scrollbar-gutter: stable');
+		const html = css.match(/\n\s*html \{([^}]*)\}/)?.[1] ?? '';
+		expect(html).toContain('scrollbar-gutter: stable');
+		expect(html).toContain('overflow-y: scroll');
+		expect(html).toContain('-webkit-tap-highlight-color: transparent');
 	});
 
-	it('gives drop-down selects a themed chevron, listboxes none', () => {
+	it("gives drop-down selects savvy's chevron, listboxes none", () => {
 		expect(css).toMatch(
 			/select:not\(\[multiple\], \[size\]:not\(\[size='1'\]\)\) \{[^}]*appearance: none/
 		);
-		expect(css).toMatch(/var\(--color-text-muted\) 50%/);
+		expect(css).toContain("fill='%236b7280'");
+		expect(css).toContain('background-position: right 0.5rem center');
+		expect(css).toMatch(
+			/prefers-color-scheme: dark[\s\S]*select[^{]*\{[^}]*fill='%23a39c90'/
+		);
+	});
+
+	it("hides Edge's password reveal", () => {
+		expect(css).toMatch(/::-ms-reveal \{\s*display: none/);
+		expect(css).toMatch(/::-ms-clear \{\s*display: none/);
 	});
 });
