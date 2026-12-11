@@ -2,8 +2,9 @@
 #
 # Lint, format, typecheck, tests, build and dependency audit run in the shared
 # ci-js reusable. There is no coverage: the tests check the Tailwind build
-# output, not JavaScript code. CodeQL and the AI review run as jobs here
-# (public-repo convention). No merge.yml: nothing deploys, consumers pin tags.
+# output, not JavaScript code. CodeQL runs as a job here (public-repo
+# convention); the AI review runs in pull-request-review.yml. No merge.yml:
+# nothing deploys, consumers pin tags.
 name: Pull Request
 run-name: |
   Pull Request by @${{ github.actor }}
@@ -42,20 +43,9 @@ jobs:
       package-manager: npm
       concurrency-suffix: code
 
-  claude-review:
-    name: Claude Code Review
-    uses: sbaerlocher/.github/.github/workflows/ai-claude-review.yml@2026-11-29
-    permissions:
-      contents: read
-      pull-requests: write
-      issues: read
-      id-token: write
-    secrets:
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-
   # Single required check: runs the secret scan itself and fails when a job in
-  # `needs` failed or was cancelled. Every job except the Claude review belongs
-  # in `needs`. `always()` on the steps too, or a cancelled run reports green.
+  # `needs` failed or was cancelled. Every job belongs in `needs`. `always()`
+  # on the steps too, or a cancelled run reports green.
   all-checks:
     name: All Checks Passed
     if: always()
