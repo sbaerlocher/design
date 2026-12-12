@@ -286,7 +286,7 @@
 }
 
 @utility dropdown {
-	@apply overflow-hidden rounded-2xl border border-border bg-surface shadow-panel;
+	@apply overflow-hidden rounded-xl border border-border bg-surface shadow-panel;
 }
 
 @utility modal {
