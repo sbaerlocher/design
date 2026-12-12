@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **components.css**: `sparkline`, a mini column chart for a table cell with one child per period (sift's product list); `progress` is a flex track, so several fills stack into one bar without an extra `flex` and a fill needs no `h-full`.
+- **Storybook**: a Foundations page with every colour, type step, spacing, radius and shadow token, read from `theme.css` and `platform.css` at build time.
+- **platform.css**: native phone chrome in the form of savvy's screens: iOS liquid glass, Android Material 3 tokens, mobile nav offsets, the top offset for the installed iOS PWA (`main-ios-top`, from savvy #584) and the iOS and M3 form skins, exported as `@sbaerlocher/design/platform.css`, with dark values that follow the theme's dark surfaces.
+- **Storybook**: phone templates (wallet and settings for iOS and Android) and the desktop templates at tablet width.
+- **components.css**: `title-action-primary` for the filled main action in the title row, as on savvy's admin and notification pages.
+- **components.css**: `data-warn` on a `data-table` row tints it and draws a warning edge without moving the cells, for rows that need attention.
+- **components.css**: `card-edge` for a coloured left edge in the form of savvy's wallet tiles and detail card; the app sets the colour with `--edge`.
+- **components.css**: `title-action-danger` for a destructive title action (delete), as on savvy's detail pages.
+- **components.css**: `back-link` for the back link in the eyebrow slot of a detail or form page, in savvy's form: eyebrow step without uppercase.
+- **Storybook**: a grid overview under Layout/Grids and page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list) and sift's statistics and table pages, built only from the package's building blocks.
+- **components.css**: `.data-table-fit` as the scroll wrapper of a `data-table`; below 56rem it narrows the cell padding and hides columns marked `col-optional`, so a table beside a filter panel fits without scrolling sideways.
+
+### Changed
+
+- **components.css**: `page-title` sits 6px below the eyebrow or back link instead of 2px, so the kicker and the title no longer read as one block.
+- **components.css**: `.disclosure` is redesigned: a chevron icon that turns, a hover and focus state on the summary, a bold open summary, the body indented under the summary text on a guide line, and `data-selected` to highlight a group. The summary is now a row of the chevron and its content: wrap what was the summary's own markup in a child, e.g. `<summary class="bar-row">…</summary>` becomes `<summary><div class="bar-row">…</div></summary>`, and drop the `pl-4` offsets.
+
+### Removed
+
+- **components.css**: `data-table-flush`. A table always sits in a `panel`, so every table has the same edge-to-edge head: replace `<div class="card">…<table class="data-table data-table-flush">` with `<section class="panel"><div class="panel-head">…</div><div class="data-table-fit border-t border-border-soft"><table class="data-table">`.
+- **components.css**: `empty-card`. A stand-alone empty state is `card card-flat` with `empty-state` inside: replace `<div class="empty-card">…</div>` with `<div class="card card-flat"><div class="empty-state">…</div></div>`.
+- **components.css**: `layout-aside`, `layout-main` and `layout-side`. Every page with a main and a side column now uses `layout-2-1`: replace `layout-aside` with `layout-2-1 items-start`, drop `layout-main`, and replace `layout-side` with `flex flex-col gap-5` if the side column stacks cards.
+
+### Fixed
+
+- **components.css**: a `title-action` in a `toolbar` is 40px high like the search field beside it; in the title row it stays 42px (`--title-action-h`).
+- **components.css**: `heatmap-cell` shows any value with at least 15% of the accent, and a cell marked `data-empty` keeps the plain base, so small values stay apart from empty cells in dark mode. Migration: mark cells without a value with `data-empty`, or they show the 15% floor.
+- **theme.css**: Tailwind's `dark:` variant follows the same condition as the dark tokens, so a `dark:` utility in an app stays light under `data-theme="light"` (savvy's confirm dialog turned dark on a light page).
+- **components.css**: `modal` and `dropdown` take the 13px radius of the card family instead of 18px and 15px; `empty-state` uses `text-sm` as savvy's empty state.
+- **components.css**: `panel` takes the radius, border and shadow of `card`, so a table panel and the cards beside it look like one set.
+- **components.css**: `badge` takes savvy's pill form: eyebrow size at medium weight without tracking, `px-2`; `badge-neutral` uses `text-text-subtle` and `badge-warning` `bg-warning-50`, as savvy's expiry badge.
+- **components.css**: in `card-grid-narrow` a `card-wide` fills the whole row instead of shrinking to one column, a `card-tall` drops to one row, and one-column cards move up into the gaps, so wide charts keep their width while the filter panel is open.
+- **components.css**: `bar-row-wide` keeps the 6rem value column of `bar-row` instead of sizing it per row, so the bars of rows with short and long amounts line up.
+- **components.css**: `badge-warning` has a warning border, so the pill keeps its shape on a tinted warning row.
+- **components.css**: the open marker of `.disclosure` stays in line with the summary text instead of jumping above it when it rotates.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added

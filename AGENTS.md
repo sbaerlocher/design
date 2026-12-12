@@ -2,7 +2,7 @@
 
 # design
 
-Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Three files, `theme.css` (tokens), `base.css` (element base on top of Tailwind's Preflight) and `components.css` (building blocks as `@utility`), consumed as a git dependency (`github:sbaerlocher/design#vX.Y.Z`) and imported after `tailwindcss`.
+Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Four files, `theme.css` (tokens), `base.css` (element base on top of Tailwind's Preflight), `components.css` (building blocks as `@utility`) and `platform.css` (native phone chrome), consumed as a git dependency (`github:sbaerlocher/design#vX.Y.Z`) and imported after `tailwindcss`.
 
 ## What belongs here
 
@@ -12,12 +12,12 @@ Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Three files
 
 - Building blocks savvy already uses (`card`, `btn*`, `input`, `label`, `badge*` …), written only with theme tokens. savvy is the reference: a block enters the package in savvy's form, and sift adapts to it, never the other way round.
 
-App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftcard, transfer, scanner, device chrome). Fonts are named, not loaded; only the Storybook preview loads them (`.storybook/preview-head.html`).
+Native platform chrome lives in `platform.css` (iOS liquid glass, Android Material 3, mobile nav offsets, form skins); the app decides the platform and applies it. Domain tokens stay in the app (savvy: giftcard, transfer, scanner, barcode, device mockups). Fonts are named, not loaded; only the Storybook preview loads them, self-hosted through Fontsource (`.storybook/preview.ts`), never from an external font service.
 
 ## Changing a token
 
 1. Light values come from savvy's design files, dark values from sift. Change both modes together when the token is inverted in dark mode.
-2. A renamed or removed token is breaking for both apps: bump the major version.
+2. A renamed or removed token is breaking for both apps. The package is in beta (0.x): bump the minor version and note the migration under Removed in `CHANGELOG.md`; the major version stays 0 until 1.0 is decided.
 3. Add a check to `test/theme.test.ts` when a token drives a utility the apps rely on.
 
 ## Changing a building block

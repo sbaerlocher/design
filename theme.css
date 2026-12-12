@@ -217,6 +217,19 @@
 	color-scheme: light dark;
 }
 
+/* Tailwind's dark: variant under the same condition as the tokens below, so
+   a dark: utility in an app also stays light under data-theme="light". */
+@custom-variant dark {
+	@media (prefers-color-scheme: dark) {
+		&:where(
+			:root:not([data-theme='light']),
+			:root:not([data-theme='light']) *
+		) {
+			@slot;
+		}
+	}
+}
+
 @media (prefers-color-scheme: dark) {
 	:root:where(:not([data-theme='light'])) {
 		--color-ground: #141210;

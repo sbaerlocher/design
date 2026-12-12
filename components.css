@@ -30,10 +30,13 @@
 	@apply mb-8 flex items-start justify-between gap-4 sm:flex-wrap;
 }
 
+/* 6px below an eyebrow or back link; a lone title keeps no top margin, so
+   it lines up with page-actions. */
 @utility page-title {
-	@apply mt-0.5 truncate text-title text-text;
+	@apply truncate text-title text-text not-first:mt-1.5;
 }
 
+/* Line after the page-header, not inside it: pulls into the header's margin. */
 @utility page-subtitle {
 	@apply -mt-4 mb-8 text-text-subtle;
 }
@@ -59,14 +62,20 @@
 
 /* Dashboard grid of cards: one column, three from lg up, cards in a row share
    its height. `card-wide` spans two columns; `card-grid-narrow` drops to two
-   columns (e.g. while a filter panel takes the third). Column count and wide
-   span are custom properties, so the modifier never competes with card-grid. */
+   columns (e.g. while a filter panel takes the third), where a wide card
+   fills the row. Column count and wide span are custom properties, so the
+   modifiers never compete with card-grid. */
 @property --card-grid-cols {
 	syntax: '*';
 	inherits: false;
 }
 
 @property --card-wide-span {
+	syntax: '*';
+	inherits: false;
+}
+
+@property --card-tall-span {
 	syntax: '*';
 	inherits: false;
 }
@@ -81,11 +90,13 @@
 
 @utility card-grid-narrow {
 	--card-grid-cols: 2;
+	/* a wide card takes the whole row; later one-column cards move up into
+	   the gaps it leaves */
+	grid-auto-flow: dense;
 
-	/* set on the cards themselves: --card-wide-span does not inherit, so a
-	   grid nested in a card keeps its own default */
+	/* a tall card has no stacked wide cards beside it any more */
 	& > * {
-		--card-wide-span: 1;
+		--card-tall-span: 1;
 	}
 }
 
@@ -93,35 +104,28 @@
 @utility card-grid-single {
 	--card-grid-cols: 1;
 
+	/* set on the cards themselves: --card-wide-span does not inherit, so a
+	   grid nested in a card keeps its own default */
 	& > * {
 		--card-wide-span: 1;
+		--card-tall-span: 1;
 	}
 }
 
-/* Spans all columns but one: two of three, one of two in card-grid-narrow,
-   so a wide card always sits beside a one-column card. */
+/* Spans two columns: two of three beside a one-column card, the whole row
+   in card-grid-narrow, one column in card-grid-single. */
 @utility card-wide {
 	@variant lg {
 		grid-column: span var(--card-wide-span, 2) / span var(--card-wide-span, 2);
 	}
 }
 
-/* Spans two rows: a long list beside stacked wide cards. */
+/* Spans two rows: a long list beside stacked wide cards; one row in
+   card-grid-narrow and card-grid-single. */
 @utility card-tall {
-	@apply lg:row-span-2;
-}
-
-/* Main column with a fixed side column from lg up. */
-@utility layout-aside {
-	@apply flex flex-col items-start gap-6 lg:flex-row;
-}
-
-@utility layout-main {
-	@apply w-full min-w-0 flex-1;
-}
-
-@utility layout-side {
-	@apply flex w-full flex-col gap-5 lg:w-90 lg:flex-none;
+	@variant lg {
+		grid-row: span var(--card-tall-span, 2) / span var(--card-tall-span, 2);
+	}
 }
 
 /* ── Navigation ─────────────────────────────────────────────────────────── */
@@ -209,6 +213,16 @@
 	inherits: false;
 }
 
+@property --card-edge-width {
+	syntax: '*';
+	inherits: false;
+}
+
+@property --card-edge-color {
+	syntax: '*';
+	inherits: false;
+}
+
 /* Content card: the raised tile of savvy's dashboard and merchant list.
    Modifiers only set custom properties, so `card card-flat` or
    `card card-danger` never competes with `card` for a property. */
@@ -216,7 +230,24 @@
 	@apply rounded-xl bg-surface p-6;
 	border: var(--card-border-width, 1px) solid
 		var(--card-border, var(--color-card-edge));
+	border-left-width: var(--card-edge-width, var(--card-border-width, 1px));
+	border-left-color: var(
+		--card-edge-color,
+		var(--card-border, var(--color-card-edge))
+	);
 	box-shadow: var(--card-shadow, var(--shadow-card));
+}
+
+/* Coloured left edge in the form of savvy's wallet tiles and detail card:
+   `card card-edge` with the colour set by the app, e.g.
+   style="--edge: #e2001a" for the merchant's brand colour. */
+@utility card-edge {
+	--card-edge-width: 3px;
+	--card-edge-color: color-mix(
+		in srgb,
+		var(--edge, var(--color-accent)) 70%,
+		transparent
+	);
 }
 
 /* Flat card with a full border, for forms and settings: `card card-flat`. */
@@ -232,9 +263,11 @@
 	--card-shadow: none;
 }
 
-/* Elevated list panel (admin lists): head, toolbar, table. */
+/* List panel (admin lists, tables): head, toolbar, table. The shape of a
+   card, so it can sit in a row of cards, but without padding and clipped,
+   so a table reaches the edges. */
 @utility panel {
-	@apply overflow-hidden rounded-4xl border border-border bg-surface shadow-panel;
+	@apply overflow-hidden rounded-xl border border-card-edge bg-surface shadow-card;
 }
 
 @utility panel-head {
@@ -255,11 +288,11 @@
 }
 
 @utility dropdown {
-	@apply overflow-hidden rounded-2xl border border-border bg-surface shadow-panel;
+	@apply overflow-hidden rounded-xl border border-border bg-surface shadow-panel;
 }
 
 @utility modal {
-	@apply w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-panel;
+	@apply w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-panel;
 }
 
 /* Filter side panel: sticky card with a tinted head, groups of chips. */
@@ -299,6 +332,12 @@
 /* Uppercase kicker above a page title. */
 @utility eyebrow {
 	@apply text-eyebrow text-text-subtle uppercase;
+}
+
+/* Back link in the eyebrow slot of a detail or form page: the eyebrow step,
+   but real copy, so no uppercase. */
+@utility back-link {
+	@apply flex w-fit items-center gap-1 text-eyebrow text-text-subtle transition-colors hover:text-text-ink2;
 }
 
 /* Small uppercase label above a group of cards or fields. */
@@ -415,8 +454,40 @@
 
 /* Action on the right of a page title: 42px, field border on surface. */
 @utility title-action {
-	@apply relative flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label transition-colors hover:bg-surface-1 aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
-	height: 42px;
+	@apply relative flex items-center justify-center gap-2 rounded-lg border px-4 text-label transition-colors aria-expanded:border-accent aria-expanded:ring-2 aria-expanded:ring-accent;
+	height: var(--title-action-h, 42px);
+	border-color: var(--title-action-border, var(--color-border-field));
+	background-color: var(--title-action-bg, var(--color-surface));
+	color: var(--title-action-text, inherit);
+
+	&[aria-expanded='true'] {
+		color: var(--title-action-expanded-text, var(--color-accent-hover));
+	}
+
+	/* hover: as Tailwind's variant, only on devices that hover, so a tap
+	   on a phone leaves no stuck fill */
+	@variant hover {
+		background-color: var(--title-action-hover, var(--color-surface-1));
+	}
+}
+
+/* Destructive title action (delete), as savvy's detail pages: tinted fill,
+   danger border and text. */
+@utility title-action-danger {
+	--title-action-border: var(--color-danger-200);
+	--title-action-bg: var(--color-danger-50);
+	--title-action-text: var(--color-danger-800);
+	--title-action-hover: var(--color-danger-100);
+}
+
+/* Filled main action in the title row ("Benutzer erstellen"), as savvy's
+   admin and notification pages. */
+@utility title-action-primary {
+	--title-action-border: var(--color-accent);
+	--title-action-bg: var(--color-accent);
+	--title-action-text: var(--color-on-accent);
+	--title-action-expanded-text: var(--color-on-accent);
+	--title-action-hover: var(--color-accent-hover);
 }
 
 /* ── Forms ──────────────────────────────────────────────────────────────── */
@@ -457,8 +528,11 @@
 	@apply min-w-0 flex-1 bg-transparent text-body text-text placeholder:text-text-placeholder focus:outline-none;
 }
 
+/* Row of search and actions above a list; its title actions take the
+   40px of the search field instead of the 42px of the title row. */
 @utility toolbar {
 	@apply flex gap-2.5;
+	--title-action-h: 2.5rem;
 }
 
 /* Filter chip; selected via aria-pressed or a checked input inside. */
@@ -468,8 +542,11 @@
 
 /* ── Badges and alerts ──────────────────────────────────────────────────── */
 
+/* Pill in the form of savvy's expiry badge: eyebrow size, but medium weight
+   and no tracking, so it reads as a value, not as a kicker. */
 @utility badge {
-	@apply inline-flex flex-none items-center rounded-full px-2.5 py-0.5 text-eyebrow whitespace-nowrap;
+	@apply inline-flex flex-none items-center rounded-full px-2 py-0.5 text-[length:var(--text-eyebrow)] font-medium whitespace-nowrap;
+	line-height: var(--text-eyebrow--line-height);
 	border: 1px solid var(--badge-border, transparent);
 }
 
@@ -479,7 +556,7 @@
 }
 
 @utility badge-neutral {
-	@apply bg-border-soft text-text-strong;
+	@apply bg-border-soft text-text-subtle;
 }
 
 @utility badge-accent {
@@ -491,7 +568,9 @@
 }
 
 @utility badge-warning {
-	@apply bg-warning-100 text-warning-800;
+	@apply bg-warning-50 text-warning-800;
+	/* the border keeps the pill visible on a warning row */
+	--badge-border: var(--color-warning-200);
 }
 
 @utility badge-danger {
@@ -521,27 +600,24 @@
 
 /* ── Empty and loading states ───────────────────────────────────────────── */
 
+/* Empty state inside a list or card; on its own it goes into card card-flat. */
 @utility empty-state {
-	@apply flex flex-col items-center py-12 text-center text-text-subtle;
-}
-
-/* Empty state as its own card (no list around it). */
-@utility empty-card {
-	@apply rounded-2xl border border-border bg-surface px-6 py-11 text-center;
+	@apply flex flex-col items-center py-12 text-center text-sm text-text-subtle;
 }
 
 @utility skeleton {
 	@apply animate-pulse rounded bg-border-soft;
 }
 
-/* Track; the fill is a child with bg-accent and an inline width. */
+/* Track; each fill is a child with a bg colour and an inline width, so
+   several children stack into one bar (one segment per retailer). */
 @utility progress {
-	@apply h-2.5 overflow-hidden rounded-full bg-border;
+	@apply flex h-2.5 overflow-hidden rounded-full bg-border;
 }
 
 /* Chart row: label, a `progress` track, value. Columns stay the same width
    from row to row so the bars line up; `bar-row-wide` gives the label room
-   for names and sizes the value to its content. */
+   for names and keeps the 6rem value column, so short values still line up. */
 @utility bar-row {
 	@apply grid items-center gap-3 py-0.75;
 	grid-template-columns:
@@ -551,12 +627,13 @@
 
 @utility bar-row-wide {
 	--bar-row-label: minmax(7rem, 10rem);
-	--bar-row-value: auto;
 }
 
 /* Heatmap: a label column and --heatmap-cols cells per row (weekday x hour).
    A cell mixes border-soft into the accent by --heat, a percentage set
-   inline from the data (style="--heat:42%"). */
+   inline from the data (style="--heat:42%"). Any value shows at least 15%
+   of the accent, so small values stay apart from empty cells; a cell without
+   data carries data-empty and keeps the plain base. */
 @utility heatmap {
 	@apply grid items-center gap-1;
 	grid-template-columns:
@@ -568,9 +645,19 @@
 	@apply h-7 rounded-sm;
 	background-color: color-mix(
 		in srgb,
-		var(--color-accent) var(--heat, 0%),
+		var(--color-accent) max(var(--heat, 0%), 15%),
 		var(--color-border-soft)
 	);
+
+	&[data-empty] {
+		background-color: var(--color-border-soft);
+	}
+}
+
+/* Mini column chart in a table cell: one child per period, its height set
+   inline from the data (style="height:40%"). */
+@utility sparkline {
+	@apply flex h-6 items-end gap-px;
 }
 
 /* Colour key in a chart legend; the colour is a bg utility next to it. */
@@ -619,6 +706,11 @@
 /* ── Descendant blocks ──────────────────────────────────────────────────── */
 
 @layer components {
+	/* Sparkline columns; a colour or opacity utility on one column wins. */
+	.sparkline > * {
+		@apply min-h-px max-w-2 min-w-px flex-1 rounded-t-xs bg-accent opacity-85;
+	}
+
 	/* Table inside a panel or card: eyebrow head, hairline rows, hover.
 	   In a panel, wrap it in `overflow-x-auto border-t border-border-soft`
 	   below the panel-head, as savvy does. */
@@ -638,6 +730,13 @@
 			@apply border-b border-border-soft transition-colors last:border-b-0 hover:bg-surface-1;
 		}
 
+		/* A row that needs attention (open lines, a check): tinted, with a
+		   warning edge drawn as a shadow so the cells keep their place. */
+		& tbody tr[data-warn] {
+			@apply bg-warning-50 hover:bg-warning-100;
+			box-shadow: inset 3px 0 0 var(--color-warning-400);
+		}
+
 		& td {
 			@apply py-3.5 text-body text-text-ink2;
 			padding-inline: var(--data-table-px, --spacing(7.5));
@@ -645,22 +744,30 @@
 		}
 	}
 
-	/* Table inside a card: no outer cell padding, the card pads it. */
-	.data-table-flush {
-		--data-table-px: --spacing(3);
-
-		& :is(th, td):first-child {
-			padding-left: 0;
-		}
-
-		& :is(th, td):last-child {
-			padding-right: 0;
-		}
-	}
-
 	/* Cells wrap their text instead of widening the table. */
 	.data-table-wrap {
 		--data-table-wrap: normal;
+	}
+
+	/* Scroll wrapper of a data-table whose columns react to its width:
+	   below 56rem (a filter panel beside it, a phone) the cells get less
+	   padding and columns marked col-optional drop out, so the table fits
+	   without scrolling sideways. */
+	.data-table-fit {
+		@apply overflow-x-auto;
+		container: data-table-fit / inline-size;
+	}
+
+	/* named, so a table in any other container (e.g. an app's @container
+	   card) keeps its padding and columns */
+	@container data-table-fit (width < 56rem) {
+		.data-table {
+			--data-table-px: --spacing(4);
+		}
+
+		.data-table .col-optional {
+			display: none;
+		}
 	}
 
 	/* Label/value pairs: <dl class="dl-list"><div><dt/><dd/></div>…</dl>. */
@@ -680,33 +787,58 @@
 		}
 	}
 
-	/* Collapsible group: <details class="disclosure"><summary>…</summary>…</details>.
-	   The summary may be a grid row such as bar-row, so the turning marker
-	   sits before its first child. Consecutive groups get a hairline. */
+	/* Collapsible group: <details class="disclosure"><summary><div>…</div>
+	   </summary>…</details>. The summary is a row of a chevron and its
+	   content (any element, e.g. a bar-row); the body indents under the
+	   summary text and hangs on a guide line. data-selected highlights a
+	   group, consecutive groups get a hairline. */
 	.disclosure {
 		& + .disclosure {
 			@apply border-t border-border-soft;
 		}
 
 		& > summary {
-			@apply cursor-pointer list-none;
+			@apply -mx-2 flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-surface-1 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none;
 
 			&::-webkit-details-marker {
 				display: none;
 			}
 
-			/* the marker goes before the first element child, or before the
-			   text when the summary has none */
-			& > :first-child::before,
-			&:not(:has(> *))::before {
-				content: '▸';
-				@apply inline-block w-4 text-text-faint transition-transform duration-150;
+			&::before {
+				content: '';
+				@apply size-4 flex-none bg-current text-text-subtle transition-transform duration-150;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")
+					center / contain no-repeat;
+				-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")
+					center / contain no-repeat;
+			}
+
+			& > * {
+				@apply min-w-0 flex-1;
 			}
 		}
 
-		&[open] > summary > :first-child::before,
-		&[open] > summary:not(:has(> *))::before {
-			@apply rotate-90;
+		&[open] > summary {
+			@apply font-semibold text-text;
+
+			&::before {
+				@apply rotate-90;
+			}
+		}
+
+		&[data-selected] > summary {
+			@apply bg-accent-50;
+		}
+
+		/* body: under the summary text (chevron 16px + gap 8px), on a line
+		   through the chevron's centre */
+		& > :not(summary) {
+			@apply ml-2 border-l border-border-soft pl-4;
+		}
+
+		/* several body children share one unbroken guide line */
+		& > :not(summary):last-child {
+			@apply mb-2;
 		}
 	}
 
