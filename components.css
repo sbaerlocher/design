@@ -58,15 +58,6 @@
 	}
 }
 
-/* Admin list beside a filter panel: the list spans three of four columns. */
-@utility layout-3-1 {
-	@apply grid grid-cols-1 gap-6 lg:grid-cols-4;
-
-	& > :first-child {
-		@apply min-w-0 lg:col-span-3;
-	}
-}
-
 /* Dashboard grid of cards: one column, three from lg up, cards in a row share
    its height. `card-wide` spans two columns; `card-grid-narrow` drops to two
    columns (e.g. while a filter panel takes the third). Column count and wide
@@ -119,19 +110,6 @@
 /* Spans two rows: a long list beside stacked wide cards. */
 @utility card-tall {
 	@apply lg:row-span-2;
-}
-
-/* Main column with a fixed side column from lg up. */
-@utility layout-aside {
-	@apply flex flex-col items-start gap-6 lg:flex-row;
-}
-
-@utility layout-main {
-	@apply w-full min-w-0 flex-1;
-}
-
-@utility layout-side {
-	@apply flex w-full flex-col gap-5 lg:w-90 lg:flex-none;
 }
 
 /* ── Navigation ─────────────────────────────────────────────────────────── */

@@ -63,12 +63,6 @@ describe('components.css', () => {
 		expect(css).toContain(`${selector} {`);
 	});
 
-	it('splits layout-3-1 three to one from lg up', () => {
-		expect(css).toMatch(
-			/\.layout-3-1 \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/
-		);
-	});
-
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
 	});

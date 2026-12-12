@@ -215,8 +215,8 @@ export const Settings: StoryObj = {
 		shell(
 			'settings',
 			header('Konto', 'Einstellungen', settingsTabs) +
-				`<div class="layout-aside">
-					<div class="layout-main flex flex-col gap-5">
+				`<div class="layout-2-1 items-start">
+					<div class="flex flex-col gap-5">
 						<div class="card card-flat flex flex-col gap-4">
 							<h2 class="card-heading">Profil</h2>
 							<div><label class="label" for="t-name">Name</label><input class="input" id="t-name" value="Anna Muster" /></div>
@@ -227,7 +227,7 @@ export const Settings: StoryObj = {
 							<button class="btn btn-danger">Löschen</button>
 						</div>
 					</div>
-					<aside class="layout-side">
+					<aside class="flex flex-col gap-5">
 						<div class="card card-flat flex flex-col gap-2">
 							<p class="card-title">Sitzungen</p>
 							<div class="session-row" data-current>Firefox, Linux <span class="tag">Aktuelle Sitzung</span></div>
@@ -254,7 +254,7 @@ export const AdminList: StoryObj = {
 				'Benutzer',
 				`<nav class="tabs"><a class="tab" href="#" aria-current="page">Benutzer</a><a class="tab" href="#">Händler</a><a class="tab" href="#">Protokoll</a></nav>`
 			) +
-				`<div class="layout-3-1">
+				`<div class="layout-2-1 items-start">
 					<section class="panel">
 						<div class="panel-head">
 							<h2 class="card-title">Benutzer</h2>

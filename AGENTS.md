@@ -17,7 +17,7 @@ App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftca
 ## Changing a token
 
 1. Light values come from savvy's design files, dark values from sift. Change both modes together when the token is inverted in dark mode.
-2. A renamed or removed token is breaking for both apps: bump the major version.
+2. A renamed or removed token is breaking for both apps. The package is in beta (0.x): bump the minor version and note the migration under Removed in `CHANGELOG.md`; the major version stays 0 until 1.0 is decided.
 3. Add a check to `test/theme.test.ts` when a token drives a utility the apps rely on.
 
 ## Changing a building block

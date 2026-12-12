@@ -9,8 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **components.css**: `layout-3-1` for an admin list beside a filter panel.
-- **Storybook**: page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list), built only from the package's building blocks.
+- **Storybook**: a grid overview under Layout/Grids and page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list), built only from the package's building blocks.
+
+### Removed
+
+- **components.css**: `layout-aside`, `layout-main` and `layout-side`. Every page with a main and a side column now uses `layout-2-1`: replace `layout-aside` with `layout-2-1 items-start`, drop `layout-main`, and replace `layout-side` with `flex flex-col gap-5` if the side column stacks cards.
 
 ### Fixed
 

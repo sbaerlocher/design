@@ -28,21 +28,9 @@ export const PageSplits: StoryObj = {
 	<p class="card-lede">Grundraster: 3 Spalten ab lg (1024px), darunter 1 Spalte. Abstand 24px (gap-6). Inhalt höchstens 1280px breit (page-container).</p>
 	${section(
 		'layout-2-1',
-		'2/3 Hauptbereich + 1/3 Seitenspalte · mit items-start wird jede Spalte so hoch wie ihr Inhalt',
-		'savvy Formulare, Detailansicht, Liste mit offenem Filter · sift Upload, Import, Beleg, Produkt',
+		'2/3 Hauptbereich + 1/3 Seitenspalte: 1. Kind Hauptbereich, 2. Kind Seite · mit items-start wird jede Spalte so hoch wie ihr Inhalt',
+		'Formular, Detail, Liste und Admin-Liste mit offenem Filter, Einstellungen · die einzige Aufteilung in Hauptbereich und Seite',
 		`<div class="layout-2-1">${col('2/3 · Hauptbereich')}${col('1/3 · Seite')}</div>`
-	)}
-	${section(
-		'layout-3-1',
-		'3/4 Liste + 1/4 Filter (4 Spalten statt 3)',
-		'savvy Admin-Listen mit offenem Filter',
-		`<div class="layout-3-1">${col('3/4 · Liste')}${col('1/4 · Filter')}</div>`
-	)}
-	${section(
-		'layout-aside › layout-main + layout-side',
-		'Hauptbereich füllt den Rest + Seitenspalte fest 360px (w-90)',
-		'savvy Profil, Sicherheit, Mitteilungen · sift Profil, Haushalt, Sicherheit',
-		`<div class="layout-aside"><div class="layout-main">${col('flexibel · Hauptbereich')}</div><div class="layout-side">${col('360px · Seite')}</div></div>`
 	)}
 	${section(
 		'layout-grid',
