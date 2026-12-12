@@ -29,7 +29,7 @@ const shell = (current: Page, main: string) => `
 				<input class="search-input" placeholder="Suchen" />
 			</label>
 			<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
-			<button class="btn btn-primary">Neu</button>
+			<button class="btn btn-primary h-10 text-label font-semibold">Neu</button>
 		</div>
 	</div>
 </header>
@@ -37,7 +37,7 @@ const shell = (current: Page, main: string) => `
 <footer class="footer">
 	<div class="page-container">
 		<div class="footer-grid">
-			<div><p class="footer-heading">savvy</p><p class="card-lede">Karten, Gutscheine und Geschenkkarten an einem Ort.</p></div>
+			<div><p class="text-lg font-bold text-text">savvy</p><p class="mt-3 text-sm leading-relaxed text-text-muted">Karten, Gutscheine und Geschenkkarten an einem Ort.</p></div>
 			<div><p class="footer-heading">Konto</p><a class="link-muted" href="#">Einstellungen</a></div>
 			<div><p class="footer-heading">Hilfe</p><a class="link-muted" href="#">Kontakt</a></div>
 		</div>
@@ -54,23 +54,75 @@ const header = (eyebrow: string, title: string, actions = '') => `
 	${actions ? `<div class="page-actions">${actions}</div>` : ''}
 </div>`;
 
+// Wallet tiles in the form of savvy's ResourceTile: name and identifier on
+// the left, amount and expiry pill on the right, masked number and usage
+// marker below.
 const resources = [
-	['💳', 'Kundenkarte', 'Bäckerei Muster', 'badge-neutral', 'Karte'],
-	['🎟', 'Gutschein 20.–', 'Buchhandlung Beispiel', 'badge-accent', 'Gutschein'],
-	['🎁', 'Geschenkkarte', 'Kaffee am Platz', 'badge-success', '48.50'],
-	['💳', 'Treuekarte', 'Velowerkstatt', 'badge-neutral', 'Karte'],
-	['🎟', 'Rabatt 10 %', 'Blumen Muster', 'badge-warning', 'Läuft ab'],
-	['🎁', 'Geschenkkarte', 'Kino Beispiel', 'badge-success', '25.00']
+	['💳', 'Bäckerei Muster', 'Kundenkarte', '', '', '··8670', ''],
+	[
+		'🎟',
+		'Buchhandlung Beispiel',
+		'Rabatt auf den Einkauf',
+		'+500 Punkte',
+		'19 Tage',
+		'··0821',
+		'Mehrfach'
+	],
+	[
+		'🎁',
+		'Kaffee am Platz',
+		'Geschenkkarte',
+		'CHF 48.50',
+		'298 Tage',
+		'··OYSA',
+		''
+	],
+	['💳', 'Velowerkstatt', 'Treuekarte', '', '', '··3630', ''],
+	[
+		'🎟',
+		'Blumen Muster',
+		'auf das ganze Sortiment',
+		'10%',
+		'3 Tage',
+		'··8131',
+		'Mehrfach'
+	],
+	[
+		'🎁',
+		'Kino Beispiel',
+		'Geschenkkarte',
+		'CHF 25.00',
+		'1464 Tage',
+		'··LCY9',
+		''
+	]
 ];
 
-const resourceCard = ([icon, title, merchant, badge, label]: string[]) => `
-<a class="card flex items-center gap-3.5" href="#">
-	<span class="icon-tile">${icon}</span>
-	<div class="min-w-0 flex-1">
-		<p class="card-title truncate">${title}</p>
-		<p class="card-lede truncate">${merchant}</p>
+const resourceCard = ([
+	icon,
+	name,
+	id,
+	amount,
+	expiry,
+	number,
+	usage
+]: string[]) => `
+<a class="card flex flex-col gap-1 p-4" href="#">
+	<div class="flex items-start gap-3">
+		<span class="icon-tile">${icon}</span>
+		<div class="min-w-0 flex-1">
+			<p class="truncate font-semibold text-text">${name}</p>
+			<p class="truncate text-sm text-text-subtle">${id}</p>
+		</div>
+		<div class="flex shrink-0 flex-col items-end gap-1">
+			${amount ? `<p class="text-lg font-bold tabular-nums text-text">${amount}</p>` : ''}
+			${expiry ? `<span class="badge ${expiry.startsWith('3 ') ? 'badge-warning' : 'badge-neutral'}">${expiry}</span>` : ''}
+		</div>
 	</div>
-	<span class="badge ${badge}">${label}</span>
+	<div class="flex items-center justify-between gap-2">
+		<p class="font-mono text-xs text-text-faint">${number}</p>
+		${usage ? `<span class="text-tag font-semibold tracking-wider text-text-faint uppercase">${usage}</span>` : ''}
+	</div>
 </a>`;
 
 const filterPanel = `
