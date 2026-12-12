@@ -37,8 +37,11 @@ App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftca
 | Typecheck    | `npm run typecheck`    |
 | Format       | `npm run format`       |
 | Build        | `npm run build`        |
+| Storybook    | `dde project:up`       |
 
 `build` and `test` compile `test/input.css` with the Tailwind CLI; there is no published build output.
+
+Storybook (`stories/`, `.storybook/`) shows every building block at <https://design.test> through dde (`docker-compose.yml`, `.dde/`). A new or changed block gets its story in the matching `stories/*.stories.ts`.
 
 ## Releases
 
