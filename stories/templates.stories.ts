@@ -299,8 +299,8 @@ export const Settings: StoryObj = {
 					<aside class="flex flex-col gap-5">
 						<div class="card card-flat flex flex-col gap-2">
 							<p class="card-title">Sitzungen</p>
-							<div class="session-row" data-current>Firefox, Linux <span class="tag">Aktuelle Sitzung</span></div>
-							<div class="session-row">Safari, iPhone</div>
+							<div class="session-row" data-current><span class="icon-tile">💻</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">Firefox, Linux <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
+							<div class="session-row"><span class="icon-tile">📱</span><div class="min-w-0"><p class="text-body text-text">Safari, iPhone</p><p class="card-lede">Bern · vor 2 Tagen</p></div></div>
 						</div>
 					</aside>
 				</div>`

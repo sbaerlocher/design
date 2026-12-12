@@ -4,41 +4,71 @@ export default { title: 'Feedback' } satisfies Meta;
 
 // Full class names: Tailwind only generates classes it finds as literal strings.
 const badges = [
-	'badge-neutral',
-	'badge-accent',
-	'badge-success',
-	'badge-warning',
-	'badge-danger'
+	['badge-neutral', '19 Tage'],
+	['badge-accent', 'Admin'],
+	['badge-success', 'gelesen'],
+	['badge-warning', 'prüfen'],
+	['badge-danger', 'nicht lesbar']
 ];
-const alerts = ['alert-info', 'alert-success', 'alert-warning', 'alert-danger'];
 
 export const Badges: StoryObj = {
 	render: () => `
-<div class="flex flex-wrap items-center gap-2">
-	${badges.map((b) => `<span class="badge ${b}">${b}</span>`).join('')}
-	<span class="tag">tag</span>
+<div class="card flex max-w-2xl flex-col gap-4">
+	<div class="flex flex-wrap items-center gap-2">
+		${badges.map(([b, label]) => `<span class="badge ${b}">${label}</span>`).join('')}
+	</div>
+	<p class="card-lede">badge-neutral · -accent · -success · -warning · -danger, auf einer Karte wie in den Apps</p>
+	<div class="session-row" data-current><span class="icon-tile">💻</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">Firefox, Linux <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
+	<p class="card-lede">tag: kleiner Akzent-Hinweis in einer Zeile</p>
 </div>`
 };
+
+const alerts = [
+	['alert-info', 'Hinweis', 'Der Filter „Händler“ gilt in diesem Tab nicht.'],
+	['alert-success', 'Gespeichert', 'Die Karte wurde hinzugefügt.'],
+	['alert-warning', 'Läuft bald ab', 'Der Gutschein ist noch 3 Tage gültig.'],
+	['alert-danger', 'Fehler', 'Der Bon konnte nicht gelesen werden.']
+];
 
 export const Alerts: StoryObj = {
 	render: () => `
 <div class="flex max-w-lg flex-col gap-3">
-	${alerts.map((a) => `<div class="alert ${a}">${a}: Meldungstext</div>`).join('')}
+	${alerts
+		.map(
+			([a, title, text]) => `
+	<div class="alert ${a}">
+		<div><p class="font-semibold">${title}</p><p class="font-normal">${text}</p></div>
+	</div>`
+		)
+		.join('')}
 </div>`
 };
 
 export const EmptyAndLoading: StoryObj = {
+	name: 'Empty and loading',
 	render: () => `
-<div class="grid gap-4 md:grid-cols-2">
-	<div class="card"><p class="empty-state">empty-state: Noch keine Belege</p></div>
-	<div class="empty-card">empty-card: Noch keine Händler</div>
-	<div class="card flex flex-col gap-2">
-		<div class="skeleton h-4 w-2/3"></div>
-		<div class="skeleton h-4 w-1/2"></div>
+<div class="grid items-start gap-4 md:grid-cols-2">
+	<div class="card">
+		<p class="section-label">empty-state (in einer Karte oder Liste)</p>
+		<div class="empty-state">
+			<p class="text-body">Noch keine Belege</p>
+			<a class="link mt-1" href="#">PDFs hochladen</a>
+		</div>
+	</div>
+	<div>
+		<p class="section-label">empty-card (eigene Karte)</p>
+		<div class="empty-card">Noch keine Einträge im gewählten Zeitraum.</div>
 	</div>
 	<div class="card flex flex-col gap-2">
+		<p class="section-label">skeleton</p>
+		<div class="skeleton h-4 w-2/3"></div>
+		<div class="skeleton h-4 w-1/2"></div>
+		<div class="skeleton h-4 w-3/4"></div>
+	</div>
+	<div class="card flex flex-col gap-2">
+		<p class="section-label">progress</p>
 		<div class="progress"><div class="h-full bg-accent" style="width: 64%"></div></div>
-		<p class="card-lede">progress 64%</p>
+		<p class="card-lede">64% · die Füllung ist ein Kind mit bg-accent und Breite</p>
 	</div>
 </div>`
 };
