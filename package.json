@@ -12,12 +12,14 @@
 		},
 		"./theme.css": "./theme.css",
 		"./base.css": "./base.css",
-		"./components.css": "./components.css"
+		"./components.css": "./components.css",
+		"./platform.css": "./platform.css"
 	},
 	"files": [
 		"theme.css",
 		"base.css",
-		"components.css"
+		"components.css",
+		"platform.css"
 	],
 	"scripts": {
 		"dev": "tailwindcss -i test/input.css -o dist/theme.css --watch",

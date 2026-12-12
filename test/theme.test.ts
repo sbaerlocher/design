@@ -249,6 +249,41 @@ describe('components.css, blocks for sift', () => {
 	});
 });
 
+describe('platform.css', () => {
+	it.each([
+		'liquid-glass-surface',
+		'liquid-glass-card',
+		'liquid-glass-menu',
+		'liquid-glass-pill',
+		'mobile-nav',
+		'mobile-nav-floating',
+		'mobile-nav-fab',
+		'mobile-nav-fab-android',
+		'main-with-mobile-nav',
+		'main-with-mobile-nav-android',
+		'main-with-mobile-nav-floating',
+		'main-ios-top',
+		'text-screen-title',
+		'rounded-m3-lg',
+		'rounded-inset',
+		'bg-m3-secondary-container',
+		'shadow-fab'
+	])('emits .%s', (name) => {
+		expect(css).toContain(`.${name} {`);
+	});
+
+	it('falls back to a plain surface without backdrop-filter', () => {
+		expect(css).toMatch(
+			/\.liquid-glass-surface \{[\s\S]*?@supports not \(backdrop-filter: blur\(1px\)\)/
+		);
+	});
+
+	it('scopes the form skins to their wrapper', () => {
+		expect(css).toContain('.m3-filled-form :is(input, select, textarea).input');
+		expect(css).toContain('.ios-glass-form .btn');
+	});
+});
+
 describe('base.css', () => {
 	it('sets the ground and text on body', () => {
 		const body = css.match(/\n\s*body \{([^}]*)\}/)?.[1] ?? '';

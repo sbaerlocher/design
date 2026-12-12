@@ -13,6 +13,8 @@ npm install --save-dev github:sbaerlocher/design#v0.5.0
 @import '@sbaerlocher/design/theme.css';
 @import '@sbaerlocher/design/base.css';
 @import '@sbaerlocher/design/components.css';
+/* nur für Apps mit nativen Handy-Ansichten */
+@import '@sbaerlocher/design/platform.css';
 ```
 
 `base.css` setzt auf Tailwinds Preflight auf und bringt die Grundstile von savvy: Grund und Schrift auf `body`, stabile Scrollbar-Rinne und immer sichtbare Scrollbar, kein Tipp-Highlight, Zeiger auf Buttons, den Pfeil für jedes `<select>` und keinen eigenen Passwort-Knopf von Edge.
@@ -43,6 +45,12 @@ Die Schriften lädt jede App selbst, das Theme nennt nur die Familien. App-eigen
 Zustände hängen an Attributen statt an Klassen: `aria-current="page"` für den aktiven Nav-Link und Reiter, `aria-pressed` oder eine angehakte Checkbox im Chip, `data-active` für die hervorgehobene Listenzeile. Alle Bausteine nutzen nur Theme-Tokens und folgen damit dem dunklen Modus. Varianten wie `lg:card` funktionieren, und eine einzelne Utility daneben überschreibt den Baustein.
 
 Massstab ist savvy: Ein Baustein kommt in der Form ins Paket, die savvy nutzt, und die Apps passen sich an. App-Eigenes wie die mobile Navigation, Glass oder Material-3-Formulare bleibt in der App.
+
+## Handy und Tablet
+
+`platform.css` bringt die nativen Handy-Ansichten von savvy: iOS mit Liquid Glass (`liquid-glass-surface`, `-card`, `-menu`, `-pill`) und Android mit Material 3 (Formskala `rounded-m3-*`, Tonflächen `bg-m3-*`, `shadow-fab`), dazu die Abstände der mobilen Navigation (`mobile-nav*`, `main-with-mobile-nav*`) und die Formular-Hüllen `.ios-glass-form`, `.m3-filled-form`, `.m3-outlined-form`. Welche Plattform gilt, entscheidet die App. Die Werte sind hell, wie savvys native Ansichten.
+
+Storybook zeigt unter «Templates/Phone» Wallet und Einstellungen für iOS und Android, unter «Templates/Tablet» die Desktop-Vorlagen in 834px Breite.
 
 ## Dunkler Modus
 

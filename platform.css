@@ -1,0 +1,293 @@
+/* Native platform chrome in the form of savvy's phone screens: iOS liquid
+   glass and Android Material 3. An app imports this file after components.css
+   and uses the utilities on the screens it renders for that platform; the
+   choice of platform stays in the app (savvy detects it from the user agent).
+   The values are light only, as savvy's native screens are. */
+
+@theme {
+	/* iOS screen title ("Wallet" on the phone), between title and display */
+	--text-screen-title: 1.75rem; /* 28px */
+	--text-screen-title--line-height: 1.1;
+	--text-screen-title--font-weight: 700;
+	--text-screen-title--letter-spacing: -0.025em;
+
+	--color-ground-active: #eceae2; /* pressed row (Android ripple) */
+	--color-surface-3: #fdfcf9; /* Android navigation bar */
+	--color-accent-850: #1d5f69; /* Android active icon ink */
+
+	/* iOS grouped-inset list and bottom sheet */
+	--radius-inset: 16px;
+	--radius-sheet: 24px;
+
+	/* Material 3 shape scale (Android); separate from --radius-* on purpose,
+	   rounded-m3-md is not rounded-md */
+	--radius-m3-xs: 4px;
+	--radius-m3-sm: 8px;
+	--radius-m3-md: 12px;
+	--radius-m3-lg: 16px;
+	--radius-m3-xl: 28px;
+	--radius-m3-full: 999px;
+
+	--spacing-screen: 17px; /* phone screen side padding */
+
+	/* Material 3 tonal surfaces and inverse (snackbar) */
+	--color-m3-surface-container: #eeebe3;
+	--color-m3-surface-container-high: #e7e3da;
+	--color-m3-card: #ffffff;
+	--color-m3-card-chip: #f0ece4;
+	--color-m3-secondary-container: #d9e3e0;
+	--color-m3-on-secondary-container: #1e3b3f;
+	--color-m3-inverse-surface: #313030;
+	--color-m3-inverse-on-surface: #f3f0ea;
+	--color-m3-inverse-primary: #7fd0da;
+
+	/* Liquid glass (iOS) fills and edges */
+	--color-glass-surface: rgba(252, 251, 248, 0.68);
+	--color-glass-surface-3: rgba(255, 255, 255, 0.55);
+	--color-glass-edge: rgba(255, 255, 255, 0.6);
+	--color-glass-menu: rgba(252, 252, 251, 0.99);
+	--color-glass-menu-edge: rgba(0, 0, 0, 0.08);
+	--color-glass-scrim: rgba(20, 18, 16, 0.32);
+	--color-glass-grabber: rgba(35, 33, 32, 0.2);
+	--color-glass-pill-highlight: rgba(255, 255, 255, 0.6);
+	--color-glass-pill-fill: rgba(255, 255, 255, 0.25);
+	/* no-backdrop fallback of the active tab pill; a 15% wash keeps the accent
+	   tab label at AA on the white fallback nav */
+	--color-glass-pill-fallback: rgba(133, 211, 220, 0.15);
+
+	/* Android sheet and dialog scrim (opaque); iOS uses --color-glass-scrim */
+	--color-scrim: rgba(20, 18, 16, 0.42);
+	--color-scrim-light: rgba(20, 18, 16, 0.12);
+
+	--shadow-glass:
+		0 14px 36px rgba(40, 36, 32, 0.2), 0 2px 6px rgba(40, 36, 32, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.85);
+	--shadow-glass-pill:
+		0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.06),
+		inset 0 1px 0 rgba(255, 255, 255, 0.5);
+	--shadow-sheet: 0 -10px 34px rgba(0, 0, 0, 0.16);
+	--shadow-fab:
+		0 8px 18px rgba(43, 128, 141, 0.42), 0 2px 5px rgba(40, 36, 32, 0.22);
+	--shadow-m3-sheet:
+		0 -1px 3px rgba(40, 36, 32, 0.1), 0 -8px 18px rgba(40, 36, 32, 0.07);
+	--shadow-m3-dialog:
+		0 4px 10px rgba(40, 36, 32, 0.12), 0 12px 26px rgba(40, 36, 32, 0.1);
+}
+
+@layer base {
+	/* Bottom offset of the floating iOS nav, shared by nav, FAB and main */
+	:root {
+		--mobile-nav-offset: calc(env(safe-area-inset-bottom) + 1rem);
+	}
+
+	@media (display-mode: standalone) {
+		:root {
+			--mobile-nav-offset: calc(env(safe-area-inset-bottom) + 0.5rem);
+		}
+	}
+}
+
+/* ── Liquid glass (iOS) ───────────────────────────────────────────────────
+   Backdrop blur and saturate under a translucent tint, a bright hairline and
+   an inset highlight; a plain surface where backdrop-filter is missing.
+   Utilities, so max-sm: and sm: variants can put the glass on and off. */
+
+@utility liquid-glass-surface {
+	background: var(--color-glass-surface);
+	backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+	-webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+	border: 1px solid var(--color-glass-edge);
+	box-shadow: var(--shadow-glass);
+
+	@supports not (backdrop-filter: blur(1px)) {
+		background: var(--color-surface);
+	}
+}
+
+/* Grouped-inset card: flat, only the inset light edge */
+@utility liquid-glass-card {
+	background: var(--color-glass-surface-3);
+	backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
+	-webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
+	border: 1px solid var(--color-glass-edge);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+	@supports not (backdrop-filter: blur(1px)) {
+		background: var(--color-surface);
+	}
+}
+
+/* Pull-down menu: near-opaque so its text stays readable */
+@utility liquid-glass-menu {
+	background: var(--color-glass-menu);
+	backdrop-filter: blur(30px) saturate(180%) brightness(1.06);
+	-webkit-backdrop-filter: blur(30px) saturate(180%) brightness(1.06);
+	border: 1px solid var(--color-glass-menu-edge);
+	box-shadow: var(--shadow-glass);
+
+	@supports not (backdrop-filter: blur(1px)) {
+		background: var(--color-surface);
+	}
+}
+
+/* Active tab pill behind the current item of the glass tab bar; the item is
+   position: relative. The first and last pill stay inside the bar's rounding. */
+@utility liquid-glass-pill {
+	position: absolute;
+	inset-inline: -0.375rem;
+	top: 0.25rem;
+	bottom: 0.25rem;
+	z-index: -1;
+	border-radius: 9999px;
+	background: linear-gradient(
+		to bottom,
+		var(--color-glass-pill-highlight),
+		var(--color-glass-pill-fill)
+	);
+	backdrop-filter: blur(20px) saturate(180%) brightness(1.06);
+	-webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.06);
+	border: 0.5px solid var(--color-glass-edge);
+	box-shadow: var(--shadow-glass-pill);
+
+	:first-child > & {
+		inset-inline-start: 0.1rem;
+	}
+
+	:last-child > & {
+		inset-inline-end: 0.1rem;
+	}
+
+	@supports not (backdrop-filter: blur(1px)) {
+		background: var(--color-glass-pill-fallback);
+	}
+}
+
+/* ── Mobile navigation and its offsets ──────────────────────────────────── */
+
+/* Bottom nav: clears the home indicator */
+@utility mobile-nav {
+	padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* iOS floating nav: a margin instead of padding for the safe area */
+@utility mobile-nav-floating {
+	padding-bottom: 0;
+	margin-bottom: var(--mobile-nav-offset);
+}
+
+/* Floating action button above the bottom nav; call sites set no bottom-* */
+@utility mobile-nav-fab {
+	bottom: calc(4rem + var(--mobile-nav-offset) + 0.5rem);
+}
+
+/* Android: 18px above the 80px M3 navigation bar */
+@utility mobile-nav-fab-android {
+	bottom: calc(6.125rem + env(safe-area-inset-bottom));
+}
+
+/* <main> bottom padding so the last content clears the nav; !important
+   because <main> carries its own pb-* */
+@utility main-with-mobile-nav {
+	padding-bottom: calc(4rem + env(safe-area-inset-bottom) + 1rem) !important;
+}
+
+@utility main-with-mobile-nav-android {
+	padding-bottom: calc(5rem + env(safe-area-inset-bottom) + 1rem) !important;
+}
+
+@utility main-with-mobile-nav-floating {
+	padding-bottom: calc(4rem + var(--mobile-nav-offset) + 1.5rem) !important;
+}
+
+/* Installed iOS PWA on a phone: iOS blurs the top edge past the safe-area
+   inset, so the content starts lower. */
+@utility main-ios-top {
+	@media (display-mode: standalone) and (max-width: 639px) {
+		padding-top: calc(env(safe-area-inset-top) + 2.5rem) !important;
+	}
+}
+
+/* ── Form skins ─────────────────────────────────────────────────────────
+   Scoped on a wrapper, so a shared form with input, label and btn takes the
+   platform look without a platform branch of its own. */
+
+@layer components {
+	/* iOS: milky glass fields, full-round buttons */
+	.ios-glass-form :is(input, select, textarea).input {
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--color-glass-edge);
+		background: var(--color-glass-surface-3);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+	}
+
+	.ios-glass-form .btn {
+		border-radius: 9999px;
+	}
+
+	/* Android filled fields: tonal fill, top corners only, an indicator line
+	   that turns accent on focus */
+	.m3-filled-form :is(input, select, textarea).input {
+		border-radius: var(--radius-m3-xs) var(--radius-m3-xs) 0 0;
+		border-top: none;
+		border-inline: none;
+		border-bottom: 1.5px solid var(--color-border-strong);
+		background-color: var(--color-tile-tint);
+		padding: 0.5rem 0.875rem 0.5625rem;
+
+		&:focus {
+			border-bottom: 2px solid var(--color-accent-600);
+			box-shadow: none;
+			outline: none;
+		}
+	}
+
+	.m3-filled-form .label {
+		margin-bottom: 0.1875rem;
+		font-size: var(--text-eyebrow);
+		font-weight: 400;
+		letter-spacing: normal;
+		color: var(--color-text-subtle);
+	}
+
+	/* Android outlined fields and square M3 checkboxes */
+	.m3-outlined-form input.input {
+		height: 3.25rem;
+		border-radius: var(--radius-m3-md);
+		border: 1px solid var(--color-border-field);
+		background-color: var(--color-surface-2);
+		font-size: var(--text-body);
+
+		&:focus {
+			border-color: var(--color-accent-600);
+			box-shadow: 0 0 0 1px var(--color-accent-600);
+			outline: none;
+		}
+	}
+
+	.m3-outlined-form label[for] {
+		margin-bottom: 0.4375rem;
+		font-size: var(--text-body-sm);
+		font-weight: 600;
+		color: var(--color-text-ink2);
+	}
+
+	.m3-outlined-form input[type='checkbox'] {
+		appearance: none;
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.0625rem;
+		border: 2px solid var(--color-border-field);
+		border-radius: var(--radius-m3-xs);
+		background-color: var(--color-surface);
+
+		&:checked {
+			border-color: var(--color-accent-600);
+			background-color: var(--color-accent-600);
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+			background-size: 0.8125rem;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+	}
+}
