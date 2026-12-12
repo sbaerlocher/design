@@ -284,7 +284,7 @@ export const IosForm: StoryObj = {
 	name: 'iOS · Formular und Menü',
 	render: () =>
 		phone(`
-<main class="main-with-mobile-nav-floating h-full overflow-y-auto bg-ground px-4 pt-4">
+<main class="main-with-mobile-nav-floating main-ios-top h-full overflow-y-auto bg-ground px-4 pt-4">
 	<h1 class="mb-5 text-screen-title text-text">Karte bearbeiten</h1>
 	<form class="ios-glass-form flex flex-col gap-4" onsubmit="return false">
 		${fields}
