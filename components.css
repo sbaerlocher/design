@@ -587,13 +587,9 @@
 
 /* ── Empty and loading states ───────────────────────────────────────────── */
 
+/* Empty state inside a list or card; on its own it goes into card card-flat. */
 @utility empty-state {
 	@apply flex flex-col items-center py-12 text-center text-sm text-text-subtle;
-}
-
-/* Empty state as its own card (no list around it). */
-@utility empty-card {
-	@apply rounded-xl border border-border bg-surface px-6 py-11 text-center text-sm text-text-subtle;
 }
 
 @utility skeleton {

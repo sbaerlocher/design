@@ -22,13 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **components.css**: `empty-card`. A stand-alone empty state is `card card-flat` with `empty-state` inside: replace `<div class="empty-card">…</div>` with `<div class="card card-flat"><div class="empty-state">…</div></div>`.
 - **components.css**: `layout-aside`, `layout-main` and `layout-side`. Every page with a main and a side column now uses `layout-2-1`: replace `layout-aside` with `layout-2-1 items-start`, drop `layout-main`, and replace `layout-side` with `flex flex-col gap-5` if the side column stacks cards.
 
 ### Fixed
 
 - **components.css**: `heatmap-cell` shows any value with at least 15% of the accent, and a cell marked `data-empty` keeps the plain base, so small values stay apart from empty cells in dark mode.
 - **theme.css**: Tailwind's `dark:` variant follows the same condition as the dark tokens, so a `dark:` utility in an app stays light under `data-theme="light"` (savvy's confirm dialog turned dark on a light page).
-- **components.css**: `modal`, `dropdown` and `empty-card` take the 13px radius of the card family instead of 24px and 15px; `empty-card` sets the subtle text colour of `empty-state`, and both use `text-sm` as savvy's empty state.
+- **components.css**: `modal` and `dropdown` take the 13px radius of the card family instead of 24px and 15px; `empty-state` uses `text-sm` as savvy's empty state.
 - **components.css**: `panel` takes the radius, border and shadow of `card`, so a table panel and the cards beside it look like one set.
 - **components.css**: `badge` takes savvy's pill form: eyebrow size at medium weight without tracking, `px-2`; `badge-neutral` uses `text-text-subtle` and `badge-warning` `bg-warning-50`, as savvy's expiry badge.
 - **components.css**: in `card-grid-narrow` a `card-wide` fills the whole row instead of shrinking to one column, a `card-tall` drops to one row, and one-column cards move up into the gaps, so wide charts keep their width while the filter panel is open.
