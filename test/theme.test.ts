@@ -92,8 +92,17 @@ describe('components.css', () => {
 		expect(rule('title-action-danger')).toContain(
 			'--title-action-bg: var(--color-danger-50)'
 		);
+		expect(rule('title-action-primary')).toContain(
+			'--title-action-bg: var(--color-accent)'
+		);
 		expect(rule('title-action-danger')).not.toMatch(
 			/\s(background-color|border-color|color):/
+		);
+	});
+
+	it('marks a data-table row with data-warn without moving its cells', () => {
+		expect(css).toMatch(
+			/tr\[data-warn\] \{[\s\S]*?box-shadow: inset 3px 0 0 var\(--color-warning-400\)/
 		);
 	});
 
@@ -204,9 +213,10 @@ describe('components.css, blocks for sift', () => {
 	it('sizes bar-row columns through custom properties', () => {
 		expect(rule('.bar-row')).toContain('var(--bar-row-label, 5rem)');
 		expect(rule('.bar-row-wide')).toContain(
-			'--bar-row-value: minmax(5rem, auto)'
+			'--bar-row-label: minmax(7rem, 10rem)'
 		);
 		expect(rule('.bar-row-wide')).not.toMatch(/\sgrid-template-columns:/);
+		expect(rule('.bar-row-wide')).not.toContain('--bar-row-value');
 	});
 
 	it('pads and wraps data-table cells through custom properties', () => {

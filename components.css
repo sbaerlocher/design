@@ -470,6 +470,15 @@
 	--title-action-hover: var(--color-danger-100);
 }
 
+/* Filled main action in the title row ("Benutzer erstellen"), as savvy's
+   admin and notification pages. */
+@utility title-action-primary {
+	--title-action-border: var(--color-accent);
+	--title-action-bg: var(--color-accent);
+	--title-action-text: var(--color-on-accent);
+	--title-action-hover: var(--color-accent-hover);
+}
+
 /* ── Forms ──────────────────────────────────────────────────────────────── */
 
 /* 16px keeps iOS Safari from zooming on focus; with the 24px line height
@@ -545,6 +554,8 @@
 
 @utility badge-warning {
 	@apply bg-warning-50 text-warning-800;
+	/* the border keeps the pill visible on a warning row */
+	--badge-border: var(--color-warning-200);
 }
 
 @utility badge-danger {
@@ -604,7 +615,6 @@
 
 @utility bar-row-wide {
 	--bar-row-label: minmax(7rem, 10rem);
-	--bar-row-value: minmax(5rem, auto);
 }
 
 /* Heatmap: a label column and --heatmap-cols cells per row (weekday x hour).
@@ -689,6 +699,13 @@
 
 		& tbody tr {
 			@apply border-b border-border-soft transition-colors last:border-b-0 hover:bg-surface-1;
+		}
+
+		/* A row that needs attention (open lines, a check): tinted, with a
+		   warning edge drawn as a shadow so the cells keep their place. */
+		& tbody tr[data-warn] {
+			@apply bg-warning-50 hover:bg-warning-100;
+			box-shadow: inset 3px 0 0 var(--color-warning-400);
 		}
 
 		& td {

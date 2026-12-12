@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **components.css**: `title-action-primary` for the filled main action in the title row, as on savvy's admin and notification pages.
+- **components.css**: `data-warn` on a `data-table` row tints it and draws a warning edge without moving the cells, for rows that need attention.
 - **components.css**: `card-edge` for a coloured left edge in the form of savvy's wallet tiles and detail card; the app sets the colour with `--edge`.
 - **components.css**: `title-action-danger` for a destructive title action (delete), as on savvy's detail pages.
 - **components.css**: `back-link` for the back link in the eyebrow slot of a detail or form page, in savvy's form: eyebrow step without uppercase.
@@ -23,7 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **components.css**: `badge` takes savvy's pill form: eyebrow size at medium weight without tracking, `px-2`; `badge-neutral` uses `text-text-subtle` and `badge-warning` `bg-warning-50`, as savvy's expiry badge.
 - **components.css**: in `card-grid-narrow` a `card-wide` fills the whole row instead of shrinking to one column, a `card-tall` drops to one row, and one-column cards move up into the gaps, so wide charts keep their width while the filter panel is open.
-- **components.css**: `bar-row-wide` keeps the value column at least 5rem wide, so the bars of rows with short and long amounts line up.
+- **components.css**: `bar-row-wide` keeps the 6rem value column of `bar-row` instead of sizing it per row, so the bars of rows with short and long amounts line up.
+- **components.css**: `badge-warning` has a warning border, so the pill keeps its shape on a tinted warning row.
 - **components.css**: the open marker of `.disclosure` stays in line with the summary text instead of jumping above it when it rotates.
 
 ## [0.5.0] - 2026-12-11
