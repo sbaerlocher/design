@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // Builds test/input.css with the Tailwind CLI, the same way an app would.
@@ -330,5 +330,24 @@ describe('base.css', () => {
 	it("hides Edge's password reveal", () => {
 		expect(css).toMatch(/::-ms-reveal \{\s*display: none/);
 		expect(css).toMatch(/::-ms-clear \{\s*display: none/);
+	});
+});
+
+describe('no external fonts', () => {
+	const files = [
+		'theme.css',
+		'base.css',
+		'components.css',
+		'platform.css',
+		...readdirSync('.storybook').map((f) => `.storybook/${f}`),
+		...readdirSync('stories').map((f) => `stories/${f}`)
+	];
+
+	it.each(files)('%s loads no font from an external service', (file) => {
+		const text = readFileSync(file, 'utf8');
+		expect(text).not.toMatch(
+			/fonts\.(googleapis|gstatic)\.com|use\.typekit|fonts\.bunny/
+		);
+		expect(text).not.toMatch(/https?:\/\/[^'")\s]+\.(woff2?|ttf|otf)/);
 	});
 });

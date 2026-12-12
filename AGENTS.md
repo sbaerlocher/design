@@ -12,7 +12,7 @@ Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Three files
 
 - Building blocks savvy already uses (`card`, `btn*`, `input`, `label`, `badge*` …), written only with theme tokens. savvy is the reference: a block enters the package in savvy's form, and sift adapts to it, never the other way round.
 
-Native platform chrome lives in `platform.css` (iOS liquid glass, Android Material 3, mobile nav offsets, form skins); the app decides the platform and applies it. Domain tokens stay in the app (savvy: giftcard, transfer, scanner, barcode, device mockups). Fonts are named, not loaded; only the Storybook preview loads them (`.storybook/preview-head.html`).
+Native platform chrome lives in `platform.css` (iOS liquid glass, Android Material 3, mobile nav offsets, form skins); the app decides the platform and applies it. Domain tokens stay in the app (savvy: giftcard, transfer, scanner, barcode, device mockups). Fonts are named, not loaded; only the Storybook preview loads them, self-hosted through Fontsource (`.storybook/preview.ts`), never from an external font service.
 
 ## Changing a token
 

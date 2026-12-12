@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 import type { Preview } from '@storybook/html-vite';
+// Fonts self-hosted as in savvy, no request to an external font service.
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import './preview.css';
 
 const preview: Preview = {
