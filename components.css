@@ -593,7 +593,7 @@
 
 /* Empty state as its own card (no list around it). */
 @utility empty-card {
-	@apply rounded-2xl border border-border bg-surface px-6 py-11 text-center;
+	@apply rounded-xl border border-border bg-surface px-6 py-11 text-center text-text-subtle;
 }
 
 @utility skeleton {
