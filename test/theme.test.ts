@@ -123,6 +123,11 @@ describe('components.css', () => {
 		expect(css).toMatch(/\.sparkline \{[\s\S]*?align-items: flex-end/);
 	});
 
+	it('lets a toolbar size its title actions to the search field', () => {
+		expect(css).toContain('height: var(--title-action-h, 42px)');
+		expect(css).toMatch(/\.toolbar \{[^}]*--title-action-h: 2\.5rem/);
+	});
+
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
 	});

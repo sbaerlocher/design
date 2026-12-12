@@ -453,7 +453,7 @@
 /* Action on the right of a page title: 42px, field border on surface. */
 @utility title-action {
 	@apply relative flex items-center justify-center gap-2 rounded-lg border px-4 text-label transition-colors aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
-	height: 42px;
+	height: var(--title-action-h, 42px);
 	border-color: var(--title-action-border, var(--color-border-field));
 	background-color: var(--title-action-bg, var(--color-surface));
 	color: var(--title-action-text, inherit);
@@ -519,8 +519,11 @@
 	@apply min-w-0 flex-1 bg-transparent text-body text-text placeholder:text-text-placeholder focus:outline-none;
 }
 
+/* Row of search and actions above a list; its title actions take the
+   40px of the search field instead of the 42px of the title row. */
 @utility toolbar {
 	@apply flex gap-2.5;
+	--title-action-h: 2.5rem;
 }
 
 /* Filter chip; selected via aria-pressed or a checked input inside. */
