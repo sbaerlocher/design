@@ -2,18 +2,39 @@ import type { Meta, StoryObj } from '@storybook/html-vite';
 
 export default { title: 'Content' } satisfies Meta;
 
+const caption = (text: string) =>
+	`<p class="mt-1 font-mono text-xs text-text-faint">${text}</p>`;
+
 export const Text: StoryObj = {
 	render: () => `
-<div class="flex flex-col gap-3">
-	<p class="eyebrow">eyebrow</p>
-	<h1 class="page-title">page-title</h1>
-	<p class="page-subtitle">page-subtitle</p>
-	<p class="section-label">section-label</p>
-	<p class="card-title">card-title</p>
-	<h2 class="card-heading">card-heading</h2>
-	<p class="card-lede">card-lede</p>
-	<p class="field-caption">field-caption</p>
-	<p><a class="link" href="#">link</a> · <a class="link-muted" href="#">link-muted</a> · <a class="link-strong" href="#">link-strong</a></p>
+<div class="grid max-w-4xl items-start gap-6 md:grid-cols-2">
+	<div>
+		<div class="page-header">
+			<div class="min-w-0">
+				<p class="eyebrow">107 Einträge</p>
+				<h1 class="page-title">Wallet</h1>
+			</div>
+		</div>
+		<p class="page-subtitle">Alle Karten, Gutscheine und Geschenkkarten</p>
+		${caption('page-header › eyebrow + page-title, darunter page-subtitle')}
+		<div class="page-header mt-8">
+			<div class="min-w-0">
+				<a class="back-link" href="#">← Zurück zur Übersicht</a>
+				<h1 class="page-title">Bäckerei Muster</h1>
+			</div>
+		</div>
+		${caption('page-header › back-link + page-title (Detail, Formular)')}
+	</div>
+	<div class="card">
+		<p class="section-label">Profil</p>
+		<h2 class="card-heading">card-heading</h2>
+		<p class="card-title">card-title</p>
+		<p class="card-lede">card-lede: erklärender Text unter einem Titel.</p>
+		<p class="field-caption mt-4">Gültig bis</p>
+		<p class="text-body text-text">31.12.2027</p>
+		${caption('section-label · card-heading · card-title · card-lede · field-caption')}
+		<p class="mt-5"><a class="link" href="#">link</a> · <a class="link-muted" href="#">link-muted</a> · <a class="link-strong" href="#">link-strong →</a></p>
+	</div>
 </div>`
 };
 
