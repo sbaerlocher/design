@@ -1,0 +1,33 @@
+---
+services:
+  storybook:
+    image: node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+    working_dir: /app
+    # List form: dde puts its entrypoint in front and splits a command string on
+    # spaces. `npm ci` only runs when package-lock.json changed, so a restart
+    # without network still starts.
+    command:
+      - sh
+      - -c
+      - |
+        sum=$$(sha256sum package-lock.json)
+        if [ "$$(cat node_modules/.lock-sum 2>/dev/null)" != "$$sum" ]; then
+          npm ci --no-audit --no-fund --ignore-scripts && echo "$$sum" > node_modules/.lock-sum || exit 1
+        fi
+        exec npx storybook dev -p 6006 --host 0.0.0.0 --no-open --ci
+    volumes:
+      - '.:/app'
+      - /app/node_modules # Linux binaries stay in the container, the host node_modules stays untouched
+    restart: unless-stopped
+    # Router names carry the compose project name and the host is dde's
+    # canonical `<project>.test`, which dde rewrites per git worktree.
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.${COMPOSE_PROJECT_NAME:-design}.rule=Host(`design.test`)'
+      - 'traefik.http.routers.${COMPOSE_PROJECT_NAME:-design}.tls=true'
+      - 'traefik.http.services.${COMPOSE_PROJECT_NAME:-design}.loadbalancer.server.port=6006'
+
+networks:
+  default:
+    name: dde
+    external: true

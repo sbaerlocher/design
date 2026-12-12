@@ -56,3 +56,13 @@ npm test
 ```
 
 Der Test baut das Theme mit der Tailwind-CLI und prüft, dass Utilities und der dunkle Modus im Ergebnis stehen.
+
+## Storybook
+
+Alle Bausteine stehen als Stories unter `stories/`. Lokal läuft Storybook in [dde](https://github.com/whatwedo/dde) unter <https://design.test>:
+
+```sh
+dde project:up
+```
+
+Ohne dde geht es auch direkt mit `npm run storybook` (Port 6006). Den dunklen Modus schaltet das Betriebssystem oder die Browser-Devtools um; der Schalter «Theme» in der Toolbar setzt `data-theme="light"`.

@@ -12,7 +12,7 @@ Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Three files
 
 - Building blocks savvy already uses (`card`, `btn*`, `input`, `label`, `badge*` …), written only with theme tokens. savvy is the reference: a block enters the package in savvy's form, and sift adapts to it, never the other way round.
 
-App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftcard, transfer, scanner, device chrome). Fonts are named, not loaded.
+App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftcard, transfer, scanner, device chrome). Fonts are named, not loaded; only the Storybook preview loads them (`.storybook/preview-head.html`).
 
 ## Changing a token
 
@@ -37,8 +37,11 @@ App-specific tokens and chrome stay in the app (savvy: glass, Material 3, giftca
 | Typecheck    | `npm run typecheck`    |
 | Format       | `npm run format`       |
 | Build        | `npm run build`        |
+| Storybook    | `dde project:up`       |
 
 `build` and `test` compile `test/input.css` with the Tailwind CLI; there is no published build output.
+
+Storybook (`stories/`, `.storybook/`) shows every building block at <https://design.test> through dde (`docker-compose.yml`, `.dde/`). A new or changed block gets its story in the matching `stories/*.stories.ts`.
 
 ## Releases
 
