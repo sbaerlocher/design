@@ -247,7 +247,8 @@
 /* ── Form skins ─────────────────────────────────────────────────────────
    Scoped on a wrapper, so a shared form with input, label and btn takes the
    platform look without a platform branch of its own. Unlayered on purpose:
-   they override the input and btn utilities. */
+   they override the input and btn utilities, so any utility on a child field
+   loses too; size a field through the skin, not a utility. */
 
 /* iOS: milky glass fields, full-round buttons */
 .ios-glass-form :is(input, select, textarea).input {
@@ -308,7 +309,7 @@
 	color: var(--color-text-ink2);
 }
 
-.m3-outlined-form input[type='checkbox'] {
+.m3-outlined-form input[type='checkbox']:not(.switch) {
 	appearance: none;
 	flex: none;
 	width: 1.25rem;

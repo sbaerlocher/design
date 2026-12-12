@@ -30,8 +30,10 @@
 	@apply mb-8 flex items-start justify-between gap-4 sm:flex-wrap;
 }
 
+/* 6px below an eyebrow or back link; a lone title keeps no top margin, so
+   it lines up with page-actions. */
 @utility page-title {
-	@apply mt-1.5 truncate text-title text-text;
+	@apply truncate text-title text-text not-first:mt-1.5;
 }
 
 /* Line after the page-header, not inside it: pulls into the header's margin. */
@@ -452,11 +454,15 @@
 
 /* Action on the right of a page title: 42px, field border on surface. */
 @utility title-action {
-	@apply relative flex items-center justify-center gap-2 rounded-lg border px-4 text-label transition-colors aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
+	@apply relative flex items-center justify-center gap-2 rounded-lg border px-4 text-label transition-colors aria-expanded:border-accent aria-expanded:ring-2 aria-expanded:ring-accent;
 	height: var(--title-action-h, 42px);
 	border-color: var(--title-action-border, var(--color-border-field));
 	background-color: var(--title-action-bg, var(--color-surface));
 	color: var(--title-action-text, inherit);
+
+	&[aria-expanded='true'] {
+		color: var(--title-action-expanded-text, var(--color-accent-hover));
+	}
 
 	/* hover: as Tailwind's variant, only on devices that hover, so a tap
 	   on a phone leaves no stuck fill */
@@ -480,6 +486,7 @@
 	--title-action-border: var(--color-accent);
 	--title-action-bg: var(--color-accent);
 	--title-action-text: var(--color-on-accent);
+	--title-action-expanded-text: var(--color-on-accent);
 	--title-action-hover: var(--color-accent-hover);
 }
 
@@ -651,10 +658,6 @@
    inline from the data (style="height:40%"). */
 @utility sparkline {
 	@apply flex h-6 items-end gap-px;
-
-	& > * {
-		@apply min-h-px max-w-2 min-w-px flex-1 rounded-t-xs bg-accent opacity-85;
-	}
 }
 
 /* Colour key in a chart legend; the colour is a bg utility next to it. */
@@ -703,6 +706,11 @@
 /* ── Descendant blocks ──────────────────────────────────────────────────── */
 
 @layer components {
+	/* Sparkline columns; a colour or opacity utility on one column wins. */
+	.sparkline > * {
+		@apply min-h-px max-w-2 min-w-px flex-1 rounded-t-xs bg-accent opacity-85;
+	}
+
 	/* Table inside a panel or card: eyebrow head, hairline rows, hover.
 	   In a panel, wrap it in `overflow-x-auto border-t border-border-soft`
 	   below the panel-head, as savvy does. */
