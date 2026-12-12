@@ -665,6 +665,25 @@
 		--data-table-wrap: normal;
 	}
 
+	/* Scroll wrapper of a data-table whose columns react to its width:
+	   below 56rem (a filter panel beside it, a phone) the cells get less
+	   padding and columns marked col-optional drop out, so the table fits
+	   without scrolling sideways. */
+	.data-table-fit {
+		@apply overflow-x-auto;
+		container-type: inline-size;
+	}
+
+	@container (width < 56rem) {
+		.data-table:not(.data-table-flush) {
+			--data-table-px: --spacing(4);
+		}
+
+		.data-table .col-optional {
+			display: none;
+		}
+	}
+
 	/* Label/value pairs: <dl class="dl-list"><div><dt/><dd/></div>…</dl>. */
 	.dl-list {
 		@apply flex flex-col gap-3;

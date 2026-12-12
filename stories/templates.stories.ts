@@ -265,7 +265,7 @@ export const AdminList: StoryObj = {
 							<label class="search-field"><span aria-hidden="true">⌕</span><input class="search-input" placeholder="Name oder E-Mail" /></label>
 							${filterAction}
 						</div>
-						<div class="overflow-x-auto border-t border-border-soft">
+						<div class="data-table-fit border-t border-border-soft">
 							<table class="data-table">
 								<thead><tr><th>Name</th><th>E-Mail</th><th>Rolle</th></tr></thead>
 								<tbody>${users
@@ -432,17 +432,17 @@ const receipts = [
 // needs attention gets a warning edge.
 const receiptTable = `
 <div class="panel">
-	<div class="overflow-x-auto">
+	<div class="data-table-fit">
 		<table class="data-table">
-			<thead><tr><th>Datum</th><th>Händler</th><th>Filiale</th><th class="text-right">Artikel</th><th class="text-right">Offen</th><th class="text-right whitespace-nowrap">Total CHF</th><th>Status</th></tr></thead>
+			<thead><tr><th>Datum</th><th>Händler</th><th class="col-optional">Filiale</th><th class="col-optional text-right">Artikel</th><th class="text-right">Offen</th><th class="text-right whitespace-nowrap">Total CHF</th><th>Status</th></tr></thead>
 			<tbody>${receipts
 				.map(
 					([date, shop, store, items, open, total, badge, status]) => `
 				<tr${open ? ' class="border-l-3 border-l-warning-800 bg-warning-100"' : ''}>
 					<td><div class="flex items-center gap-3"><span class="icon-tile">🧾</span><a class="link" href="#">${date}</a></div></td>
 					<td>${shop}</td>
-					<td>${store ? `<a class="link" href="#">${store}</a>` : ''}</td>
-					<td class="num">${items}</td>
+					<td class="col-optional">${store ? `<a class="link" href="#">${store}</a>` : ''}</td>
+					<td class="col-optional num">${items}</td>
 					<td class="num">${open ? `<span class="badge badge-warning">${open}</span>` : ''}</td>
 					<td class="num">${total}</td>
 					<td><span class="badge ${badge}">${status}</span></td>

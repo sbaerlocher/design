@@ -56,11 +56,19 @@ describe('components.css', () => {
 		'.data-table',
 		'.data-table-flush',
 		'.data-table-wrap',
+		'.data-table-fit',
 		'.dl-list',
 		'.disclosure',
 		'.steps'
 	])('emits descendant block %s', (selector) => {
 		expect(css).toContain(`${selector} {`);
+	});
+
+	it('drops col-optional columns in a narrow data-table-fit', () => {
+		expect(css).toMatch(/\.data-table-fit \{[^}]*container-type: inline-size/);
+		expect(css).toMatch(
+			/@container \(width < 56rem\)[\s\S]*?\.col-optional \{\s*display: none/
+		);
 	});
 
 	it('emits variant copies', () => {

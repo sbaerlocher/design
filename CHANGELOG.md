@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Storybook**: a grid overview under Layout/Grids and page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list) and sift's statistics and table pages, built only from the package's building blocks.
+- **components.css**: `.data-table-fit` as the scroll wrapper of a `data-table`; below 56rem it narrows the cell padding and hides columns marked `col-optional`, so a table beside a filter panel fits without scrolling sideways.
 
 ### Removed
 
