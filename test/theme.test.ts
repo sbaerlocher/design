@@ -81,6 +81,22 @@ describe('components.css', () => {
 		expect(badge).not.toContain('letter-spacing');
 	});
 
+	it('lets card-edge and title-action-danger set only custom properties', () => {
+		const rule = (name: string) =>
+			css.slice(
+				css.indexOf(`.${name} {`),
+				css.indexOf('}', css.indexOf(`.${name} {`))
+			);
+		expect(rule('card-edge')).toContain('--card-edge-width: 3px');
+		expect(rule('card-edge')).not.toMatch(/\sborder/);
+		expect(rule('title-action-danger')).toContain(
+			'--title-action-bg: var(--color-danger-50)'
+		);
+		expect(rule('title-action-danger')).not.toMatch(
+			/\s(background-color|border-color|color):/
+		);
+	});
+
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
 	});
@@ -102,7 +118,9 @@ describe('components.css', () => {
 		for (const prop of [
 			'--card-border',
 			'--card-border-width',
-			'--card-shadow'
+			'--card-shadow',
+			'--card-edge-width',
+			'--card-edge-color'
 		]) {
 			expect(css).toMatch(
 				new RegExp(`@property ${prop} \\{[^}]*inherits: false`)

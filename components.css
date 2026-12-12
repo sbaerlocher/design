@@ -211,6 +211,16 @@
 	inherits: false;
 }
 
+@property --card-edge-width {
+	syntax: '*';
+	inherits: false;
+}
+
+@property --card-edge-color {
+	syntax: '*';
+	inherits: false;
+}
+
 /* Content card: the raised tile of savvy's dashboard and merchant list.
    Modifiers only set custom properties, so `card card-flat` or
    `card card-danger` never competes with `card` for a property. */
@@ -218,7 +228,24 @@
 	@apply rounded-xl bg-surface p-6;
 	border: var(--card-border-width, 1px) solid
 		var(--card-border, var(--color-card-edge));
+	border-left-width: var(--card-edge-width, var(--card-border-width, 1px));
+	border-left-color: var(
+		--card-edge-color,
+		var(--card-border, var(--color-card-edge))
+	);
 	box-shadow: var(--card-shadow, var(--shadow-card));
+}
+
+/* Coloured left edge in the form of savvy's wallet tiles and detail card:
+   `card card-edge` with the colour set by the app, e.g.
+   style="--edge: #e2001a" for the merchant's brand colour. */
+@utility card-edge {
+	--card-edge-width: 3px;
+	--card-edge-color: color-mix(
+		in srgb,
+		var(--edge, var(--color-accent)) 70%,
+		transparent
+	);
 }
 
 /* Flat card with a full border, for forms and settings: `card card-flat`. */
@@ -423,8 +450,24 @@
 
 /* Action on the right of a page title: 42px, field border on surface. */
 @utility title-action {
-	@apply relative flex items-center justify-center gap-2 rounded-lg border border-border-field bg-surface px-4 text-label transition-colors hover:bg-surface-1 aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
+	@apply relative flex items-center justify-center gap-2 rounded-lg border px-4 text-label transition-colors aria-expanded:border-accent aria-expanded:text-accent-hover aria-expanded:ring-2 aria-expanded:ring-accent;
 	height: 42px;
+	border-color: var(--title-action-border, var(--color-border-field));
+	background-color: var(--title-action-bg, var(--color-surface));
+	color: var(--title-action-text, inherit);
+
+	&:hover {
+		background-color: var(--title-action-hover, var(--color-surface-1));
+	}
+}
+
+/* Destructive title action (delete), as savvy's detail pages: tinted fill,
+   danger border and text. */
+@utility title-action-danger {
+	--title-action-border: var(--color-danger-200);
+	--title-action-bg: var(--color-danger-50);
+	--title-action-text: var(--color-danger-800);
+	--title-action-hover: var(--color-danger-100);
 }
 
 /* ── Forms ──────────────────────────────────────────────────────────────── */
