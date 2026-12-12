@@ -596,9 +596,10 @@
 	@apply animate-pulse rounded bg-border-soft;
 }
 
-/* Track; the fill is a child with bg-accent and an inline width. */
+/* Track; each fill is a child with a bg colour and an inline width, so
+   several children stack into one bar (one segment per retailer). */
 @utility progress {
-	@apply h-2.5 overflow-hidden rounded-full bg-border;
+	@apply flex h-2.5 overflow-hidden rounded-full bg-border;
 }
 
 /* Chart row: label, a `progress` track, value. Columns stay the same width
@@ -637,6 +638,16 @@
 
 	&[data-empty] {
 		background-color: var(--color-border-soft);
+	}
+}
+
+/* Mini column chart in a table cell: one child per period, its height set
+   inline from the data (style="height:40%"). */
+@utility sparkline {
+	@apply flex h-6 items-end gap-px;
+
+	& > * {
+		@apply min-h-px max-w-2 min-w-px flex-1 rounded-t-xs bg-accent opacity-85;
 	}
 }
 

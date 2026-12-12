@@ -118,6 +118,11 @@ describe('components.css', () => {
 		);
 	});
 
+	it('stacks progress segments and draws sparkline columns', () => {
+		expect(css).toMatch(/\.progress \{[^}]*display: flex/);
+		expect(css).toMatch(/\.sparkline \{[\s\S]*?align-items: flex-end/);
+	});
+
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
 	});
