@@ -303,6 +303,12 @@
 	@apply text-eyebrow text-text-subtle uppercase;
 }
 
+/* Back link in the eyebrow slot of a detail or form page: the eyebrow step,
+   but real copy, so no uppercase. */
+@utility back-link {
+	@apply flex w-fit items-center gap-1 text-eyebrow text-text-subtle transition-colors hover:text-text-ink2;
+}
+
 /* Small uppercase label above a group of cards or fields. */
 @utility section-label {
 	@apply mb-2.5 text-section-eyebrow text-text-subtle uppercase;
