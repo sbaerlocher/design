@@ -48,7 +48,7 @@ const shell = (current: Page, main: string) => `
 const header = (eyebrow: string, title: string, actions = '') => `
 <div class="page-header">
 	<div class="min-w-0">
-		<p class="eyebrow">${eyebrow}</p>
+		${eyebrow.startsWith('<a') ? eyebrow : `<p class="eyebrow">${eyebrow}</p>`}
 		<h1 class="page-title">${title}</h1>
 	</div>
 	${actions ? `<div class="page-actions">${actions}</div>` : ''}
@@ -197,38 +197,37 @@ export const ListWithoutFilter: StoryObj = {
 		)
 };
 
+// Detail in the form of savvy's card detail: barcode card beside a column of
+// action rows (title, lede, small button).
+const actionRow = (title: string, lede: string, button: string) => `
+<div class="card card-flat flex items-center justify-between gap-3 px-5 py-4">
+	<div class="min-w-0">
+		<p class="card-title">${title}</p>
+		<p class="card-lede">${lede}</p>
+	</div>
+	<button class="btn btn-primary btn-xs">${button}</button>
+</div>`;
+
 export const Detail: StoryObj = {
 	render: () =>
 		shell(
 			'wallet',
 			header(
-				'<a class="link-muted" href="#">← Wallet</a>',
+				'<a class="back-link" href="#">← Zurück zur Übersicht</a>',
 				'Bäckerei Muster',
-				`<button class="title-action">Teilen</button><button class="title-action">Bearbeiten</button>`
+				`<button class="title-action">Bearbeiten</button><button class="title-action">Löschen</button>`
 			) +
 				`<div class="layout-2-1 items-start">
 					<div class="card card-flat flex flex-col gap-5">
-						<div class="inset-box text-center font-mono text-lg">4006 3813 3393 1</div>
+						<div class="inset-box text-center font-mono text-lg font-semibold">4006381333931</div>
 						<dl class="dl-list">
 							<div><dt>Typ</dt><dd>Kundenkarte</dd></div>
-							<div><dt>Händler</dt><dd>Bäckerei Muster</dd></div>
 							<div><dt>Gültig bis</dt><dd>31.12.2027</dd></div>
 						</dl>
 					</div>
 					<div class="flex flex-col gap-4">
-						<div class="card card-flat">
-							<p class="card-title mb-2">Verlauf</p>
-							<table class="data-table data-table-flush">
-								<tbody>
-									<tr><td>12.12.2026</td><td class="num">−4.50</td></tr>
-									<tr><td>02.12.2026</td><td class="num">−7.20</td></tr>
-								</tbody>
-							</table>
-						</div>
-						<div class="card card-flat flex flex-col gap-2">
-							<p class="card-title">Geteilt mit</p>
-							<div class="list-row"><span class="avatar">AM</span>Anna Muster</div>
-						</div>
+						${actionRow('Teilen', 'Mit anderen Nutzern teilen', '+ Hinzufügen')}
+						${actionRow('Besitzerwechsel', 'Vollständig abgeben', '→ Übergeben')}
 					</div>
 				</div>`
 		)
@@ -238,7 +237,10 @@ export const Form: StoryObj = {
 	render: () =>
 		shell(
 			'wallet',
-			header('<a class="link-muted" href="#">← Wallet</a>', 'Neue Karte') +
+			header(
+				'<a class="back-link" href="#">← Zurück zur Übersicht</a>',
+				'Neue Karte'
+			) +
 				`<div class="layout-2-1">
 					<form class="card card-flat flex flex-col gap-4" onsubmit="return false">
 						<h2 class="card-heading">Angaben</h2>
