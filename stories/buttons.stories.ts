@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg } from './icons.ts';
 
 export default { title: 'Buttons' } satisfies Meta;
 
@@ -43,8 +44,8 @@ export const TitleActions: StoryObj = {
 	</div>
 	<p class="card-lede">title-action: 42px im Seitenkopf · mit dot-badge bei aktivem Filter · -primary für die Hauptaktion · -danger zum Löschen. In einer toolbar 40px wie das Suchfeld.</p>
 	<div class="flex items-center gap-2.5">
-		<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
-		<button class="icon-btn-sm" aria-label="Bearbeiten">✎</button>
+		<button class="icon-btn" aria-label="Mitteilungen">${svg('bell')}</button>
+		<button class="icon-btn-sm" aria-label="Bearbeiten">${svg('pencil', 'size-4')}</button>
 		<span class="card-lede">icon-btn (Navigation) · icon-btn-sm (in einer Zeile)</span>
 	</div>
 </div>`

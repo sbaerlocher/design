@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg, type IconName } from './icons.ts';
 
 // Page templates in the form of savvy v2's desktop pages, built only from
 // the package's building blocks. Copy a template's markup into an app and
@@ -23,10 +24,10 @@ const shell = (current: Page, main: string) => `
 		</div>
 		<div class="flex items-center gap-2.5">
 			<label class="search-field w-64 flex-none">
-				<span aria-hidden="true">⌕</span>
+				${svg('search', 'size-4 text-text-subtle')}
 				<input class="search-input" placeholder="Suchen" />
 			</label>
-			<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
+			<button class="icon-btn" aria-label="Mitteilungen">${svg('bell')}</button>
 			<button class="btn btn-primary h-10 rounded-lg px-3.5 text-label font-semibold shadow-sm">Neu</button>
 		</div>
 	</div>
@@ -56,9 +57,9 @@ const header = (eyebrow: string, title: string, actions = '') => `
 // the left, amount and expiry pill on the right, masked number and usage
 // marker below.
 const resources = [
-	['💳', 'Bäckerei Muster', 'Kundenkarte', '', '', '··8670', ''],
+	['card', 'Bäckerei Muster', 'Kundenkarte', '', '', '··8670', ''],
 	[
-		'🎟',
+		'ticket',
 		'Buchhandlung Beispiel',
 		'Rabatt auf den Einkauf',
 		'+500 Punkte',
@@ -67,7 +68,7 @@ const resources = [
 		'Mehrfach'
 	],
 	[
-		'🎁',
+		'gift',
 		'Kaffee am Platz',
 		'Geschenkkarte',
 		'CHF 48.50',
@@ -75,9 +76,9 @@ const resources = [
 		'··OYSA',
 		''
 	],
-	['💳', 'Velowerkstatt', 'Treuekarte', '', '', '··3630', ''],
+	['card', 'Velowerkstatt', 'Treuekarte', '', '', '··3630', ''],
 	[
-		'🎟',
+		'ticket',
 		'Blumen Muster',
 		'auf das ganze Sortiment',
 		'10%',
@@ -86,7 +87,7 @@ const resources = [
 		'Mehrfach'
 	],
 	[
-		'🎁',
+		'gift',
 		'Kino Beispiel',
 		'Geschenkkarte',
 		'CHF 25.00',
@@ -117,7 +118,7 @@ const resourceCard = ([
 ]: string[]) => `
 <a class="card card-edge flex flex-col gap-1 p-4" style="--edge: ${edges[name]}" href="#">
 	<div class="flex items-start gap-3">
-		<span class="icon-tile">${icon}</span>
+		<span class="icon-tile">${svg(icon as IconName)}</span>
 		<div class="min-w-0 flex-1">
 			<p class="truncate font-semibold text-text">${name}</p>
 			<p class="truncate text-sm text-text-subtle">${id}</p>
@@ -299,8 +300,8 @@ export const Settings: StoryObj = {
 					<aside class="flex flex-col gap-5">
 						<div class="card card-flat flex flex-col gap-2">
 							<p class="card-title">Sitzungen</p>
-							<div class="session-row" data-current><span class="icon-tile">💻</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">Firefox, Linux <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
-							<div class="session-row"><span class="icon-tile">📱</span><div class="min-w-0"><p class="text-body text-text">Safari, iPhone</p><p class="card-lede">Bern · vor 2 Tagen</p></div></div>
+							<div class="session-row" data-current><span class="icon-tile">${svg('laptop')}</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">Firefox, Linux <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
+							<div class="session-row"><span class="icon-tile">${svg('phone')}</span><div class="min-w-0"><p class="text-body text-text">Safari, iPhone</p><p class="card-lede">Bern · vor 2 Tagen</p></div></div>
 						</div>
 					</aside>
 				</div>`
@@ -329,7 +330,7 @@ export const AdminList: StoryObj = {
 							<p class="panel-count">3 Einträge</p>
 						</div>
 						<div class="toolbar px-7.5 pb-4.5">
-							<label class="search-field"><span aria-hidden="true">⌕</span><input class="search-input" placeholder="Name oder E-Mail" /></label>
+							<label class="search-field">${svg('search', 'size-4 text-text-subtle')}<input class="search-input" placeholder="Name oder E-Mail" /></label>
 							${filterAction}
 						</div>
 						<div class="data-table-fit border-t border-border-soft">
@@ -507,7 +508,7 @@ const receiptTable = `
 				.map(
 					([date, shop, store, items, open, total, badge, status]) => `
 				<tr${open ? ' data-warn' : ''}>
-					<td><div class="flex items-center gap-3"><span class="icon-tile">🧾</span><a class="link" href="#">${date}</a></div></td>
+					<td><div class="flex items-center gap-3"><span class="icon-tile">${svg('receipt')}</span><a class="link" href="#">${date}</a></div></td>
 					<td>${shop}</td>
 					<td class="col-optional">${store ? `<a class="link" href="#">${store}</a>` : ''}</td>
 					<td class="col-optional num">${items}</td>

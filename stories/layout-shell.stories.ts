@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg } from './icons.ts';
 
 export default {
 	title: 'Layout/Shell',
@@ -16,8 +17,8 @@ export const Navigation: StoryObj = {
 			<a class="nav-link" href="#">Händler</a>
 		</nav>
 		<div class="flex items-center gap-2">
-			<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
-			<button class="icon-btn" aria-label="Einstellungen">⚙</button>
+			<button class="icon-btn" aria-label="Mitteilungen">${svg('bell')}</button>
+			<button class="icon-btn" aria-label="Einstellungen">${svg('settings')}</button>
 		</div>
 	</div>
 </header>
@@ -27,7 +28,7 @@ export const Navigation: StoryObj = {
 		<a class="tab" href="#">Jahr</a>
 		<a class="tab" href="#">Alles</a>
 	</div>
-	<button class="icon-btn-sm" aria-label="Bearbeiten">✎</button>
+	<button class="icon-btn-sm" aria-label="Bearbeiten">${svg('pencil', 'size-4')}</button>
 </div>`
 };
 

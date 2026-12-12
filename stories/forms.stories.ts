@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg } from './icons.ts';
 
 export default { title: 'Forms' } satisfies Meta;
 
@@ -39,7 +40,7 @@ export const SearchAndFilter: StoryObj = {
 <div class="flex max-w-2xl flex-col gap-4">
 	<div class="toolbar">
 		<label class="search-field">
-			<span aria-hidden="true">⌕</span>
+			${svg('search', 'size-4 text-text-subtle')}
 			<input class="search-input" placeholder="Name oder E-Mail" />
 		</label>
 		<button class="title-action relative">Filter<span class="dot-badge"></span></button>

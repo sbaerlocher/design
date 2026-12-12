@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg } from './icons.ts';
 
 export default { title: 'Surfaces' } satisfies Meta;
 
@@ -30,7 +31,7 @@ export const Panel: StoryObj = {
 	<section class="panel">
 		<div class="panel-head"><p class="panel-count">3 Einträge</p></div>
 		<div class="toolbar px-7.5 pb-4.5">
-			<label class="search-field"><span aria-hidden="true">⌕</span><input class="search-input" placeholder="Name oder E-Mail" /></label>
+			<label class="search-field">${svg('search', 'size-4 text-text-subtle')}<input class="search-input" placeholder="Name oder E-Mail" /></label>
 			<button class="title-action relative">Filter<span class="dot-badge"></span></button>
 		</div>
 		<div class="data-table-fit border-t border-border-soft">

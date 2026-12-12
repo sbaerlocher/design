@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg } from './icons.ts';
 
 export default { title: 'Feedback' } satisfies Meta;
 
@@ -18,7 +19,7 @@ export const Badges: StoryObj = {
 		${badges.map(([b, label]) => `<span class="badge ${b}">${label}</span>`).join('')}
 	</div>
 	<p class="card-lede">badge-neutral · -accent · -success · -warning · -danger, auf einer Karte wie in den Apps</p>
-	<div class="session-row" data-current><span class="icon-tile">💻</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">Firefox, Linux <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
+	<div class="session-row" data-current><span class="icon-tile">${svg('laptop')}</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">Firefox, Linux <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
 	<p class="card-lede">tag: kleiner Akzent-Hinweis in einer Zeile</p>
 </div>`
 };
@@ -47,7 +48,7 @@ export const Alerts: StoryObj = {
 // Empty state in the form of savvy's EmptyState: icon, title, description,
 // action, inside a list or a card; on its own in card card-flat.
 const emptyContent = (title: string, text: string) => `
-<span class="mb-3 text-3xl text-text-faint" aria-hidden="true">🗂</span>
+<span class="mb-3 text-text-faint">${svg('inbox', 'size-10')}</span>
 <p class="font-medium text-text-ink2">${title}</p>
 <p class="mt-1 max-w-sm">${text}</p>
 <a class="link mt-4" href="#">PDFs hochladen</a>`;

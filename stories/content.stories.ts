@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { svg } from './icons.ts';
 
 export default { title: 'Content' } satisfies Meta;
 
@@ -50,7 +51,7 @@ export const Stats: StoryObj = {
 			.map(
 				(name) => `
 		<div class="card flex items-center gap-3">
-			<span class="icon-tile">🛒</span>
+			<span class="icon-tile">${svg('cart')}</span>
 			<div><p class="card-title">${name}</p><p class="card-lede">icon-tile in tile-grid</p></div>
 		</div>`
 			)
@@ -68,8 +69,8 @@ export const Lists: StoryObj = {
 	<div class="list-row"><img class="thumb" src="${thumb}" alt="" />list-row mit thumb</div>
 	<div class="list-row" data-active><img class="thumb thumb-lg" src="${thumb}" alt="" />list-row data-active, thumb-lg</div>
 	<div class="list-row"><span class="avatar">SB</span>avatar</div>
-	<div class="session-row" data-current><span class="icon-tile">💻</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">session-row data-current <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
-	<div class="session-row"><span class="icon-tile">📱</span><div class="min-w-0"><p class="text-body text-text">session-row</p><p class="card-lede">Bern · vor 2 Tagen</p></div></div>
+	<div class="session-row" data-current><span class="icon-tile">${svg('laptop')}</span><div class="min-w-0"><p class="flex items-center gap-2 text-body text-text">session-row data-current <span class="tag">Aktuelle Sitzung</span></p><p class="card-lede">Zürich · jetzt aktiv</p></div></div>
+	<div class="session-row"><span class="icon-tile">${svg('phone')}</span><div class="min-w-0"><p class="text-body text-text">session-row</p><p class="card-lede">Bern · vor 2 Tagen</p></div></div>
 </div>`
 };
 
