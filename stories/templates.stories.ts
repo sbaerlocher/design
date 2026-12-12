@@ -208,13 +208,23 @@ export const ListWithoutFilter: StoryObj = {
 
 // Detail in the form of savvy's card detail: barcode card beside a column of
 // action rows (title, lede, small button).
-const actionRow = (title: string, lede: string, button: string) => `
-<div class="card card-flat flex items-center justify-between gap-3 px-5 py-4">
+// savvy's transfer tone is an app token (savvy tokens.css), not part of the
+// package; the template sets savvy's values inline to show the real look.
+const transfer =
+	'--row-border: #f0cdb4; --row-title: #6d2f10; --row-btn: #bd541d;';
+
+const actionRow = (
+	title: string,
+	lede: string,
+	button: string,
+	tone: 'accent' | 'transfer' = 'accent'
+) => `
+<div class="flex items-center justify-between gap-3 rounded-2xl border bg-surface px-5 py-4 ${tone === 'transfer' ? 'border-(--row-border)' : 'border-border'}"${tone === 'transfer' ? ` style="${transfer}"` : ''}>
 	<div class="min-w-0">
-		<p class="card-title">${title}</p>
-		<p class="card-lede">${lede}</p>
+		<p class="text-subheading font-bold ${tone === 'transfer' ? 'text-(--row-title)' : 'text-text'}">${title}</p>
+		<p class="mt-0.5 text-body-sm text-text-subtle">${lede}</p>
 	</div>
-	<button class="btn btn-primary btn-xs">${button}</button>
+	<button class="btn btn-xs whitespace-nowrap ${tone === 'transfer' ? 'bg-(--row-btn) text-on-accent' : 'btn-primary'}">${button}</button>
 </div>`;
 
 export const Detail: StoryObj = {
@@ -235,8 +245,8 @@ export const Detail: StoryObj = {
 						</dl>
 					</div>
 					<div class="flex flex-col gap-4">
-						${actionRow('Teilen', 'Mit anderen Nutzern teilen', '+ Hinzufügen')}
-						${actionRow('Besitzerwechsel', 'Vollständig abgeben', '→ Übergeben')}
+						${actionRow('Teilen', 'Mit anderen Savvy-Nutzern', '+ Hinzufügen')}
+						${actionRow('Besitzerwechsel', 'Vollständig abgeben', '→ Übergeben', 'transfer')}
 					</div>
 				</div>`
 		)
