@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **components.css**: `bar-row-wide` keeps the value column at least 5rem wide, so the bars of rows with short and long amounts line up.
+- **components.css**: the open marker of `.disclosure` stays in line with the summary text instead of jumping above it when it rotates.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added

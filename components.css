@@ -34,6 +34,7 @@
 	@apply mt-0.5 truncate text-title text-text;
 }
 
+/* Line after the page-header, not inside it: pulls into the header's margin. */
 @utility page-subtitle {
 	@apply -mt-4 mb-8 text-text-subtle;
 }
@@ -541,7 +542,7 @@
 
 /* Chart row: label, a `progress` track, value. Columns stay the same width
    from row to row so the bars line up; `bar-row-wide` gives the label room
-   for names and sizes the value to its content. */
+   for names and keeps the value at least 5rem, so short values still line up. */
 @utility bar-row {
 	@apply grid items-center gap-3 py-0.75;
 	grid-template-columns:
@@ -551,7 +552,7 @@
 
 @utility bar-row-wide {
 	--bar-row-label: minmax(7rem, 10rem);
-	--bar-row-value: auto;
+	--bar-row-value: minmax(5rem, auto);
 }
 
 /* Heatmap: a label column and --heatmap-cols cells per row (weekday x hour).
@@ -700,7 +701,7 @@
 			& > :first-child::before,
 			&:not(:has(> *))::before {
 				content: '▸';
-				@apply inline-block w-4 text-text-faint transition-transform duration-150;
+				@apply inline-block w-4 text-center text-text-faint transition-transform duration-150;
 			}
 		}
 

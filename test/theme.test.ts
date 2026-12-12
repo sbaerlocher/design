@@ -162,7 +162,9 @@ describe('components.css, blocks for sift', () => {
 
 	it('sizes bar-row columns through custom properties', () => {
 		expect(rule('.bar-row')).toContain('var(--bar-row-label, 5rem)');
-		expect(rule('.bar-row-wide')).toContain('--bar-row-value: auto');
+		expect(rule('.bar-row-wide')).toContain(
+			'--bar-row-value: minmax(5rem, auto)'
+		);
 		expect(rule('.bar-row-wide')).not.toMatch(/\sgrid-template-columns:/);
 	});
 
