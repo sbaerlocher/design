@@ -396,9 +396,10 @@ const statsCards = `
 				(day, d) =>
 					`<span class="text-body-sm text-text-muted">${day}</span>` +
 					hours
-						.map(
-							(_, h) =>
-								`<span class="heatmap-cell" style="--heat: ${((d * 12 + h) * 37) % 100}%"></span>`
+						.map((_, h) =>
+							((d * 12 + h) * 37) % 100 < 10
+								? '<span class="heatmap-cell" data-empty></span>'
+								: `<span class="heatmap-cell" style="--heat: ${((d * 12 + h) * 37) % 100}%"></span>`
 						)
 						.join('')
 			)
@@ -407,11 +408,11 @@ const statsCards = `
 </div>
 <div class="card card-tall">
 	<h3 class="card-title mb-3">Uhrzeit</h3>
-	${hours.map((h, i) => bar(`${h} Uhr`, (i * 29) % 100, `${(i * 17) % 90}.00`)).join('')}
+	${hours.map((h, i) => bar(`${h} Uhr`, (i * 29) % 100, `${((i * 29) % 100) * 3}.00`)).join('')}
 </div>
 <div class="card card-wide">
 	<h3 class="card-title mb-3">Wochentag</h3>
-	${days.map((d, i) => bar(d, (i * 23 + 30) % 100, `${(i * 41) % 300}.00`)).join('')}
+	${days.map((d, i) => bar(d, (i * 23 + 30) % 100, `${((i * 23 + 30) % 100) * 4}.00`)).join('')}
 </div>`;
 
 const statsHeader = header(
