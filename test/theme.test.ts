@@ -200,7 +200,7 @@ describe('components.css', () => {
 				css.indexOf('}', css.indexOf(`${selector} {`))
 			);
 		expect(css).toMatch(
-			/\.btn \{[^]*?border: var\(--btn-border-width, 0\) solid var\(--btn-border, transparent\);\n\s*\}/
+			/\.btn \{[\s\S]*?border: var\(--btn-border-width, 0\) solid var\(--btn-border, transparent\);\n\s*\}/
 		);
 		expect(rule('.btn-ghost')).toContain('--btn-border-width: 1px');
 		expect(rule('.btn-ghost')).toContain(
