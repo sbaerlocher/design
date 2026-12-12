@@ -29,7 +29,7 @@ const shell = (current: Page, main: string) => `
 				<input class="search-input" placeholder="Suchen" />
 			</label>
 			<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
-			<button class="btn btn-primary h-10 text-label font-semibold">Neu</button>
+			<button class="btn btn-primary h-10 rounded-lg px-3.5 text-label font-semibold shadow-sm">Neu</button>
 		</div>
 	</div>
 </header>
@@ -98,6 +98,16 @@ const resources = [
 	]
 ];
 
+// Brand colour per merchant, set on the tile through --edge (card-edge).
+const edges: Record<string, string> = {
+	'Bäckerei Muster': '#c0392b',
+	'Buchhandlung Beispiel': '#e67e22',
+	'Kaffee am Platz': '#2d6a8f',
+	Velowerkstatt: '#27ae60',
+	'Blumen Muster': '#e67e22',
+	'Kino Beispiel': '#2d6a8f'
+};
+
 const resourceCard = ([
 	icon,
 	name,
@@ -107,7 +117,7 @@ const resourceCard = ([
 	number,
 	usage
 ]: string[]) => `
-<a class="card flex flex-col gap-1 p-4" href="#">
+<a class="card card-edge flex flex-col gap-1 p-4" style="--edge: ${edges[name]}" href="#">
 	<div class="flex items-start gap-3">
 		<span class="icon-tile">${icon}</span>
 		<div class="min-w-0 flex-1">
@@ -215,10 +225,10 @@ export const Detail: StoryObj = {
 			header(
 				'<a class="back-link" href="#">← Zurück zur Übersicht</a>',
 				'Bäckerei Muster',
-				`<button class="title-action">Bearbeiten</button><button class="title-action">Löschen</button>`
+				`<button class="title-action">Bearbeiten</button><button class="title-action title-action-danger">Löschen</button>`
 			) +
 				`<div class="layout-2-1 items-start">
-					<div class="card card-flat flex flex-col gap-5">
+					<div class="card card-flat card-edge flex flex-col gap-5" style="--edge: #c0392b">
 						<div class="inset-box text-center font-mono text-lg font-semibold">4006381333931</div>
 						<dl class="dl-list">
 							<div><dt>Typ</dt><dd>Kundenkarte</dd></div>
