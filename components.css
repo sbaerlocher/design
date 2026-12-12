@@ -760,33 +760,51 @@
 		}
 	}
 
-	/* Collapsible group: <details class="disclosure"><summary>…</summary>…</details>.
-	   The summary may be a grid row such as bar-row, so the turning marker
-	   sits before its first child. Consecutive groups get a hairline. */
+	/* Collapsible group: <details class="disclosure"><summary><div>…</div>
+	   </summary>…</details>. The summary is a row of a chevron and its
+	   content (any element, e.g. a bar-row); the body indents under the
+	   summary text and hangs on a guide line. data-selected highlights a
+	   group, consecutive groups get a hairline. */
 	.disclosure {
 		& + .disclosure {
 			@apply border-t border-border-soft;
 		}
 
 		& > summary {
-			@apply cursor-pointer list-none;
+			@apply -mx-2 flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-surface-1 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none;
 
 			&::-webkit-details-marker {
 				display: none;
 			}
 
-			/* the marker goes before the first element child, or before the
-			   text when the summary has none */
-			& > :first-child::before,
-			&:not(:has(> *))::before {
-				content: '▸';
-				@apply inline-block w-4 text-center text-text-faint transition-transform duration-150;
+			&::before {
+				content: '';
+				@apply size-4 flex-none bg-current text-text-subtle transition-transform duration-150;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")
+					center / contain no-repeat;
+			}
+
+			& > * {
+				@apply min-w-0 flex-1;
 			}
 		}
 
-		&[open] > summary > :first-child::before,
-		&[open] > summary:not(:has(> *))::before {
-			@apply rotate-90;
+		&[open] > summary {
+			@apply font-semibold text-text;
+
+			&::before {
+				@apply rotate-90;
+			}
+		}
+
+		&[data-selected] > summary {
+			@apply bg-accent-50;
+		}
+
+		/* body: under the summary text (chevron 16px + gap 8px), on a line
+		   through the chevron's centre */
+		& > :not(summary) {
+			@apply mb-2 ml-2 border-l border-border-soft pl-4;
 		}
 	}
 

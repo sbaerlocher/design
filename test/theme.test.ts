@@ -242,8 +242,17 @@ describe('components.css, blocks for sift', () => {
 		expect(rule('.switch')).toContain('appearance: none');
 	});
 
-	it('marks the open disclosure and numbers the steps', () => {
-		expect(css).toMatch(/\[open\] > summary > :first-child::before/);
+	it('turns the disclosure chevron and indents the body on a guide line', () => {
+		expect(css).toMatch(
+			/\.disclosure\[open\] > summary \{[\s\S]*?&::before \{\s*rotate: 90deg/
+		);
+		expect(css).toMatch(
+			/\.disclosure > :not\(summary\) \{[\s\S]*?border-left-width: 1px/
+		);
+		expect(css).toContain('.disclosure[data-selected] > summary');
+	});
+
+	it('numbers the steps', () => {
 		expect(css).toContain('counter-increment: step');
 	});
 });

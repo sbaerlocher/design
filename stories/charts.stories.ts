@@ -21,8 +21,8 @@ export const BarRows: StoryObj = {
 	<div><p class="section-label">bar-row</p>${bars.map((b) => bar(b)).join('')}</div>
 	<div><p class="section-label">bar-row bar-row-wide</p>${bars.map((b) => bar(b, 'bar-row-wide')).join('')}</div>
 	<details class="disclosure">
-		<summary class="bar-row"><span>disclosure on bar-row</span><div class="progress"><div class="h-full bg-accent" style="width: 50%"></div></div><span class="num">99.00</span></summary>
-		${bars.map((b) => bar(b)).join('')}
+		<summary><div class="bar-row"><span>Alle Kategorien</span><div class="progress"><div class="h-full bg-accent" style="width: 50%"></div></div><span class="num">99.00</span></div></summary>
+		<div>${bars.map((b) => bar(b)).join('')}</div>
 	</details>
 </div>`
 };

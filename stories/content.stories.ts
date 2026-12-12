@@ -114,19 +114,80 @@ export const Tables: StoryObj = {
 </div>`
 };
 
-export const DisclosureAndSteps: StoryObj = {
+const spend = (label: string, pct: number, value: string) =>
+	`<div class="bar-row"><span>${label}</span><div class="progress"><div class="h-full bg-accent" style="width: ${pct}%"></div></div><span class="num">${value}</span></div>`;
+
+const year = (
+	y: string,
+	pct: number,
+	total: string,
+	months: [string, number, string][],
+	open = false
+) => `
+<details class="disclosure"${open ? ' open' : ''}>
+	<summary>${spend(y, pct, total)}</summary>
+	<div>${months.map(([m, p2, v]) => spend(m, p2, v)).join('')}</div>
+</details>`;
+
+// Disclosure in the form sift uses it: years that open into months, a list
+// with a selected entry, and a plain text group.
+export const Disclosure: StoryObj = {
 	render: () => `
-<div class="grid gap-6 md:grid-cols-2">
+<div class="grid max-w-5xl items-start gap-6 lg:grid-cols-2">
 	<div class="card">
-		<details class="disclosure" open><summary><span>Offene Gruppe</span></summary><p class="card-lede py-2">Inhalt</p></details>
-		<details class="disclosure"><summary>Geschlossene Gruppe</summary><p class="card-lede py-2">Inhalt</p></details>
+		<h3 class="card-title mb-3">Ausgaben pro Jahr und Monat</h3>
+		${year(
+			'2026',
+			92,
+			'5’710.55',
+			[
+				['Dezember', 8, '140.50'],
+				['November', 38, '674.55'],
+				['Oktober', 34, '612.05']
+			],
+			true
+		)}
+		${year('2025', 30, '1’852.60', [['Dezember', 20, '320.10']])}
+		${year('2024', 33, '1’998.00', [['Dezember', 25, '410.00']])}
 	</div>
-	<div class="card">
-		<ol class="steps">
-			<li><span>Beleg fotografieren</span></li>
-			<li><span>Positionen prüfen</span></li>
-			<li><span>Speichern</span></li>
-		</ol>
+	<div class="flex flex-col gap-6">
+		<div class="card">
+			<h3 class="card-title mb-3">Filialen</h3>
+			<details class="disclosure">
+				<summary>${spend('Bahnhof', 64, '1’204.30')}</summary>
+				<dl class="dl-list py-1"><div><dt>Bons</dt><dd>84</dd></div><div><dt>Ø pro Bon</dt><dd>14.35</dd></div></dl>
+			</details>
+			<details class="disclosure" open data-selected>
+				<summary>${spend('Zentrum', 41, '812.95')}</summary>
+				<dl class="dl-list py-1"><div><dt>Bons</dt><dd>52</dd></div><div><dt>Ø pro Bon</dt><dd>15.63</dd></div></dl>
+			</details>
+			<details class="disclosure">
+				<summary>${spend('Altstadt', 12, '230.10')}</summary>
+				<dl class="dl-list py-1"><div><dt>Bons</dt><dd>19</dd></div><div><dt>Ø pro Bon</dt><dd>12.11</dd></div></dl>
+			</details>
+		</div>
+		<div class="card">
+			<details class="disclosure" open>
+				<summary><span>Wie werden Rabatte gezählt?</span></summary>
+				<p class="card-lede py-1">Die Balkenlänge zeigt die Ausgaben aus dem Bon-Total, Rabatte sind eingerechnet.</p>
+			</details>
+			<details class="disclosure">
+				<summary><span>Warum fehlen manche Uhrzeiten?</span></summary>
+				<p class="card-lede py-1">Bons ohne Kassenzeit erscheinen nicht in der Uhrzeit-Auswertung.</p>
+			</details>
+		</div>
 	</div>
+</div>`
+};
+
+export const Steps: StoryObj = {
+	render: () => `
+<div class="card max-w-md">
+	<h3 class="card-title mb-4">So funktioniert der Import</h3>
+	<ol class="steps">
+		<li><div><p class="font-medium text-text">Bon fotografieren</p><p class="card-lede">oder das PDF hierher ziehen</p></div></li>
+		<li><div><p class="font-medium text-text">Positionen prüfen</p><p class="card-lede">offene Zeilen einem Produkt zuordnen</p></div></li>
+		<li><div><p class="font-medium text-text">Speichern</p><p class="card-lede">der Bon zählt ab jetzt in der Statistik</p></div></li>
+	</ol>
 </div>`
 };

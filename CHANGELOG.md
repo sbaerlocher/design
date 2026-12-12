@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Storybook**: a grid overview under Layout/Grids and page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list) and sift's statistics and table pages, built only from the package's building blocks.
 - **components.css**: `.data-table-fit` as the scroll wrapper of a `data-table`; below 56rem it narrows the cell padding and hides columns marked `col-optional`, so a table beside a filter panel fits without scrolling sideways.
 
+### Changed
+
+- **components.css**: `.disclosure` is redesigned: a chevron icon that turns, a hover and focus state on the summary, a bold open summary, the body indented under the summary text on a guide line, and `data-selected` to highlight a group. The summary is now a row of the chevron and its content: wrap what was the summary's own markup in a child, e.g. `<summary class="bar-row">…</summary>` becomes `<summary><div class="bar-row">…</div></summary>`, and drop the `pl-4` offsets.
+
 ### Removed
 
 - **components.css**: `data-table-flush`. A table always sits in a `panel`, so every table has the same edge-to-edge head: replace `<div class="card">…<table class="data-table data-table-flush">` with `<section class="panel"><div class="panel-head">…</div><div class="data-table-fit border-t border-border-soft"><table class="data-table">`.
