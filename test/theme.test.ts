@@ -71,6 +71,16 @@ describe('components.css', () => {
 		);
 	});
 
+	it("sets badge in savvy's pill form: eyebrow size, medium, no tracking", () => {
+		const badge = css.slice(
+			css.indexOf('.badge {'),
+			css.indexOf('}', css.indexOf('.badge {'))
+		);
+		expect(badge).toContain('font-size: var(--text-eyebrow)');
+		expect(badge).toContain('font-weight: var(--font-weight-medium)');
+		expect(badge).not.toContain('letter-spacing');
+	});
+
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
 	});

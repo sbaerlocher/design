@@ -470,8 +470,10 @@
 
 /* ── Badges and alerts ──────────────────────────────────────────────────── */
 
+/* Pill in the form of savvy's expiry badge: eyebrow size, but medium weight
+   and no tracking, so it reads as a value, not as a kicker. */
 @utility badge {
-	@apply inline-flex flex-none items-center rounded-full px-2.5 py-0.5 text-eyebrow whitespace-nowrap;
+	@apply inline-flex flex-none items-center rounded-full px-2 py-0.5 text-[length:var(--text-eyebrow)] font-medium whitespace-nowrap;
 	border: 1px solid var(--badge-border, transparent);
 }
 
@@ -481,7 +483,7 @@
 }
 
 @utility badge-neutral {
-	@apply bg-border-soft text-text-strong;
+	@apply bg-border-soft text-text-subtle;
 }
 
 @utility badge-accent {
@@ -493,7 +495,7 @@
 }
 
 @utility badge-warning {
-	@apply bg-warning-100 text-warning-800;
+	@apply bg-warning-50 text-warning-800;
 }
 
 @utility badge-danger {
