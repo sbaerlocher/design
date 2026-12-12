@@ -74,15 +74,17 @@ Grundraster von savvy v2 und sift: 3 Spalten ab `lg`, darunter 1 Spalte, Abstand
 
 Storybook zeigt unter «Templates» die Desktop-Seiten von savvy v2, nur aus den Bausteinen dieses Pakets gebaut. Eine neue App übernimmt das Markup der passenden Vorlage und ersetzt den Inhalt:
 
-| Vorlage          | Gerüst                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| App-Rahmen       | `topnav` › `page-container topnav-row`, `main.page`, `footer` › `page-container`           |
-| Dashboard        | `page-header` mit `stat-tile` in `page-actions`, darunter `tile-grid`                      |
-| Liste mit Filter | `layout-2-1` › `card-grid card-grid-narrow` + `filter-panel`; ohne Filter nur `card-grid`  |
-| Detail           | `layout-2-1 items-start` › Inhaltskarte + Spalte mit Karten                                |
-| Formular         | `layout-2-1` › `card card-flat` + Hinweiskarte                                             |
-| Einstellungen    | `tabs` in `page-actions`, `layout-2-1 items-start` › Hauptspalte + Seitenspalte            |
-| Admin-Liste      | `tabs`, `layout-2-1 items-start` › `panel` mit `toolbar` und `data-table` + `filter-panel` |
+| Vorlage          | Gerüst                                                                                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App-Rahmen       | `topnav` › `page-container topnav-row`, `main.page`, `footer` › `page-container`                                                                                                               |
+| Dashboard        | `page-header` mit `stat-tile` in `page-actions`, darunter `tile-grid`                                                                                                                          |
+| Liste mit Filter | `layout-2-1` › `card-grid card-grid-narrow` + `filter-panel`; ohne Filter nur `card-grid`                                                                                                      |
+| Detail           | `layout-2-1 items-start` › Inhaltskarte + Spalte mit Karten                                                                                                                                    |
+| Formular         | `layout-2-1` › `card card-flat` + Hinweiskarte                                                                                                                                                 |
+| Einstellungen    | `tabs` in `page-actions`, `layout-2-1 items-start` › Hauptspalte + Seitenspalte                                                                                                                |
+| Statistik        | `page-header` mit `stat-tile`, `card-grid` mit `card-wide` und `card-tall`, darin `bar-row` und `heatmap`; mit Filter `layout-2-1 items-start` › `card-grid card-grid-narrow` + `filter-panel` |
+| Tabelle          | `page-header` mit `stat-tile`, `layout-2-1 items-start` › `panel` mit `data-table` + `filter-panel`                                                                                            |
+| Admin-Liste      | `tabs`, `layout-2-1 items-start` › `panel` mit `toolbar` und `data-table` + `filter-panel`                                                                                                     |
 
 Hauptbereich und Seitenspalte teilen sich immer über `layout-2-1`: 1. Kind Hauptbereich, 2. Kind Seite. Der Kopf ist immer `page-header` › `div.min-w-0` (`eyebrow`, `page-title`) + `page-actions`. Ein Zurück-Link steht als `link-muted` im `eyebrow`.
 

@@ -8,7 +8,8 @@ export default {
 	parameters: { layout: 'fullscreen' }
 } satisfies Meta;
 
-type Page = 'wallet' | 'merchants' | 'admin' | 'settings' | 'dashboard';
+type Page =
+	'wallet' | 'merchants' | 'admin' | 'settings' | 'dashboard' | 'stats';
 
 const shell = (current: Page, main: string) => `
 <header class="topnav">
@@ -276,6 +277,198 @@ export const AdminList: StoryObj = {
 							</table>
 						</div>
 					</section>
+					${filterPanel}
+				</div>`
+		)
+};
+
+const statTiles = (tiles: string[][]) =>
+	`<div class="flex flex-wrap gap-2.5">${tiles
+		.map(
+			([value, label]) =>
+				`<div class="stat-tile"><span class="stat-value">${value}</span><span class="stat-label">${label}</span></div>`
+		)
+		.join('')}</div>`;
+
+const bar = (label: string, pct: number, value: string, wide = '') =>
+	`<div class="bar-row ${wide}"><span>${label}</span><div class="progress"><div class="h-full bg-accent" style="width: ${pct}%"></div></div><span class="num">${value}</span></div>`;
+
+const months: [string, number, string][] = [
+	['Juli', 62, '412.30'],
+	['August', 81, '538.90'],
+	['September', 47, '311.40'],
+	['Oktober', 70, '466.10'],
+	['November', 92, '612.75'],
+	['Dezember', 38, '254.20']
+];
+
+const days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const hours = Array.from({ length: 12 }, (_, i) => `${i + 8}`);
+
+// Statistics in the form of sift's overview and shopping-times views:
+// card-wide spans two columns, card-tall two rows.
+const statsCards = `
+<div class="card card-wide">
+	<h3 class="card-title mb-3">Ausgaben pro Monat</h3>
+	${months.map(([m, pct, v]) => bar(m, pct, v)).join('')}
+</div>
+<div class="card">
+	<h3 class="card-title mb-3">Top-Kategorien</h3>
+	${bar('Lebensmittel', 54, '54 %', 'bar-row-wide')}
+	${bar('Getränke', 18, '18 %', 'bar-row-wide')}
+	${bar('Haushalt', 12, '12 %', 'bar-row-wide')}
+	${bar('nicht zugeordnet', 9, '9 %', 'bar-row-wide')}
+	<p class="mt-3"><a class="link-strong" href="#">Alle Kategorien →</a></p>
+</div>
+<div class="card card-wide">
+	<h3 class="card-title mb-3">Wochentag × Uhrzeit</h3>
+	<div class="heatmap">
+		<span></span>${hours.map((h) => `<span class="text-tag text-text-faint">${h}</span>`).join('')}
+		${days
+			.map(
+				(day, d) =>
+					`<span class="text-body-sm text-text-muted">${day}</span>` +
+					hours
+						.map(
+							(_, h) =>
+								`<span class="heatmap-cell" style="--heat: ${((d * 12 + h) * 37) % 100}%"></span>`
+						)
+						.join('')
+			)
+			.join('')}
+	</div>
+</div>
+<div class="card card-tall">
+	<h3 class="card-title mb-3">Uhrzeit</h3>
+	${hours.map((h, i) => bar(`${h} Uhr`, (i * 29) % 100, `${(i * 17) % 90}.00`)).join('')}
+</div>
+<div class="card card-wide">
+	<h3 class="card-title mb-3">Wochentag</h3>
+	${days.map((d, i) => bar(d, (i * 23 + 30) % 100, `${(i * 41) % 300}.00`)).join('')}
+</div>`;
+
+const statsHeader = header(
+	'Ausgaben und Produkte',
+	'Statistik',
+	statTiles([
+		['2’595.65', 'Ausgaben'],
+		['84', 'Bons'],
+		['30.90', 'Ø pro Bon']
+	])
+);
+
+export const Statistics: StoryObj = {
+	render: () =>
+		shell('stats', statsHeader + `<div class="card-grid">${statsCards}</div>`)
+};
+
+export const StatisticsWithFilter: StoryObj = {
+	name: 'Statistics with filter',
+	render: () =>
+		shell(
+			'stats',
+			statsHeader +
+				`<div class="layout-2-1 items-start">
+					<div class="card-grid card-grid-narrow">${statsCards}</div>
+					${filterPanel}
+				</div>`
+		)
+};
+
+const receipts = [
+	[
+		'12.12.2026',
+		'Laden Nord',
+		'Bahnhof',
+		'23',
+		'',
+		'84.30',
+		'badge-success',
+		'gelesen'
+	],
+	[
+		'10.12.2026',
+		'Markt Süd',
+		'Zentrum',
+		'8',
+		'2',
+		'21.15',
+		'badge-warning',
+		'prüfen'
+	],
+	[
+		'07.12.2026',
+		'Laden Nord',
+		'Altstadt',
+		'31',
+		'',
+		'112.60',
+		'badge-success',
+		'gelesen'
+	],
+	[
+		'05.12.2026',
+		'Drogerie West',
+		'',
+		'4',
+		'',
+		'18.90',
+		'badge-neutral',
+		'in Arbeit'
+	],
+	[
+		'01.12.2026',
+		'Markt Süd',
+		'Zentrum',
+		'0',
+		'',
+		'0.00',
+		'badge-danger',
+		'nicht lesbar'
+	]
+];
+
+// A data list in a panel, in the form of sift's receipt list; a row that
+// needs attention gets a warning edge.
+const receiptTable = `
+<div class="panel">
+	<div class="overflow-x-auto">
+		<table class="data-table">
+			<thead><tr><th>Datum</th><th>Händler</th><th>Filiale</th><th class="text-right">Artikel</th><th class="text-right">Offen</th><th class="text-right whitespace-nowrap">Total CHF</th><th>Status</th></tr></thead>
+			<tbody>${receipts
+				.map(
+					([date, shop, store, items, open, total, badge, status]) => `
+				<tr${open ? ' class="border-l-3 border-l-warning-800 bg-warning-100"' : ''}>
+					<td><div class="flex items-center gap-3"><span class="icon-tile">🧾</span><a class="link" href="#">${date}</a></div></td>
+					<td>${shop}</td>
+					<td>${store ? `<a class="link" href="#">${store}</a>` : ''}</td>
+					<td class="num">${items}</td>
+					<td class="num">${open ? `<span class="badge badge-warning">${open}</span>` : ''}</td>
+					<td class="num">${total}</td>
+					<td><span class="badge ${badge}">${status}</span></td>
+				</tr>`
+				)
+				.join('')}
+			</tbody>
+		</table>
+	</div>
+</div>`;
+
+export const Table: StoryObj = {
+	render: () =>
+		shell(
+			'stats',
+			header(
+				'Haushalt',
+				'Bons',
+				statTiles([
+					['84', 'Bons'],
+					['CHF 2’595.65', 'Total'],
+					['1', 'Mit offenen Zeilen']
+				])
+			) +
+				`<div class="layout-2-1 items-start">
+					${receiptTable}
 					${filterPanel}
 				</div>`
 		)

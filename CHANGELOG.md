@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Storybook**: a grid overview under Layout/Grids and page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list), built only from the package's building blocks.
+- **Storybook**: a grid overview under Layout/Grids and page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list) and sift's statistics and table pages, built only from the package's building blocks.
 
 ### Removed
 
