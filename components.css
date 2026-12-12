@@ -621,7 +621,9 @@
 
 /* Heatmap: a label column and --heatmap-cols cells per row (weekday x hour).
    A cell mixes border-soft into the accent by --heat, a percentage set
-   inline from the data (style="--heat:42%"). */
+   inline from the data (style="--heat:42%"). Any value shows at least 15%
+   of the accent, so small values stay apart from empty cells; a cell without
+   data carries data-empty and keeps the plain base. */
 @utility heatmap {
 	@apply grid items-center gap-1;
 	grid-template-columns:
@@ -633,9 +635,13 @@
 	@apply h-7 rounded-sm;
 	background-color: color-mix(
 		in srgb,
-		var(--color-accent) var(--heat, 0%),
+		var(--color-accent) max(var(--heat, 0%), 15%),
 		var(--color-border-soft)
 	);
+
+	&[data-empty] {
+		background-color: var(--color-border-soft);
+	}
 }
 
 /* Colour key in a chart legend; the colour is a bg utility next to it. */

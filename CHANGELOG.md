@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **components.css**: `heatmap-cell` shows any value with at least 15% of the accent, and a cell marked `data-empty` keeps the plain base, so small values stay apart from empty cells in dark mode.
 - **theme.css**: Tailwind's `dark:` variant follows the same condition as the dark tokens, so a `dark:` utility in an app stays light under `data-theme="light"` (savvy's confirm dialog turned dark on a light page).
 - **components.css**: `modal` takes the 13px radius of the card family instead of 24px.
 - **components.css**: `panel` takes the radius, border and shadow of `card`, so a table panel and the cards beside it look like one set.

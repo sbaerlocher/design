@@ -112,6 +112,13 @@ describe('components.css', () => {
 		);
 	});
 
+	it('gives heatmap cells a floor and an empty state', () => {
+		expect(css).toContain('max(var(--heat, 0%), 15%)');
+		expect(css).toMatch(
+			/\.heatmap-cell \{[\s\S]*?&\[data-empty\] \{\s*background-color: var\(--color-border-soft\)/
+		);
+	});
+
 	it('emits variant copies', () => {
 		expect(css).toContain('.lg\\:card');
 	});
