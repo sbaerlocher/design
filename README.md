@@ -5,7 +5,7 @@ Gemeinsames Tailwind-v4-Theme für [savvy](https://github.com/sbaerlocher/savvy)
 ## Einbinden
 
 ```sh
-npm install --save-dev github:sbaerlocher/design#v0.5.0
+npm install --save-dev github:sbaerlocher/design#v0.6.0
 ```
 
 ```css
