@@ -61,14 +61,14 @@ Der Test baut das Theme mit der Tailwind-CLI und prüft, dass Utilities und der 
 
 Grundraster von savvy v2 und sift: 3 Spalten ab `lg`, darunter 1 Spalte, Abstand 24px, Inhalt höchstens 1280px. Storybook zeigt jedes Raster unter «Layout/Grids».
 
-| Raster                         | Aufteilung ab `lg`                                     | Wofür                                                                                                                   |
-| ------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `layout-2-1`                   | 2/3 + 1/3                                              | jede Seite mit Hauptbereich und Seitenspalte: Formular, Detail, Liste und Admin-Liste mit offenem Filter, Einstellungen |
-| `layout-grid`                  | 1/3 · 1/3 · 1/3                                        | freie Spannen mit `lg:col-span-*`                                                                                       |
-| `card-grid`                    | 3 Spalten, `card-wide` 2 Spalten, `card-tall` 2 Zeilen | Statistik-Kacheln                                                                                                       |
-| `card-grid-narrow` / `-single` | 2 / 1 Spalte                                           | `card-grid` bei offenem Filter                                                                                          |
-| `tile-grid`                    | 1 → 2 ab `sm` → 3 ab `xl`                              | Favoriten-Kacheln                                                                                                       |
-| `footer-grid`                  | 1 → 4 ab `md`                                          | Footer                                                                                                                  |
+| Raster                         | Aufteilung ab `lg`                                         | Wofür                                                                                                                   |
+| ------------------------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `layout-2-1`                   | 2/3 + 1/3                                                  | jede Seite mit Hauptbereich und Seitenspalte: Formular, Detail, Liste und Admin-Liste mit offenem Filter, Einstellungen |
+| `layout-grid`                  | 1/3 · 1/3 · 1/3                                            | freie Spannen mit `lg:col-span-*`                                                                                       |
+| `card-grid`                    | 3 Spalten, `card-wide` 2 Spalten, `card-tall` 2 Zeilen     | Statistik-Kacheln                                                                                                       |
+| `card-grid-narrow` / `-single` | 2 / 1 Spalte, `card-wide` ganze Zeile, `card-tall` 1 Zeile | `card-grid` bei offenem Filter                                                                                          |
+| `tile-grid`                    | 1 → 2 ab `sm` → 3 ab `xl`                                  | Favoriten-Kacheln                                                                                                       |
+| `footer-grid`                  | 1 → 4 ab `md`                                              | Footer                                                                                                                  |
 
 ## Seitenvorlagen
 

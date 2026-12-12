@@ -60,14 +60,20 @@
 
 /* Dashboard grid of cards: one column, three from lg up, cards in a row share
    its height. `card-wide` spans two columns; `card-grid-narrow` drops to two
-   columns (e.g. while a filter panel takes the third). Column count and wide
-   span are custom properties, so the modifier never competes with card-grid. */
+   columns (e.g. while a filter panel takes the third), where a wide card
+   fills the row. Column count and wide span are custom properties, so the
+   modifiers never compete with card-grid. */
 @property --card-grid-cols {
 	syntax: '*';
 	inherits: false;
 }
 
 @property --card-wide-span {
+	syntax: '*';
+	inherits: false;
+}
+
+@property --card-tall-span {
 	syntax: '*';
 	inherits: false;
 }
@@ -82,11 +88,13 @@
 
 @utility card-grid-narrow {
 	--card-grid-cols: 2;
+	/* a wide card takes the whole row; later one-column cards move up into
+	   the gaps it leaves */
+	grid-auto-flow: dense;
 
-	/* set on the cards themselves: --card-wide-span does not inherit, so a
-	   grid nested in a card keeps its own default */
+	/* a tall card has no stacked wide cards beside it any more */
 	& > * {
-		--card-wide-span: 1;
+		--card-tall-span: 1;
 	}
 }
 
@@ -94,22 +102,28 @@
 @utility card-grid-single {
 	--card-grid-cols: 1;
 
+	/* set on the cards themselves: --card-wide-span does not inherit, so a
+	   grid nested in a card keeps its own default */
 	& > * {
 		--card-wide-span: 1;
+		--card-tall-span: 1;
 	}
 }
 
-/* Spans all columns but one: two of three, one of two in card-grid-narrow,
-   so a wide card always sits beside a one-column card. */
+/* Spans two columns: two of three beside a one-column card, the whole row
+   in card-grid-narrow, one column in card-grid-single. */
 @utility card-wide {
 	@variant lg {
 		grid-column: span var(--card-wide-span, 2) / span var(--card-wide-span, 2);
 	}
 }
 
-/* Spans two rows: a long list beside stacked wide cards. */
+/* Spans two rows: a long list beside stacked wide cards; one row in
+   card-grid-narrow and card-grid-single. */
 @utility card-tall {
-	@apply lg:row-span-2;
+	@variant lg {
+		grid-row: span var(--card-tall-span, 2) / span var(--card-tall-span, 2);
+	}
 }
 
 /* ── Navigation ─────────────────────────────────────────────────────────── */

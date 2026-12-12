@@ -100,7 +100,12 @@ describe('components.css', () => {
 		expect(narrow).toContain('--card-grid-cols: 2');
 		expect(narrow).not.toMatch(/\sgrid-template-columns:/);
 		expect(css).toContain('repeat(var(--card-grid-cols, 3), minmax(0, 1fr))');
-		expect(narrow).toContain('--card-wide-span: 1');
+		expect(narrow).toContain('grid-auto-flow: dense');
+		expect(narrow).not.toContain('--card-wide-span');
+		expect(css).toContain('--card-tall-span: 1');
+		expect(css).toContain(
+			'span var(--card-tall-span, 2) / span var(--card-tall-span, 2)'
+		);
 		expect(css).toContain(
 			'span var(--card-wide-span, 2) / span var(--card-wide-span, 2)'
 		);

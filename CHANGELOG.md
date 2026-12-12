@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **components.css**: in `card-grid-narrow` a `card-wide` fills the whole row instead of shrinking to one column, a `card-tall` drops to one row, and one-column cards move up into the gaps, so wide charts keep their width while the filter panel is open.
 - **components.css**: `bar-row-wide` keeps the value column at least 5rem wide, so the bars of rows with short and long amounts line up.
 - **components.css**: the open marker of `.disclosure` stays in line with the summary text instead of jumping above it when it rotates.
 

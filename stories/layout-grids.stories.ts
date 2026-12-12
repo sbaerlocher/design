@@ -54,9 +54,9 @@ export const CardGrid: StoryObj = {
 	)}
 	${section(
 		'card-grid card-grid-narrow',
-		'2 Spalten, wenn der Filter offen ist und 1/3 belegt · card-wide spannt dann nur 1',
+		'2 Spalten, wenn der Filter offen ist und 1/3 belegt · card-wide füllt dann die ganze Zeile, schmale Karten rücken in Lücken nach',
 		'sift Statistik mit offenem Filter, savvy Wallet und Händler mit offenem Filter',
-		`<div class="card-grid card-grid-narrow">${col('card-wide · jetzt 1 Spalte', 'card-wide')}${col('Kachel')}</div>`
+		`<div class="card-grid card-grid-narrow">${col('card-wide · ganze Zeile', 'card-wide')}${col('Kachel')}${col('Kachel')}</div>`
 	)}
 	${section(
 		'card-grid card-grid-single',
