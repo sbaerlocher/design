@@ -256,9 +256,9 @@ export const Form: StoryObj = {
 						<h2 class="card-heading">Angaben</h2>
 						<div><label class="label" for="t-merchant">Händler</label><input class="input" id="t-merchant" placeholder="Händler wählen" /></div>
 						<div><label class="label" for="t-number">Kartennummer</label><input class="input font-mono" id="t-number" /></div>
-						<div class="flex justify-end gap-2.5">
-							<button class="btn btn-ghost" type="button">Abbrechen</button>
+						<div class="mt-2 flex gap-2.5 border-t border-border-soft pt-5">
 							<button class="btn btn-primary">Speichern</button>
+							<button class="btn btn-ghost" type="button">Abbrechen</button>
 						</div>
 					</form>
 					<div class="card card-flat self-start">
@@ -287,8 +287,14 @@ export const Settings: StoryObj = {
 							<div><label class="label" for="t-name">Name</label><input class="input" id="t-name" value="Anna Muster" /></div>
 							<div><span class="label">E-Mail</span><div class="readonly-field">anna@example.com</div></div>
 						</div>
+						<div class="card card-flat">
+							<h2 class="card-heading mb-1.5">Daten-Export</h2>
+							<p class="mb-4 max-w-lg text-body text-text-muted">Alle Karten, Gutscheine und Geschenkkarten als JSON-Datei herunterladen.</p>
+							<button class="btn btn-ghost">Exportieren</button>
+						</div>
 						<div class="card card-danger">
-							<h2 class="card-heading">Konto löschen</h2>
+							<h2 class="card-heading mb-1.5">Konto löschen</h2>
+							<p class="mb-4 max-w-lg text-body text-text-muted">Löscht das Konto und alle Daten endgültig.</p>
 							<button class="btn btn-danger">Löschen</button>
 						</div>
 					</div>
@@ -317,12 +323,11 @@ export const AdminList: StoryObj = {
 			header(
 				'Admin',
 				'Benutzer',
-				`<nav class="tabs"><a class="tab" href="#" aria-current="page">Benutzer</a><a class="tab" href="#">Händler</a><a class="tab" href="#">Protokoll</a></nav>`
+				`<nav class="tabs"><a class="tab" href="#" aria-current="page">Benutzer</a><a class="tab" href="#">Händler</a><a class="tab" href="#">Protokoll</a></nav><button class="title-action title-action-primary">Benutzer erstellen</button>`
 			) +
 				`<div class="layout-2-1 items-start">
 					<section class="panel">
 						<div class="panel-head">
-							<h2 class="card-title">Benutzer</h2>
 							<p class="panel-count">3 Einträge</p>
 						</div>
 						<div class="toolbar px-7.5 pb-4.5">
@@ -502,7 +507,7 @@ const receiptTable = `
 			<tbody>${receipts
 				.map(
 					([date, shop, store, items, open, total, badge, status]) => `
-				<tr${open ? ' class="border-l-3 border-l-warning-800 bg-warning-100"' : ''}>
+				<tr${open ? ' data-warn' : ''}>
 					<td><div class="flex items-center gap-3"><span class="icon-tile">🧾</span><a class="link" href="#">${date}</a></div></td>
 					<td>${shop}</td>
 					<td class="col-optional">${store ? `<a class="link" href="#">${store}</a>` : ''}</td>
