@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-12
+
 ### Added
 
 - **components.css**: `sparkline`, a mini column chart for a table cell with one child per period (sift's product list); `progress` is a flex track, so several fills stack into one bar without an extra `flex` and a fill needs no `h-full`.
@@ -101,7 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **theme.css**: shared Tailwind v4 theme for savvy and sift with light tokens from savvy and a system-driven dark mode from sift.
 
-[Unreleased]: https://github.com/sbaerlocher/design/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/sbaerlocher/design/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/sbaerlocher/design/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/sbaerlocher/design/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/sbaerlocher/design/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/sbaerlocher/design/compare/v0.3.0...v0.4.0
