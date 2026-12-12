@@ -458,7 +458,9 @@
 	background-color: var(--title-action-bg, var(--color-surface));
 	color: var(--title-action-text, inherit);
 
-	&:hover {
+	/* hover: as Tailwind's variant, only on devices that hover, so a tap
+	   on a phone leaves no stuck fill */
+	@variant hover {
 		background-color: var(--title-action-hover, var(--color-surface-1));
 	}
 }
@@ -537,6 +539,7 @@
    and no tracking, so it reads as a value, not as a kicker. */
 @utility badge {
 	@apply inline-flex flex-none items-center rounded-full px-2 py-0.5 text-[length:var(--text-eyebrow)] font-medium whitespace-nowrap;
+	line-height: var(--text-eyebrow--line-height);
 	border: 1px solid var(--badge-border, transparent);
 }
 
@@ -607,7 +610,7 @@
 
 /* Chart row: label, a `progress` track, value. Columns stay the same width
    from row to row so the bars line up; `bar-row-wide` gives the label room
-   for names and keeps the value at least 5rem, so short values still line up. */
+   for names and keeps the 6rem value column, so short values still line up. */
 @utility bar-row {
 	@apply grid items-center gap-3 py-0.75;
 	grid-template-columns:
@@ -744,10 +747,12 @@
 	   without scrolling sideways. */
 	.data-table-fit {
 		@apply overflow-x-auto;
-		container-type: inline-size;
+		container: data-table-fit / inline-size;
 	}
 
-	@container (width < 56rem) {
+	/* named, so a table in any other container (e.g. an app's @container
+	   card) keeps its padding and columns */
+	@container data-table-fit (width < 56rem) {
 		.data-table {
 			--data-table-px: --spacing(4);
 		}
@@ -796,6 +801,8 @@
 				@apply size-4 flex-none bg-current text-text-subtle transition-transform duration-150;
 				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")
 					center / contain no-repeat;
+				-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")
+					center / contain no-repeat;
 			}
 
 			& > * {
@@ -818,7 +825,12 @@
 		/* body: under the summary text (chevron 16px + gap 8px), on a line
 		   through the chevron's centre */
 		& > :not(summary) {
-			@apply mb-2 ml-2 border-l border-border-soft pl-4;
+			@apply ml-2 border-l border-border-soft pl-4;
+		}
+
+		/* several body children share one unbroken guide line */
+		& > :not(summary):last-child {
+			@apply mb-2;
 		}
 	}
 

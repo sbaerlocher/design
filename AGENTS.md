@@ -2,7 +2,7 @@
 
 # design
 
-Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Three files, `theme.css` (tokens), `base.css` (element base on top of Tailwind's Preflight) and `components.css` (building blocks as `@utility`), consumed as a git dependency (`github:sbaerlocher/design#vX.Y.Z`) and imported after `tailwindcss`.
+Shared Tailwind CSS v4 theme and building blocks for savvy and sift. Four files, `theme.css` (tokens), `base.css` (element base on top of Tailwind's Preflight), `components.css` (building blocks as `@utility`) and `platform.css` (native phone chrome), consumed as a git dependency (`github:sbaerlocher/design#vX.Y.Z`) and imported after `tailwindcss`.
 
 ## What belongs here
 

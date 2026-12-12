@@ -221,7 +221,10 @@
    a dark: utility in an app also stays light under data-theme="light". */
 @custom-variant dark {
 	@media (prefers-color-scheme: dark) {
-		&:where(:root:not([data-theme='light']) *) {
+		&:where(
+			:root:not([data-theme='light']),
+			:root:not([data-theme='light']) *
+		) {
 			@slot;
 		}
 	}

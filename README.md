@@ -44,7 +44,7 @@ Die Schriften lädt jede App selbst, das Theme nennt nur die Familien. App-eigen
 
 Zustände hängen an Attributen statt an Klassen: `aria-current="page"` für den aktiven Nav-Link und Reiter, `aria-pressed` oder eine angehakte Checkbox im Chip, `data-active` für die hervorgehobene Listenzeile. Alle Bausteine nutzen nur Theme-Tokens und folgen damit dem dunklen Modus. Varianten wie `lg:card` funktionieren, und eine einzelne Utility daneben überschreibt den Baustein.
 
-Massstab ist savvy: Ein Baustein kommt in der Form ins Paket, die savvy nutzt, und die Apps passen sich an. App-Eigenes wie die mobile Navigation, Glass oder Material-3-Formulare bleibt in der App.
+Massstab ist savvy: Ein Baustein kommt in der Form ins Paket, die savvy nutzt, und die Apps passen sich an. Domänen-Eigenes wie Gutschein-, Transfer- oder Scanner-Ansichten bleibt in der App; die nativen Handy-Ansichten stehen in `platform.css`.
 
 ## Handy und Tablet
 

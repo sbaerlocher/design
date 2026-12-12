@@ -31,7 +31,7 @@ describe('theme.css', () => {
 
 	it('ties the dark: variant to the data-theme opt-out', () => {
 		expect(css).toContain(
-			".dark\\:bg-surface:where(:root:not([data-theme='light']) *)"
+			".dark\\:bg-surface:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *"
 		);
 	});
 
@@ -70,9 +70,11 @@ describe('components.css', () => {
 	});
 
 	it('drops col-optional columns in a narrow data-table-fit', () => {
-		expect(css).toMatch(/\.data-table-fit \{[^}]*container-type: inline-size/);
 		expect(css).toMatch(
-			/@container \(width < 56rem\)[\s\S]*?\.col-optional \{\s*display: none/
+			/\.data-table-fit \{[^}]*container: data-table-fit \/ inline-size/
+		);
+		expect(css).toMatch(
+			/@container data-table-fit \(width < 56rem\)[\s\S]*?\.col-optional \{\s*display: none/
 		);
 	});
 
