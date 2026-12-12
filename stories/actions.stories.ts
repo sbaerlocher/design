@@ -23,7 +23,7 @@ export const Buttons: StoryObj = {
 
 export const Fields: StoryObj = {
 	render: () => `
-<form class="card card-flat flex max-w-md flex-col gap-4">
+<div class="card card-flat flex max-w-md flex-col gap-4">
 	<div>
 		<label class="label" for="name">label</label>
 		<input class="input" id="name" placeholder="input" />
@@ -44,7 +44,7 @@ export const Fields: StoryObj = {
 		<span>switch disabled</span>
 		<input type="checkbox" class="switch" disabled />
 	</label>
-</form>`
+</div>`
 };
 
 export const Toolbar: StoryObj = {

@@ -20,7 +20,7 @@ const preview: Preview = {
 	initialGlobals: { theme: 'system' },
 	decorators: [
 		(story, { globals }) => {
-			// ponytail: dark mode only follows prefers-color-scheme, so "dark" is the OS/devtools setting
+			// dark mode only follows prefers-color-scheme, so "dark" is the OS/devtools setting
 			if (globals.theme === 'light') {
 				document.documentElement.dataset.theme = 'light';
 			} else {
