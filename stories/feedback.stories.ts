@@ -44,21 +44,20 @@ export const Alerts: StoryObj = {
 </div>`
 };
 
+// Empty state in the form of savvy's EmptyState: icon, title, description,
+// action. empty-state sits inside a card or list, empty-card is the card.
+const emptyContent = (title: string, text: string) => `
+<span class="mb-3 text-3xl text-text-faint" aria-hidden="true">🗂</span>
+<p class="font-medium text-text-ink2">${title}</p>
+<p class="mt-1 max-w-sm">${text}</p>
+<a class="link mt-4" href="#">PDFs hochladen</a>`;
+
 export const EmptyAndLoading: StoryObj = {
 	name: 'Empty and loading',
 	render: () => `
 <div class="grid items-start gap-4 md:grid-cols-2">
-	<div class="card">
-		<p class="section-label">empty-state (in einer Karte oder Liste)</p>
-		<div class="empty-state">
-			<p class="text-body">Noch keine Belege</p>
-			<a class="link mt-1" href="#">PDFs hochladen</a>
-		</div>
-	</div>
-	<div>
-		<p class="section-label">empty-card (eigene Karte)</p>
-		<div class="empty-card">Noch keine Einträge im gewählten Zeitraum.</div>
-	</div>
+	<div class="card py-0"><div class="empty-state">${emptyContent('Noch keine Belege', 'empty-state: in einer Karte oder Liste.')}</div></div>
+	<div class="empty-card flex flex-col items-center">${emptyContent('Noch keine Belege', 'empty-card: der Leerzustand ist selbst die Karte.')}</div>
 	<div class="card flex flex-col gap-2">
 		<p class="section-label">skeleton</p>
 		<div class="skeleton h-4 w-2/3"></div>

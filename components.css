@@ -588,12 +588,12 @@
 /* ── Empty and loading states ───────────────────────────────────────────── */
 
 @utility empty-state {
-	@apply flex flex-col items-center py-12 text-center text-text-subtle;
+	@apply flex flex-col items-center py-12 text-center text-sm text-text-subtle;
 }
 
 /* Empty state as its own card (no list around it). */
 @utility empty-card {
-	@apply rounded-xl border border-border bg-surface px-6 py-11 text-center text-text-subtle;
+	@apply rounded-xl border border-border bg-surface px-6 py-11 text-center text-sm text-text-subtle;
 }
 
 @utility skeleton {
