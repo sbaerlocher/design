@@ -48,7 +48,7 @@ Massstab ist savvy: Ein Baustein kommt in der Form ins Paket, die savvy nutzt, u
 
 ## Handy und Tablet
 
-`platform.css` bringt die nativen Handy-Ansichten von savvy: iOS mit Liquid Glass (`liquid-glass-surface`, `-card`, `-menu`, `-pill`) und Android mit Material 3 (Formskala `rounded-m3-*`, Tonflächen `bg-m3-*`, `shadow-fab`), dazu die Abstände der mobilen Navigation (`mobile-nav*`, `main-with-mobile-nav*`) und die Formular-Hüllen `.ios-glass-form`, `.m3-filled-form`, `.m3-outlined-form`. Welche Plattform gilt, entscheidet die App. Die Werte sind hell, wie savvys native Ansichten.
+`platform.css` bringt die nativen Handy-Ansichten von savvy: iOS mit Liquid Glass (`liquid-glass-surface`, `-card`, `-menu`, `-pill`) und Android mit Material 3 (Formskala `rounded-m3-*`, Tonflächen `bg-m3-*`, `shadow-fab`), dazu die Abstände der mobilen Navigation (`mobile-nav*`, `main-with-mobile-nav*`) und die Formular-Hüllen `.ios-glass-form`, `.m3-filled-form`, `.m3-outlined-form`. Welche Plattform gilt, entscheidet die App. Hell kommen die Werte von savvy, dunkel folgen sie den dunklen Flächen des Themes; `data-theme="light"` hält auch sie hell.
 
 Storybook zeigt unter «Templates/Phone» Wallet und Einstellungen für iOS und Android, unter «Templates/Tablet» die Desktop-Vorlagen in 834px Breite.
 

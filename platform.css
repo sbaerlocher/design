@@ -2,7 +2,8 @@
    glass and Android Material 3. An app imports this file after components.css
    and uses the utilities on the screens it renders for that platform; the
    choice of platform stays in the app (savvy detects it from the user agent).
-   The values are light only, as savvy's native screens are. */
+   Light values from savvy; dark values follow the theme's dark surfaces under
+   the same condition, so data-theme="light" keeps them light. */
 
 @theme {
 	/* iOS screen title ("Wallet" on the phone), between title and display */
@@ -45,6 +46,7 @@
 	--color-glass-surface: rgba(252, 251, 248, 0.68);
 	--color-glass-surface-3: rgba(255, 255, 255, 0.55);
 	--color-glass-edge: rgba(255, 255, 255, 0.6);
+	--color-glass-highlight: rgba(255, 255, 255, 0.85);
 	--color-glass-menu: rgba(252, 252, 251, 0.99);
 	--color-glass-menu-edge: rgba(0, 0, 0, 0.08);
 	--color-glass-scrim: rgba(20, 18, 16, 0.32);
@@ -72,6 +74,40 @@
 		0 -1px 3px rgba(40, 36, 32, 0.1), 0 -8px 18px rgba(40, 36, 32, 0.07);
 	--shadow-m3-dialog:
 		0 4px 10px rgba(40, 36, 32, 0.12), 0 12px 26px rgba(40, 36, 32, 0.1);
+}
+
+/* Dark mode: glass turns into a dark translucent tint with a faint edge, the
+   M3 tonal surfaces take the theme's dark surface steps. */
+@media (prefers-color-scheme: dark) {
+	:root:where(:not([data-theme='light'])) {
+		--color-ground-active: #24211d;
+		--color-surface-3: #1d1a17;
+		--color-accent-850: #a8d3d7;
+
+		--color-m3-surface-container: #24211d;
+		--color-m3-surface-container-high: #2a2622;
+		--color-m3-card: #1d1a17;
+		--color-m3-card-chip: #2a2622;
+		--color-m3-secondary-container: #1f4045;
+		--color-m3-on-secondary-container: #cfe4e6;
+
+		--color-glass-surface: rgba(29, 26, 23, 0.72);
+		--color-glass-surface-3: rgba(255, 255, 255, 0.05);
+		--color-glass-edge: rgba(255, 255, 255, 0.1);
+		--color-glass-highlight: rgba(255, 255, 255, 0.06);
+		--color-glass-menu: rgba(29, 26, 23, 0.98);
+		--color-glass-menu-edge: rgba(255, 255, 255, 0.1);
+		--color-glass-pill-highlight: rgba(255, 255, 255, 0.14);
+		--color-glass-pill-fill: rgba(255, 255, 255, 0.05);
+		--color-glass-pill-fallback: rgba(95, 169, 176, 0.18);
+
+		--shadow-glass:
+			0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+		--shadow-glass-pill:
+			0 0 0 0.5px rgba(255, 255, 255, 0.06),
+			inset 0 1px 0 rgba(255, 255, 255, 0.08);
+		--shadow-fab: 0 8px 18px rgba(0, 0, 0, 0.45);
+	}
 }
 
 @layer base {
@@ -110,7 +146,7 @@
 	backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
 	-webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
 	border: 1px solid var(--color-glass-edge);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+	box-shadow: inset 0 1px 0 var(--color-glass-highlight);
 
 	@supports not (backdrop-filter: blur(1px)) {
 		background: var(--color-surface);
@@ -217,7 +253,7 @@
 	border-radius: var(--radius-xl);
 	border: 1px solid var(--color-glass-edge);
 	background: var(--color-glass-surface-3);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+	box-shadow: inset 0 1px 0 var(--color-glass-highlight);
 }
 
 .ios-glass-form .btn {

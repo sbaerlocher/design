@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **components.css**: `sparkline`, a mini column chart for a table cell with one child per period (sift's product list); `progress` is a flex track, so several fills stack into one bar without an extra `flex` and a fill needs no `h-full`.
 - **Storybook**: a Foundations page with every colour, type step, spacing, radius and shadow token, read from `theme.css` and `platform.css` at build time.
-- **platform.css**: native phone chrome in the form of savvy's screens: iOS liquid glass, Android Material 3 tokens, mobile nav offsets and the iOS and M3 form skins, exported as `@sbaerlocher/design/platform.css`.
+- **platform.css**: native phone chrome in the form of savvy's screens: iOS liquid glass, Android Material 3 tokens, mobile nav offsets and the iOS and M3 form skins, exported as `@sbaerlocher/design/platform.css`, with dark values that follow the theme's dark surfaces.
 - **Storybook**: phone templates (wallet and settings for iOS and Android) and the desktop templates at tablet width.
 - **components.css**: `title-action-primary` for the filled main action in the title row, as on savvy's admin and notification pages.
 - **components.css**: `data-warn` on a `data-table` row tints it and draws a warning edge without moving the cells, for rows that need attention.

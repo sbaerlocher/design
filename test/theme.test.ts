@@ -296,6 +296,15 @@ describe('platform.css', () => {
 		);
 	});
 
+	it('darkens glass and M3 surfaces in dark mode', () => {
+		expect(css).toMatch(
+			/prefers-color-scheme: dark[\s\S]*--color-glass-surface: rgba\(29, 26, 23/
+		);
+		expect(css).toMatch(
+			/prefers-color-scheme: dark[\s\S]*--color-m3-card: #1d1a17/
+		);
+	});
+
 	it('scopes the form skins to their wrapper', () => {
 		expect(css).toContain('.m3-filled-form :is(input, select, textarea).input');
 		expect(css).toContain('.ios-glass-form .btn');
