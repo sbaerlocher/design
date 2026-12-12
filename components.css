@@ -58,6 +58,15 @@
 	}
 }
 
+/* Admin list beside a filter panel: the list spans three of four columns. */
+@utility layout-3-1 {
+	@apply grid grid-cols-1 gap-6 lg:grid-cols-4;
+
+	& > :first-child {
+		@apply min-w-0 lg:col-span-3;
+	}
+}
+
 /* Dashboard grid of cards: one column, three from lg up, cards in a row share
    its height. `card-wide` spans two columns; `card-grid-narrow` drops to two
    columns (e.g. while a filter panel takes the third). Column count and wide

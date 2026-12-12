@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **components.css**: `layout-3-1` for an admin list beside a filter panel.
+- **Storybook**: page templates for savvy v2's desktop pages (dashboard, list with and without filter, detail, form, settings, admin list), built only from the package's building blocks.
+
 ### Fixed
 
 - **components.css**: `bar-row-wide` keeps the value column at least 5rem wide, so the bars of rows with short and long amounts line up.

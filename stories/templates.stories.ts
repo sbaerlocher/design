@@ -1,0 +1,282 @@
+import type { Meta, StoryObj } from '@storybook/html-vite';
+
+// Page templates in the form of savvy v2's desktop pages, built only from
+// the package's building blocks. Copy a template's markup into an app and
+// swap in its own content.
+export default {
+	title: 'Templates',
+	parameters: { layout: 'fullscreen' }
+} satisfies Meta;
+
+type Page = 'wallet' | 'merchants' | 'admin' | 'settings' | 'dashboard';
+
+const shell = (current: Page, main: string) => `
+<header class="topnav">
+	<div class="page-container topnav-row">
+		<div class="flex items-center gap-6">
+			<a class="topnav-brand" href="#">savvy</a>
+			<nav class="flex gap-1 self-stretch">
+				<a class="nav-link" href="#" ${current === 'dashboard' ? 'aria-current="page"' : ''}>Übersicht</a>
+				<a class="nav-link" href="#" ${current === 'wallet' ? 'aria-current="page"' : ''}>Wallet</a>
+				<a class="nav-link" href="#" ${current === 'merchants' ? 'aria-current="page"' : ''}>Händler</a>
+				<a class="nav-link" href="#" ${current === 'admin' ? 'aria-current="page"' : ''}>Admin</a>
+			</nav>
+		</div>
+		<div class="flex items-center gap-2.5">
+			<label class="search-field w-64 flex-none">
+				<span aria-hidden="true">⌕</span>
+				<input class="search-input" placeholder="Suchen" />
+			</label>
+			<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
+			<button class="btn btn-primary">Neu</button>
+		</div>
+	</div>
+</header>
+<main class="page">${main}</main>
+<footer class="footer">
+	<div class="page-container">
+		<div class="footer-grid">
+			<div><p class="footer-heading">savvy</p><p class="card-lede">Karten, Gutscheine und Geschenkkarten an einem Ort.</p></div>
+			<div><p class="footer-heading">Konto</p><a class="link-muted" href="#">Einstellungen</a></div>
+			<div><p class="footer-heading">Hilfe</p><a class="link-muted" href="#">Kontakt</a></div>
+		</div>
+		<div class="footer-bottom">© 2026</div>
+	</div>
+</footer>`;
+
+const header = (eyebrow: string, title: string, actions = '') => `
+<div class="page-header">
+	<div class="min-w-0">
+		<p class="eyebrow">${eyebrow}</p>
+		<h1 class="page-title">${title}</h1>
+	</div>
+	${actions ? `<div class="page-actions">${actions}</div>` : ''}
+</div>`;
+
+const resources = [
+	['💳', 'Kundenkarte', 'Bäckerei Muster', 'badge-neutral', 'Karte'],
+	['🎟', 'Gutschein 20.–', 'Buchhandlung Beispiel', 'badge-accent', 'Gutschein'],
+	['🎁', 'Geschenkkarte', 'Kaffee am Platz', 'badge-success', '48.50'],
+	['💳', 'Treuekarte', 'Velowerkstatt', 'badge-neutral', 'Karte'],
+	['🎟', 'Rabatt 10 %', 'Blumen Muster', 'badge-warning', 'Läuft ab'],
+	['🎁', 'Geschenkkarte', 'Kino Beispiel', 'badge-success', '25.00']
+];
+
+const resourceCard = ([icon, title, merchant, badge, label]: string[]) => `
+<a class="card flex items-center gap-3.5" href="#">
+	<span class="icon-tile">${icon}</span>
+	<div class="min-w-0 flex-1">
+		<p class="card-title truncate">${title}</p>
+		<p class="card-lede truncate">${merchant}</p>
+	</div>
+	<span class="badge ${badge}">${label}</span>
+</a>`;
+
+const filterPanel = `
+<aside class="filter-panel">
+	<div class="filter-panel-head">
+		<span class="filter-panel-title">Filter</span>
+		<span class="count-pill">24</span>
+	</div>
+	<div class="filter-panel-body">
+		<div class="filter-group">
+			<p class="section-label">Typ</p>
+			<div class="flex flex-wrap gap-2">
+				<button class="chip" aria-pressed="true">Karten</button>
+				<button class="chip" aria-pressed="false">Gutscheine</button>
+				<button class="chip" aria-pressed="false">Geschenkkarten</button>
+			</div>
+		</div>
+		<div class="filter-group">
+			<p class="section-label">Status</p>
+			<div class="flex flex-wrap gap-2">
+				<label class="chip"><input type="checkbox" checked />Aktiv</label>
+				<label class="chip"><input type="checkbox" />Abgelaufen</label>
+			</div>
+		</div>
+	</div>
+</aside>`;
+
+const filterAction = `<button class="title-action relative">Filter<span class="dot-badge"></span></button>`;
+
+export const Dashboard: StoryObj = {
+	render: () =>
+		shell(
+			'dashboard',
+			header(
+				'Guten Morgen',
+				'Übersicht',
+				`<div class="stat-tile"><span class="stat-value">24</span><span class="stat-label">Einträge</span></div>
+				<div class="stat-tile"><span class="stat-value">3</span><span class="stat-label">laufen ab</span></div>`
+			) +
+				`<p class="section-label">Favoriten</p>
+				<div class="tile-grid">${resources.map(resourceCard).join('')}</div>`
+		)
+};
+
+export const ListWithFilter: StoryObj = {
+	name: 'List with filter',
+	render: () =>
+		shell(
+			'wallet',
+			header(
+				'24 Einträge',
+				'Wallet',
+				`${filterAction}<button class="title-action">Auswählen</button><button class="title-action">Importieren</button>`
+			) +
+				`<div class="layout-2-1">
+					<div class="card-grid card-grid-narrow">${resources.map(resourceCard).join('')}</div>
+					${filterPanel}
+				</div>`
+		)
+};
+
+export const ListWithoutFilter: StoryObj = {
+	name: 'List, filter closed',
+	render: () =>
+		shell(
+			'merchants',
+			header(
+				'12 Händler',
+				'Händler',
+				`<button class="title-action">Filter</button>`
+			) + `<div class="card-grid">${resources.map(resourceCard).join('')}</div>`
+		)
+};
+
+export const Detail: StoryObj = {
+	render: () =>
+		shell(
+			'wallet',
+			header(
+				'<a class="link-muted" href="#">← Wallet</a>',
+				'Bäckerei Muster',
+				`<button class="title-action">Teilen</button><button class="title-action">Bearbeiten</button>`
+			) +
+				`<div class="layout-2-1 items-start">
+					<div class="card card-flat flex flex-col gap-5">
+						<div class="inset-box text-center font-mono text-lg">4006 3813 3393 1</div>
+						<dl class="dl-list">
+							<div><dt>Typ</dt><dd>Kundenkarte</dd></div>
+							<div><dt>Händler</dt><dd>Bäckerei Muster</dd></div>
+							<div><dt>Gültig bis</dt><dd>31.12.2027</dd></div>
+						</dl>
+					</div>
+					<div class="flex flex-col gap-4">
+						<div class="card card-flat">
+							<p class="card-title mb-2">Verlauf</p>
+							<table class="data-table data-table-flush">
+								<tbody>
+									<tr><td>12.12.2026</td><td class="num">−4.50</td></tr>
+									<tr><td>02.12.2026</td><td class="num">−7.20</td></tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="card card-flat flex flex-col gap-2">
+							<p class="card-title">Geteilt mit</p>
+							<div class="list-row"><span class="avatar">AM</span>Anna Muster</div>
+						</div>
+					</div>
+				</div>`
+		)
+};
+
+export const Form: StoryObj = {
+	render: () =>
+		shell(
+			'wallet',
+			header('<a class="link-muted" href="#">← Wallet</a>', 'Neue Karte') +
+				`<div class="layout-2-1">
+					<form class="card card-flat flex flex-col gap-4" onsubmit="return false">
+						<h2 class="card-heading">Angaben</h2>
+						<div><label class="label" for="t-merchant">Händler</label><input class="input" id="t-merchant" placeholder="Händler wählen" /></div>
+						<div><label class="label" for="t-number">Kartennummer</label><input class="input font-mono" id="t-number" /></div>
+						<div class="flex justify-end gap-2.5">
+							<button class="btn btn-ghost" type="button">Abbrechen</button>
+							<button class="btn btn-primary">Speichern</button>
+						</div>
+					</form>
+					<div class="card card-flat self-start">
+						<p class="card-title">Tipp</p>
+						<p class="card-lede mt-1">Den Strichcode kannst du auch mit der Kamera erfassen.</p>
+					</div>
+				</div>`
+		)
+};
+
+const settingsTabs = `<nav class="tabs">
+	<a class="tab" href="#" aria-current="page">Profil</a>
+	<a class="tab" href="#">Sicherheit</a>
+	<a class="tab" href="#">Mitteilungen</a>
+</nav>`;
+
+export const Settings: StoryObj = {
+	render: () =>
+		shell(
+			'settings',
+			header('Konto', 'Einstellungen', settingsTabs) +
+				`<div class="layout-aside">
+					<div class="layout-main flex flex-col gap-5">
+						<div class="card card-flat flex flex-col gap-4">
+							<h2 class="card-heading">Profil</h2>
+							<div><label class="label" for="t-name">Name</label><input class="input" id="t-name" value="Anna Muster" /></div>
+							<div><span class="label">E-Mail</span><div class="readonly-field">anna@example.com</div></div>
+						</div>
+						<div class="card card-danger">
+							<h2 class="card-heading">Konto löschen</h2>
+							<button class="btn btn-danger">Löschen</button>
+						</div>
+					</div>
+					<aside class="layout-side">
+						<div class="card card-flat flex flex-col gap-2">
+							<p class="card-title">Sitzungen</p>
+							<div class="session-row" data-current>Firefox, Linux <span class="tag">Aktuelle Sitzung</span></div>
+							<div class="session-row">Safari, iPhone</div>
+						</div>
+					</aside>
+				</div>`
+		)
+};
+
+const users = [
+	['Anna Muster', 'anna@example.com', 'badge-accent', 'Admin'],
+	['Ben Beispiel', 'ben@example.com', 'badge-neutral', 'User'],
+	['Cleo Test', 'cleo@example.com', 'badge-neutral', 'User']
+];
+
+export const AdminList: StoryObj = {
+	name: 'Admin list',
+	render: () =>
+		shell(
+			'admin',
+			header(
+				'Admin',
+				'Benutzer',
+				`<nav class="tabs"><a class="tab" href="#" aria-current="page">Benutzer</a><a class="tab" href="#">Händler</a><a class="tab" href="#">Protokoll</a></nav>`
+			) +
+				`<div class="layout-3-1">
+					<section class="panel">
+						<div class="panel-head">
+							<h2 class="card-title">Benutzer</h2>
+							<p class="panel-count">3 Einträge</p>
+						</div>
+						<div class="toolbar px-7.5 pb-4.5">
+							<label class="search-field"><span aria-hidden="true">⌕</span><input class="search-input" placeholder="Name oder E-Mail" /></label>
+							${filterAction}
+						</div>
+						<div class="overflow-x-auto border-t border-border-soft">
+							<table class="data-table">
+								<thead><tr><th>Name</th><th>E-Mail</th><th>Rolle</th></tr></thead>
+								<tbody>${users
+									.map(
+										([name, mail, badge, role]) =>
+											`<tr><td>${name}</td><td>${mail}</td><td><span class="badge ${badge}">${role}</span></td></tr>`
+									)
+									.join('')}</tbody>
+							</table>
+						</div>
+					</section>
+					${filterPanel}
+				</div>`
+		)
+};
