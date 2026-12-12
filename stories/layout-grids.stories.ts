@@ -49,13 +49,13 @@ export const CardGrid: StoryObj = {
 	${section(
 		'card-grid',
 		'3 Spalten · card-wide spannt 2 Spalten, card-tall 2 Zeilen',
-		'sift Statistik (Übersicht, Kategorien, Einkaufszeiten, Filialen), Händler-Detail',
+		'sift Statistik (Übersicht, Kategorien, Einkaufszeiten, Filialen), Filialseite',
 		`<div class="card-grid">${col('card-wide · 2 Spalten', 'card-wide')}${col('card-tall · 2 Zeilen', 'card-tall')}${col('Kachel')}${col('Kachel')}</div>`
 	)}
 	${section(
 		'card-grid card-grid-narrow',
 		'2 Spalten, wenn der Filter offen ist und 1/3 belegt · card-wide füllt dann die ganze Zeile, schmale Karten rücken in Lücken nach',
-		'sift Statistik mit offenem Filter, savvy Wallet und Händler mit offenem Filter',
+		'sift Statistik mit offenem Filter, savvy Wallet mit offenem Filter',
 		`<div class="card-grid card-grid-narrow">${col('card-wide · ganze Zeile', 'card-wide')}${col('Kachel')}${col('Kachel')}</div>`
 	)}
 	${section(

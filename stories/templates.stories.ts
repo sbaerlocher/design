@@ -8,8 +8,7 @@ export default {
 	parameters: { layout: 'fullscreen' }
 } satisfies Meta;
 
-type Page =
-	'wallet' | 'merchants' | 'admin' | 'settings' | 'dashboard' | 'stats';
+type Page = 'dashboard' | 'wallet' | 'settings' | 'admin' | 'stats';
 
 const shell = (current: Page, main: string) => `
 <header class="topnav">
@@ -17,10 +16,9 @@ const shell = (current: Page, main: string) => `
 		<div class="flex items-center gap-6">
 			<a class="topnav-brand" href="#">savvy</a>
 			<nav class="flex gap-1 self-stretch">
-				<a class="nav-link" href="#" ${current === 'dashboard' ? 'aria-current="page"' : ''}>Übersicht</a>
+				<a class="nav-link" href="#" ${current === 'dashboard' ? 'aria-current="page"' : ''}>Start</a>
 				<a class="nav-link" href="#" ${current === 'wallet' ? 'aria-current="page"' : ''}>Wallet</a>
-				<a class="nav-link" href="#" ${current === 'merchants' ? 'aria-current="page"' : ''}>Händler</a>
-				<a class="nav-link" href="#" ${current === 'admin' ? 'aria-current="page"' : ''}>Admin</a>
+				<a class="nav-link" href="#" ${current === 'settings' ? 'aria-current="page"' : ''}>Profil</a>
 			</nav>
 		</div>
 		<div class="flex items-center gap-2.5">
@@ -198,11 +196,11 @@ export const ListWithoutFilter: StoryObj = {
 	name: 'List, filter closed',
 	render: () =>
 		shell(
-			'merchants',
+			'wallet',
 			header(
-				'12 Händler',
-				'Händler',
-				`<button class="title-action">Filter</button>`
+				'24 Einträge',
+				'Wallet',
+				`<button class="title-action">Filter</button><button class="title-action">Auswählen</button><button class="title-action">Importieren</button>`
 			) + `<div class="card-grid">${resources.map(resourceCard).join('')}</div>`
 		)
 };
