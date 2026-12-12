@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/html-vite';
 // the package's building blocks. Copy a template's markup into an app and
 // swap in its own content.
 export default {
-	title: 'Templates',
+	title: 'Templates/Desktop',
 	parameters: { layout: 'fullscreen' }
 } satisfies Meta;
 
