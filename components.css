@@ -261,9 +261,11 @@
 	--card-shadow: none;
 }
 
-/* Elevated list panel (admin lists): head, toolbar, table. */
+/* List panel (admin lists, tables): head, toolbar, table. The shape of a
+   card, so it can sit in a row of cards, but without padding and clipped,
+   so a table reaches the edges. */
 @utility panel {
-	@apply overflow-hidden rounded-4xl border border-border bg-surface shadow-panel;
+	@apply overflow-hidden rounded-xl border border-card-edge bg-surface shadow-card;
 }
 
 @utility panel-head {
