@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **components.css**: `page-title` sits 6px below the eyebrow or back link instead of 2px, so the kicker and the title no longer read as one block.
 - **components.css**: `.disclosure` is redesigned: a chevron icon that turns, a hover and focus state on the summary, a bold open summary, the body indented under the summary text on a guide line, and `data-selected` to highlight a group. The summary is now a row of the chevron and its content: wrap what was the summary's own markup in a child, e.g. `<summary class="bar-row">…</summary>` becomes `<summary><div class="bar-row">…</div></summary>`, and drop the `pl-4` offsets.
 
 ### Removed

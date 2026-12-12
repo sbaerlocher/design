@@ -31,7 +31,7 @@
 }
 
 @utility page-title {
-	@apply mt-0.5 truncate text-title text-text;
+	@apply mt-1.5 truncate text-title text-text;
 }
 
 /* Line after the page-header, not inside it: pulls into the header's margin. */
