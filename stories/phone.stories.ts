@@ -81,7 +81,7 @@ const tile = (
 // ── iOS ──────────────────────────────────────────────────────────────────
 
 const iosTabBar = (current: string) => `
-<div class="absolute inset-x-0 bottom-0 mx-2 mb-4 flex items-center gap-2">
+<div class="mobile-nav mobile-nav-floating absolute inset-x-0 bottom-0 mx-2 flex items-center gap-2">
 	<nav class="grid h-16 flex-1 grid-cols-3 rounded-full liquid-glass-surface">
 		${[
 			['Start', I.home],
@@ -108,7 +108,7 @@ export const IosWallet: StoryObj = {
 	name: 'iOS · Wallet',
 	render: () =>
 		phone(`
-<main class="h-full overflow-y-auto px-4 pt-4 pb-28">
+<main class="main-with-mobile-nav-floating main-ios-top h-full overflow-y-auto px-4 pt-4">
 	<div class="mb-5 flex items-start justify-between gap-4">
 		<div class="min-w-0">
 			<p class="eyebrow">39 Einträge</p>
@@ -159,7 +159,7 @@ export const IosSettings: StoryObj = {
 	name: 'iOS · Einstellungen',
 	render: () =>
 		phone(`
-<main class="h-full overflow-y-auto px-4 pt-4 pb-28">
+<main class="main-with-mobile-nav-floating main-ios-top h-full overflow-y-auto px-4 pt-4">
 	<div class="mb-5 flex items-start gap-[11px]">
 		<button class="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-accent liquid-glass-surface" aria-label="Zurück">${icon(I.back)}</button>
 		<div class="min-w-0">
@@ -185,7 +185,7 @@ ${iosTabBar('Profil')}`)
 // ── Android ──────────────────────────────────────────────────────────────
 
 const androidNav = (current: string) => `
-<nav class="absolute inset-x-0 bottom-0 border-t border-border-soft bg-surface-3">
+<nav class="mobile-nav absolute inset-x-0 bottom-0 border-t border-border-soft bg-surface-3">
 	<div class="flex items-start px-1.5 pt-3 pb-4">
 		${[
 			['Start', I.home],
@@ -202,7 +202,7 @@ const androidNav = (current: string) => `
 			.join('')}
 	</div>
 </nav>
-<button class="absolute right-4 bottom-[6.125rem] flex size-14 items-center justify-center rounded-m3-lg bg-accent text-white shadow-fab" aria-label="Neu">${icon(I.plus, 'size-7')}</button>`;
+<button class="mobile-nav-fab-android absolute right-4 flex size-14 items-center justify-center rounded-m3-lg bg-accent text-white shadow-fab" aria-label="Neu">${icon(I.plus, 'size-7')}</button>`;
 
 const androidIconButton = (d: string, label: string) =>
 	`<button class="inline-flex size-11 items-center justify-center rounded-full text-text-muted" aria-label="${label}">${icon(d)}</button>`;
@@ -214,7 +214,7 @@ export const AndroidWallet: StoryObj = {
 	name: 'Android · Wallet',
 	render: () =>
 		phone(`
-<main class="h-full overflow-y-auto px-4 pt-4 pb-36">
+<main class="main-with-mobile-nav-android h-full overflow-y-auto px-4 pt-4">
 	<div class="mb-5 flex items-start justify-between gap-4">
 		<div class="min-w-0">
 			<p class="eyebrow">39 Einträge</p>
@@ -259,7 +259,7 @@ export const AndroidSettings: StoryObj = {
 	name: 'Android · Einstellungen',
 	render: () =>
 		phone(`
-<main class="h-full overflow-y-auto pt-4 pb-36">
+<main class="main-with-mobile-nav-android h-full overflow-y-auto pt-4">
 	<div class="mb-5 flex items-center gap-2 px-4">
 		<button class="-ml-1 inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-text-muted" aria-label="Zurück">${icon(I.back, 'size-6')}</button>
 		<h1 class="truncate text-title text-text">Einstellungen</h1>
@@ -271,4 +271,53 @@ export const AndroidSettings: StoryObj = {
 	${androidRow('<span class="text-danger-600">Konto löschen</span>', '<span class="text-danger-600">Unwiderruflich</span>', androidIcon(I.trash, 'bg-danger-50 text-danger-600'), '')}
 </main>
 ${androidNav('Profil')}`)
+};
+
+// ── Forms ────────────────────────────────────────────────────────────────
+// The shared form markup (label, input, btn) under the platform wrapper.
+
+const fields = `
+<div><label class="label" for="f-name">Name</label><input class="input" id="f-name" value="Bäckerei Muster" /></div>
+<div><label class="label" for="f-number">Kartennummer</label><input class="input font-mono" id="f-number" value="4006381333931" /></div>`;
+
+export const IosForm: StoryObj = {
+	name: 'iOS · Formular und Menü',
+	render: () =>
+		phone(`
+<main class="main-with-mobile-nav-floating h-full overflow-y-auto bg-[linear-gradient(160deg,var(--color-accent-100),var(--color-ground)_45%)] px-4 pt-4">
+	<h1 class="mb-5 text-screen-title text-text">Karte bearbeiten</h1>
+	<form class="ios-glass-form flex flex-col gap-4" onsubmit="return false">
+		${fields}
+		<div class="flex gap-2"><button class="btn btn-primary flex-1">Speichern</button><button class="btn btn-ghost flex-1" type="button">Abbrechen</button></div>
+	</form>
+	<div class="mt-8 w-60 overflow-hidden rounded-xl liquid-glass-menu">
+		<button class="block w-full border-b border-border-soft px-4 py-3 text-left text-[length:var(--text-code)] text-text">Teilen</button>
+		<button class="block w-full border-b border-border-soft px-4 py-3 text-left text-[length:var(--text-code)] text-text">Bearbeiten</button>
+		<button class="block w-full px-4 py-3 text-left text-[length:var(--text-code)] text-danger-600">Löschen</button>
+	</div>
+	<div class="mt-6 rounded-inset p-4 liquid-glass-card">
+		<p class="text-body-sm text-text-muted">liquid-glass-card: gruppierte Fläche auf Glas</p>
+	</div>
+</main>
+${iosTabBar('Wallet')}`)
+};
+
+export const AndroidForm: StoryObj = {
+	name: 'Android · Formulare',
+	render: () =>
+		phone(`
+<main class="main-with-mobile-nav-android h-full overflow-y-auto px-4 pt-4">
+	<h1 class="mb-5 text-title text-text">Karte bearbeiten</h1>
+	<p class="section-label">Gefüllt (m3-filled-form)</p>
+	<div class="m3-filled-form mb-8 rounded-m3-lg bg-m3-card p-4">
+		<form class="flex flex-col gap-4" onsubmit="return false">${fields}</form>
+	</div>
+	<p class="section-label">Umrandet (m3-outlined-form)</p>
+	<div class="m3-outlined-form flex flex-col gap-4 rounded-m3-xl bg-m3-surface-container p-5 shadow-m3-dialog">
+		<div><label for="f-mail">E-Mail</label><input class="input w-full px-3.5" id="f-mail" placeholder="name@example.com" /></div>
+		<label class="flex gap-3 text-body text-text"><input type="checkbox" checked />Darf bearbeiten</label>
+		<label class="flex gap-3 text-body text-text"><input type="checkbox" />Darf teilen</label>
+	</div>
+</main>
+${androidNav('Wallet')}`)
 };
