@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **components.css**: `data-table-flush`. A table always sits in a `panel`, so every table has the same edge-to-edge head: replace `<div class="card">…<table class="data-table data-table-flush">` with `<section class="panel"><div class="panel-head">…</div><div class="data-table-fit border-t border-border-soft"><table class="data-table">`.
 - **components.css**: `empty-card`. A stand-alone empty state is `card card-flat` with `empty-state` inside: replace `<div class="empty-card">…</div>` with `<div class="card card-flat"><div class="empty-state">…</div></div>`.
 - **components.css**: `layout-aside`, `layout-main` and `layout-side`. Every page with a main and a side column now uses `layout-2-1`: replace `layout-aside` with `layout-2-1 items-start`, drop `layout-main`, and replace `layout-side` with `flex flex-col gap-5` if the side column stacks cards.
 

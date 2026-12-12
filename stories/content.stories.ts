@@ -73,26 +73,38 @@ export const Lists: StoryObj = {
 </div>`
 };
 
+// Tables always sit in a panel: head from edge to edge, as in the templates.
 export const Tables: StoryObj = {
 	render: () => `
-<div class="flex flex-col gap-6">
+<div class="grid items-start gap-6 lg:grid-cols-2">
+	<section class="panel">
+		<div class="panel-head">
+			<h2 class="card-title">Positionen</h2>
+			<p class="panel-count">2 Artikel</p>
+		</div>
+		<div class="data-table-fit border-t border-border-soft">
+			<table class="data-table">
+				<thead><tr><th>Artikel</th><th class="text-right">Betrag</th></tr></thead>
+				<tbody>
+					<tr><td>Milch</td><td class="num">1.65</td></tr>
+					<tr><td>Brot</td><td class="num">3.20</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+	<section class="panel">
+		<div class="panel-head">
+			<h2 class="card-title">data-table-wrap</h2>
+			<p class="panel-count">Zellen brechen um statt die Tabelle zu verbreitern</p>
+		</div>
+		<div class="data-table-fit border-t border-border-soft">
+			<table class="data-table data-table-wrap">
+				<tbody><tr><td>Ein sehr langer Artikelname, der umbricht statt die Tabelle zu verbreitern</td><td class="num">9.90</td></tr></tbody>
+			</table>
+		</div>
+	</section>
 	<div class="card">
-		<p class="card-title mb-2">data-table data-table-flush</p>
-		<table class="data-table data-table-flush">
-			<thead><tr><th>Artikel</th><th class="text-right">Betrag</th></tr></thead>
-			<tbody>
-				<tr><td>Milch</td><td class="num">1.65</td></tr>
-				<tr><td>Brot</td><td class="num">3.20</td></tr>
-			</tbody>
-		</table>
-	</div>
-	<div class="card max-w-sm">
-		<p class="card-title mb-2">data-table data-table-wrap</p>
-		<table class="data-table data-table-flush data-table-wrap">
-			<tbody><tr><td>Ein sehr langer Artikelname, der umbricht statt die Tabelle zu verbreitern</td><td class="num">9.90</td></tr></tbody>
-		</table>
-	</div>
-	<div class="card max-w-sm">
+		<p class="section-label">dl-list</p>
 		<dl class="dl-list">
 			<div><dt>Datum</dt><dd>12.12.2026</dd></div>
 			<div><dt>Laden</dt><dd>Migros</dd></div>

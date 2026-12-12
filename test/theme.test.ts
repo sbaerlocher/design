@@ -60,7 +60,6 @@ describe('components.css', () => {
 
 	it.each([
 		'.data-table',
-		'.data-table-flush',
 		'.data-table-wrap',
 		'.data-table-fit',
 		'.dl-list',

@@ -719,19 +719,6 @@
 		}
 	}
 
-	/* Table inside a card: no outer cell padding, the card pads it. */
-	.data-table-flush {
-		--data-table-px: --spacing(3);
-
-		& :is(th, td):first-child {
-			padding-left: 0;
-		}
-
-		& :is(th, td):last-child {
-			padding-right: 0;
-		}
-	}
-
 	/* Cells wrap their text instead of widening the table. */
 	.data-table-wrap {
 		--data-table-wrap: normal;
@@ -747,7 +734,7 @@
 	}
 
 	@container (width < 56rem) {
-		.data-table:not(.data-table-flush) {
+		.data-table {
 			--data-table-px: --spacing(4);
 		}
 
