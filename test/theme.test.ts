@@ -29,6 +29,12 @@ describe('theme.css', () => {
 		);
 	});
 
+	it('ties the dark: variant to the data-theme opt-out', () => {
+		expect(css).toContain(
+			".dark\\:bg-surface:where(:root:not([data-theme='light']) *)"
+		);
+	});
+
 	it('lets <html data-theme="light"> opt out of dark mode', () => {
 		expect(css).toMatch(
 			/:root:where\(:not\(\[data-theme='light'\]\)\) \{\s*color-scheme: light dark/

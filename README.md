@@ -46,7 +46,7 @@ Massstab ist savvy: Ein Baustein kommt in der Form ins Paket, die savvy nutzt, u
 
 ## Dunkler Modus
 
-Folgt `prefers-color-scheme`. Eine App, die nur hell sein soll, setzt `data-theme="light"` auf `<html>`; ohne das Attribut gilt der Systemmodus. Umgestellt sind die Flächen-, Text-, Rand- und Akzent-Tokens sowie die Status-Stufen 50, 100, 200, 600 und 800. Die übrigen Stufen behalten den hellen Wert.
+Folgt `prefers-color-scheme`. Eine App, die nur hell sein soll, setzt `data-theme="light"` auf `<html>`; ohne das Attribut gilt der Systemmodus. Tailwinds `dark:`-Variante folgt derselben Regel, eine `dark:`-Klasse bleibt mit `data-theme="light"` also hell. Umgestellt sind die Flächen-, Text-, Rand- und Akzent-Tokens sowie die Status-Stufen 50, 100, 200, 600 und 800. Die übrigen Stufen behalten den hellen Wert.
 
 ## Prüfen
 
