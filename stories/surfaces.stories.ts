@@ -78,8 +78,10 @@ export const FilterPanel: StoryObj = {
 			</div>
 			<div class="filter-group">
 				<p class="section-label">Laden</p>
-				<label class="chip"><input type="checkbox" checked />Migros</label>
-				<label class="chip"><input type="checkbox" />Coop</label>
+				<div class="flex flex-wrap gap-2">
+					<label class="chip"><input type="checkbox" checked />Migros</label>
+					<label class="chip"><input type="checkbox" />Coop</label>
+				</div>
 			</div>
 		</div>
 	</div>

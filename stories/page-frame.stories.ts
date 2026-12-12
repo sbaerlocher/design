@@ -16,13 +16,13 @@ export const Page: StoryObj = {
 			<div>
 				<p class="eyebrow">Übersicht</p>
 				<h1 class="page-title">Dashboard</h1>
-				<p class="page-subtitle">Alle Belege im Dezember</p>
 			</div>
 			<div class="page-actions">
 				<button class="title-action">Exportieren</button>
 				<button class="btn btn-primary">Neu</button>
 			</div>
 		</div>
+		<p class="page-subtitle">Alle Belege im Dezember</p>
 		<div class="layout-grid">${tile('Eins')}${tile('Zwei')}${tile('Drei')}</div>
 	</div>
 </main>`
@@ -32,8 +32,8 @@ export const CardGrid: StoryObj = {
 	render: () => `
 <div class="flex flex-col gap-8">
 	<div class="card-grid">${tile('card-wide', 'card-wide')}${tile('card-tall', 'card-tall')}${tile('Kachel')}${tile('Kachel')}</div>
-	<div class="card-grid-narrow">${tile('card-grid-narrow')}${tile('Kachel')}</div>
-	<div class="card-grid-single">${tile('card-grid-single')}</div>
+	<div class="card-grid card-grid-narrow">${tile('card-grid-narrow')}${tile('Kachel')}</div>
+	<div class="card-grid card-grid-single">${tile('card-grid-single')}</div>
 </div>`,
 	parameters: { layout: 'padded' }
 };
@@ -60,7 +60,7 @@ export const Navigation: StoryObj = {
 			<a class="nav-link" href="#">Belege</a>
 			<a class="nav-link" href="#">Händler</a>
 		</nav>
-		<div class="flex gap-2">
+		<div class="flex items-center gap-2">
 			<button class="icon-btn" aria-label="Mitteilungen">🔔</button>
 			<button class="icon-btn" aria-label="Einstellungen">⚙</button>
 		</div>
