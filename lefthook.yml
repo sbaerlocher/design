@@ -1,12 +1,9 @@
 pre-commit:
-  parallel: true
   commands:
-    prettier:
+    biome:
       glob: '*.{js,ts,json,md,yml,yaml,css}'
-      run: npx prettier --check {staged_files}
-    eslint:
-      glob: '*.{js,ts}'
-      run: npx eslint {staged_files}
+      run: npx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
 
 pre-push:
   commands:
