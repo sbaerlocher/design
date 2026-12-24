@@ -16,6 +16,10 @@ export const Cards: StoryObj = {
 		<button class="btn btn-danger mt-4">Löschen</button>
 	</div>
 	<div class="card card-edge" style="--edge: #e2001a">${cardBody('card card-edge', 'Farbige Kante, Farbe über --edge aus der App (Händlerfarbe).')}</div>
+	<div class="card">
+		<div class="card-head"><h2 class="card-title">card-head</h2><button type="button" class="link-strong">Ansicht wechseln</button></div>
+		<p class="card-lede">Titelzeile mit card-title links und Links oder Button rechts.</p>
+	</div>
 	<div class="card card-flat py-0 md:col-span-2 xl:col-span-4">
 		<div class="empty-state">
 			<p class="font-medium text-text-ink2">Noch keine Einträge</p>

@@ -178,6 +178,15 @@ describe('components.css', () => {
 		expect(css).toContain(
 			'span var(--card-wide-span, 2) / span var(--card-wide-span, 2)'
 		);
+		// card-wide-shrink gives up its second column in the narrow and the single grid
+		for (const grid of ['card-grid-narrow', 'card-grid-single']) {
+			expect(css).toMatch(
+				new RegExp(`\\.${grid} \\{[^{}]*& > \\* \\{[^{}]*--card-shrink-span: 1`)
+			);
+		}
+		expect(css).toMatch(
+			/span var\(--card-shrink-span, 2\) \/ span\s+var\(--card-shrink-span, 2\)/
+		);
 	});
 
 	it('drops the card shadow in dark mode', () => {

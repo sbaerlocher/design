@@ -53,6 +53,17 @@ export const CardGrid: StoryObj = {
 		`<div class="card-grid">${col('card-wide · 2 Spalten', 'card-wide')}${col('card-tall · 2 Zeilen', 'card-tall')}${col('Kachel')}${col('Kachel')}</div>`
 	)}
 	${section(
+		'card-wide-shrink',
+		'2 Spalten in card-grid, 1 Spalte in card-grid-narrow: füllt die Zeile neben card-tall, ob der Filter zu oder offen ist',
+		'sift Übersicht (Top-Kategorien), Einkaufszeiten (Wochentag)',
+		`<div class="flex flex-col gap-6">${['', 'card-grid-narrow']
+			.map(
+				(grid) =>
+					`<div class="card-grid ${grid}">${col('card-wide', 'card-wide')}${col('card-tall', 'card-tall')}${col('card-wide-shrink', 'card-wide-shrink')}</div>`
+			)
+			.join('')}</div>`
+	)}
+	${section(
 		'card-grid card-grid-narrow',
 		'2 Spalten, wenn der Filter offen ist und 1/3 belegt · card-wide füllt dann die ganze Zeile, schmale Karten rücken in Lücken nach',
 		'sift Statistik mit offenem Filter, savvy Wallet mit offenem Filter',

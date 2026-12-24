@@ -80,6 +80,11 @@
 	inherits: false;
 }
 
+@property --card-shrink-span {
+	syntax: '*';
+	inherits: false;
+}
+
 @utility card-grid {
 	@apply grid grid-cols-1 gap-6;
 
@@ -94,9 +99,11 @@
 	   the gaps it leaves */
 	grid-auto-flow: dense;
 
-	/* a tall card has no stacked wide cards beside it any more */
+	/* a tall card has no stacked wide cards beside it any more, and a
+	   shrinking card shares its row */
 	& > * {
 		--card-tall-span: 1;
+		--card-shrink-span: 1;
 	}
 }
 
@@ -109,6 +116,7 @@
 	& > * {
 		--card-wide-span: 1;
 		--card-tall-span: 1;
+		--card-shrink-span: 1;
 	}
 }
 
@@ -117,6 +125,15 @@
 @utility card-wide {
 	@variant lg {
 		grid-column: span var(--card-wide-span, 2) / span var(--card-wide-span, 2);
+	}
+}
+
+/* Spans two columns like card-wide, but only one in card-grid-narrow, where it
+   shares the row with the card-tall it was stacked beside. */
+@utility card-wide-shrink {
+	@variant lg {
+		grid-column:
+			span var(--card-shrink-span, 2) / span var(--card-shrink-span, 2);
 	}
 }
 
@@ -347,6 +364,12 @@
 
 @utility card-title {
 	@apply text-subheading font-semibold text-text;
+}
+
+/* Title row of a card: card-title left, links or a button right, in the form of
+   savvy's session list. Wraps when both do not fit on a phone. */
+@utility card-head {
+	@apply mb-4 flex flex-wrap items-center justify-between gap-3;
 }
 
 /* Title of a main settings or form card (savvy's profile and security forms);
