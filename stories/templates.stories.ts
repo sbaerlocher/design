@@ -421,7 +421,7 @@ const statsCards = `
 	<h3 class="card-title mb-3">Uhrzeit</h3>
 	${hours.map((h, i) => bar(`${h} Uhr`, (i * 29) % 100, `${((i * 29) % 100) * 3}.00`)).join('')}
 </div>
-<div class="card card-wide">
+<div class="card card-wide-shrink">
 	<h3 class="card-title mb-3">Wochentag</h3>
 	${days.map((d, i) => bar(d, (i * 23 + 30) % 100, `${((i * 23 + 30) % 100) * 4}.00`)).join('')}
 </div>`;
