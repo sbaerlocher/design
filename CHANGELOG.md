@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
 ### Added
 
 - **components.css**: `card-head`, the title row of a card with links or a button on the right, in the form of savvy's session list.
@@ -108,7 +110,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **theme.css**: shared Tailwind v4 theme for savvy and sift with light tokens from savvy and a system-driven dark mode from sift.
 
-[Unreleased]: https://github.com/sbaerlocher/design/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/sbaerlocher/design/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/sbaerlocher/design/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/sbaerlocher/design/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/sbaerlocher/design/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/sbaerlocher/design/compare/v0.4.0...v0.4.1
