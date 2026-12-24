@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **components.css**: `card-head`, the title row of a card with links or a button on the right, in the form of savvy's session list.
+- **components.css**: `card-wide-shrink`, a card that spans two columns in `card-grid` and one in `card-grid-narrow`, so it sits below a wide card beside a `card-tall` and shares its row once a filter panel opens.
+
 ## [0.6.0] - 2026-12-12
 
 ### Added
